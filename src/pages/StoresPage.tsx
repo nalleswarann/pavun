@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { STORE_LOCATIONS } from '../data/products';
 import { StorePinIcon, PhoneIcon, WhatsAppIcon, CheckIcon } from '../components/Icons';
+import EditorialStudioBanner from '../components/EditorialStudioBanner';
+import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
+import aariyanaGoldFront from '../assets/products/aariyana/aariyana_gold_front_full.jpg';
+import sareeTissueGold from '../assets/products/saree_tissue_gold.jpg';
 import './StoresPage.css';
 
 interface StoresPageProps {
@@ -39,25 +43,37 @@ export const StoresPage: React.FC<StoresPageProps> = ({
 
   return (
     <div className="pavun-stores-page">
-      {/* Hero Header */}
-      <section className="pavun-stores-hero">
-        <div className="pavun-stores-hero__container">
-          <nav className="pavun-stores-breadcrumb">
-            <button type="button" onClick={onNavigateHome}>
-              HOME
-            </button>
-            <span className="pavun-st-sep">/</span>
-            <span className="pavun-st-current">FLAGSHIP ATELIERS</span>
-          </nav>
-
-          <span className="pavun-stores-hero__eyebrow pavun-reveal-eyebrow">BY PRIVATE APPOINTMENT ONLY</span>
-          <h1 className="pavun-stores-hero__title pavun-reveal-title">OUR PRIVATE ATELIERS</h1>
-          <div className="pavun-stores-hero__divider pavun-reveal-divider" />
-          <p className="pavun-stores-hero__desc pavun-reveal-text">
-            Step into the sanctuary of PAVUN. Experience one-on-one couture draping, bespoke embroidery consultations, and champagne fittings with our master artisans in Mumbai, New Delhi, and Hyderabad.
-          </p>
-        </div>
-      </section>
+      {/* High-Fashion Editorial Studio Banner (Reference Design) */}
+      <EditorialStudioBanner
+        wordmark="ateliers"
+        tagline="Step into the sanctuary of PAVUN. Experience one-on-one couture draping, bespoke embroidery consultations, and champagne fittings in Mumbai, New Delhi, and Hyderabad."
+        topBarLeftText="• Home"
+        onTopBarLeft={onNavigateHome}
+        topActionText="→ Reserve Private Suite"
+        onTopAction={() => {
+          const el = document.querySelector('.pavun-stores-booking-sec');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
+        provenanceText="Flagship Private Salons • Mumbai • New Delhi • Hyderabad"
+        models={{
+          left: aariyanaGoldFront,
+          center: mrunalNavyFront,
+          right: sareeTissueGold,
+        }}
+        marqueeItems={[
+          'Kala Ghoda Mumbai',
+          'Mehrauli New Delhi',
+          'Banjara Hills Hyderabad',
+          'Private Couture Suites',
+          'Master Artisan Consultations',
+          'Bespoke Trousseau Fittings',
+          'Champagne Salon Service',
+        ]}
+        onExplore={() => {
+          const el = document.querySelector('.pavun-stores-grid-sec');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
 
       {/* Filter Cities Bar */}
       <div className="pavun-stores-filter-bar pavun-reveal-text">

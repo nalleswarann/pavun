@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Product, SareeCategory } from '../types/ecommerce';
 import { PRODUCTS } from '../data/products';
+import EditorialStudioBanner from '../components/EditorialStudioBanner';
 import bannerRoyalHeritage from '../assets/new_images/banner_royal_heritage.jpg';
 import bannerBanarasiCourt from '../assets/new_images/banner_banarasi_court.jpg';
 import bannerSareeSlide3Desktop from '../assets/new_images/banner_saree_slide3_desktop.jpg';
@@ -9,6 +10,8 @@ import edit2IvoryBrides from '../assets/new_images/edit_2_ivory_brides.jpg';
 import edit3BurgundyVelvet from '../assets/new_images/edit_3_burgundy_velvet.jpg';
 import edit4TurquoiseDrape from '../assets/new_images/edit_4_turquoise_drape.jpg';
 import edit5CrimsonVeil from '../assets/new_images/edit_5_crimson_veil.jpg';
+import aariyanaGoldFront from '../assets/products/aariyana/aariyana_gold_front_full.jpg';
+import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
 import './LookbookPage.css';
 
 interface LookbookPageProps {
@@ -29,24 +32,38 @@ export const LookbookPage: React.FC<LookbookPageProps> = ({
 
   return (
     <div className="pavun-lookbook-page">
-      {/* Editorial Header */}
-      <section className="pavun-lookbook-hero">
-        <div className="pavun-lookbook-hero__container">
-          <nav className="pavun-lookbook-breadcrumb">
-            <button type="button" onClick={onNavigateHome}>
-              HOME
-            </button>
-            <span className="pavun-lb-sep">/</span>
-            <span className="pavun-lb-current">OUR COLLECTIONS</span>
-          </nav>
-          <span className="pavun-lookbook-hero__eyebrow pavun-reveal-eyebrow">HAUTE COUTURE 2026 ARCHIVE</span>
-          <h1 className="pavun-lookbook-hero__title pavun-reveal-title">THE EDITORIAL CAMPAIGN</h1>
-          <div className="pavun-lookbook-hero__divider pavun-reveal-divider" />
-          <p className="pavun-lookbook-hero__desc pavun-reveal-text">
-            A visual anthology capturing the majesty of Indian royal matrimony, centuries-old pit loom weaving traditions, and intricate saree draping artistry crafted without compromise.
-          </p>
-        </div>
-      </section>
+      {/* High-Fashion Editorial Studio Banner (Reference Design) */}
+      <EditorialStudioBanner
+        wordmark="couture"
+        tagline="A visual anthology capturing the majesty of Indian royal matrimony, centuries-old pit loom weaving traditions, and intricate saree draping artistry."
+        topBarLeftText="• Home"
+        onTopBarLeft={onNavigateHome}
+        topActionText="→ Explore Bridal Chapter"
+        onTopAction={() => {
+          const el = document.querySelector('.pavun-lookbook-chapter');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
+        provenanceText="The PAVUN Haute Couture 2026 Archive & Editorial Anthology"
+        models={{
+          left: mrunalNavyFront,
+          center: sareeCrimsonBridal,
+          right: aariyanaGoldFront,
+        }}
+        marqueeItems={[
+          'Autumn Winter Couture',
+          'Royal Matrimony',
+          'Kadwa Brocades',
+          'Pure Mulberry Silk',
+          'Tested Gold Zari',
+          'Bespoke Trousseau',
+          'Varanasi Pit-Looms',
+          'Kanchipuram Guild',
+        ]}
+        onExplore={() => {
+          const el = document.querySelector('.pavun-lookbook-chapter');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
 
       {/* CHAPTER 1: THE WEDDING CHAPTER */}
       <section className="pavun-lookbook-chapter">

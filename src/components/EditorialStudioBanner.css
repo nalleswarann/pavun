@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Editorial Studio Banner - Inspired by Modern High-Fashion Studio Shoot
+   Direct Reference Match: 3 Models on Cyclorama, Lowercase Wordmark, Right Text,
+   Bottom Provenance & Marquee Ribbon
+   Responsive across All Devices (Desktop 1440px, Tablet 768px, Mobile 375px)
+   ========================================================================== */
+
+.pavun-studio-hero {
+  position: relative;
+  width: 100%;
+  background-color: #121212;
+  box-sizing: border-box;
+  padding: 8px 12px 16px;
+  overflow: hidden;
+}
+
+/* Studio Cyclorama Box */
+.pavun-studio-stage {
+  position: relative;
+  width: 100%;
+  height: 86vh;
+  min-height: 580px;
+  max-height: 880px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 48%, #8e8a85 0%, #63605c 45%, #474542 75%, #383634 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+/* Ambient Studio Light Cone */
+.pavun-studio-light-radial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(0, 0, 0, 0.35) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Top Utility Bar (• Menu  ...  → Action)
+   -------------------------------------------------------------------------- */
+.pavun-studio-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 32px 0;
+  color: #ffffff;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.pavun-studio-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.pavun-studio-menu-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pavun-studio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: inline-block;
+}
+
+.pavun-studio-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.pavun-studio-cta-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Center Visual Stage (3 Models Standing Side-by-Side)
+   -------------------------------------------------------------------------- */
+.pavun-studio-models-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pavun-studio-lineup {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 980px;
+  height: 94%;
+  padding-bottom: 50px;
+  box-sizing: border-box;
+}
+
+/* Floor Contact Shadow */
+.pavun-studio-floor-shadow {
+  position: absolute;
+  bottom: 40px;
+  left: 5%;
+  right: 5%;
+  height: 50px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(20, 18, 16, 0.6) 0%, rgba(0, 0, 0, 0.25) 50%, transparent 80%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pavun-studio-model {
+  position: relative;
+  height: 96%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-studio-model--left {
+  flex: 0 0 30%;
+  max-width: 280px;
+  transform: translateY(-8px);
+}
+
+.pavun-studio-model--center {
+  flex: 0 0 34%;
+  max-width: 320px;
+  z-index: 3;
+  transform: translateY(0);
+}
+
+.pavun-studio-model--right {
+  flex: 0 0 30%;
+  max-width: 280px;
+  transform: translateY(-8px);
+}
+
+.pavun-studio-model__img-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pavun-studio-model__img {
+  width: 100%;
+  height: 100%;
+  max-height: 680px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  filter: brightness(0.96) contrast(1.04);
+}
+
+/* Single Wide Background Mode (Fallback) */
+.pavun-studio-single-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pavun-studio-single-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.pavun-studio-single-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.25) 0%, rgba(20, 20, 20, 0.45) 60%, rgba(10, 10, 10, 0.75) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Overlay Content: Wordmark (Left) + Editorial Narrative (Right)
+   -------------------------------------------------------------------------- */
+.pavun-studio-content-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 44px 34px;
+  box-sizing: border-box;
+  gap: 32px;
+  pointer-events: auto;
+}
+
+.pavun-studio-wordmark-wrap {
+  flex: 1 1 auto;
+}
+
+/* The signature lowercase high-contrast wordmark (dresscode style) */
+.pavun-studio-wordmark {
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 7.2vw, 104px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: #ffffff;
+  margin: 0;
+  text-transform: lowercase;
+  text-shadow: 0 3px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pavun-studio-tagline-wrap {
+  flex: 0 1 420px;
+  text-align: left;
+}
+
+.pavun-studio-tagline {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Utility Bar (Provenance + Socials + Running Marquee)
+   -------------------------------------------------------------------------- */
+.pavun-studio-bottombar {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  padding-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.pavun-studio-bottom-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 44px 10px;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.pavun-studio-provenance {
+  font-weight: 400;
+  max-width: 480px;
+}
+
+.pavun-studio-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pavun-studio-social-icon {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  padding: 0;
+}
+
+.pavun-studio-social-icon:hover {
+  color: #25D366;
+}
+
+.pavun-studio-social-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.pavun-studio-social-link:hover {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Running Marquee Ticker
+   -------------------------------------------------------------------------- */
+.pavun-studio-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+  user-select: none;
+}
+
+.pavun-studio-marquee {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+.pavun-studio-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  white-space: nowrap;
+  animation: studioMarqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.pavun-studio-marquee-wrap:hover .pavun-studio-marquee-track {
+  animation-play-state: paused;
+}
+
+.pavun-studio-marquee-item {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.52);
+  text-transform: capitalize;
+  transition: color 0.2s ease;
+}
+
+.pavun-studio-marquee-item:hover {
+  color: #ffffff;
+}
+
+@keyframes studioMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Responsive Adaptations for All Devices
+   ========================================================================== */
+
+/* Laptop & Compact Desktop (1024px - 1280px) */
+@media (max-width: 1280px) {
+  .pavun-studio-stage {
+    height: 82vh;
+  }
+
+  .pavun-studio-topbar,
+  .pavun-studio-content-row,
+  .pavun-studio-bottom-meta {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .pavun-studio-wordmark {
+    font-size: clamp(48px, 6.5vw, 84px);
+  }
+
+  .pavun-studio-tagline-wrap {
+    flex: 0 1 360px;
+  }
+}
+
+/* Tablet Screens (768px - 1023px) */
+@media (max-width: 1023px) {
+  .pavun-studio-stage {
+    height: 80vh;
+    min-height: 540px;
+  }
+
+  .pavun-studio-topbar {
+    padding: 18px 24px 0;
+  }
+
+  .pavun-studio-lineup {
+    max-width: 720px;
+    gap: 14px;
+    padding-bottom: 70px;
+  }
+
+  .pavun-studio-content-row {
+    padding: 0 24px 28px;
+    gap: 20px;
+  }
+
+  .pavun-studio-wordmark {
+    font-size: clamp(42px, 6vw, 68px);
+  }
+
+  .pavun-studio-tagline-wrap {
+    flex: 0 1 300px;
+  }
+
+  .pavun-studio-tagline {
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+
+  .pavun-studio-bottom-meta {
+    padding: 0 24px 8px;
+    font-size: 11px;
+  }
+}
+
+/* Mobile Screens (Under 768px - e.g. 375px / 390px / 412px) */
+@media (max-width: 767px) {
+  .pavun-studio-hero {
+    padding: 4px 6px 10px;
+  }
+
+  .pavun-studio-stage {
+    height: 84vh;
+    min-height: 520px;
+    border-radius: 10px;
+  }
+
+  .pavun-studio-topbar {
+    padding: 16px 18px 0;
+    font-size: 11.5px;
+  }
+
+  .pavun-studio-lineup {
+    gap: 8px;
+    padding-bottom: 120px;
+    max-width: 100%;
+  }
+
+  .pavun-studio-model--left {
+    flex: 0 0 26%;
+    opacity: 0.85;
+    transform: scale(0.92) translateY(-4px);
+  }
+
+  .pavun-studio-model--center {
+    flex: 0 0 46%;
+    transform: scale(1.02);
+  }
+
+  .pavun-studio-model--right {
+    flex: 0 0 26%;
+    opacity: 0.85;
+    transform: scale(0.92) translateY(-4px);
+  }
+
+  .pavun-studio-content-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 18px 20px;
+    gap: 10px;
+  }
+
+  .pavun-studio-wordmark {
+    font-size: clamp(38px, 11vw, 54px);
+    line-height: 0.95;
+  }
+
+  .pavun-studio-tagline-wrap {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+
+  .pavun-studio-tagline {
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .pavun-studio-bottom-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 0 18px 8px;
+  }
+
+  .pavun-studio-provenance {
+    font-size: 10.5px;
+    max-width: 100%;
+  }
+
+  .pavun-studio-socials {
+    gap: 12px;
+  }
+
+  .pavun-studio-marquee-track {
+    gap: 22px;
+    animation-duration: 20s;
+  }
+
+  .pavun-studio-marquee-item {
+    font-size: 10.5px;
+  }
+}
+
+/* Extra Small Phones (Under 380px) */
+@media (max-width: 380px) {
+  .pavun-studio-wordmark {
+    font-size: 34px;
+  }
+
+  .pavun-studio-tagline {
+    font-size: 11px;
+  }
+}
