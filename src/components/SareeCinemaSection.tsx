@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { WhatsAppIcon } from './Icons';
-import posterImage from '../assets/new_banner_sarees/saree_crimson_banarasi_desktop.jpg';
+import posterFilm1 from '../assets/new_banner_sarees/saree_bridal_ornate_desktop.jpg';
+import posterFilm2 from '../assets/new_banner_sarees/saree_temple_tissue_desktop.jpg';
 import './SareeCinemaSection.css';
 
 interface SareeCinemaSectionProps {
@@ -13,6 +14,7 @@ interface SareeFilm {
   title: string;
   subtitle: string;
   videoSrc: string;
+  poster: string;
 }
 
 const SAREE_FILMS: SareeFilm[] = [
@@ -21,12 +23,14 @@ const SAREE_FILMS: SareeFilm[] = [
     title: 'THE ROYAL SAREE DRAPE',
     subtitle: 'Capturing the sublime fluidity of pure handloom silk, intricate pallu pleats, and the regal cadence of a modern Indian bride.',
     videoSrc: '/videos/saree_film_1.mp4',
+    poster: posterFilm1,
   },
   {
     id: 'film-2',
     title: 'ZARI & TIMELESS MOVEMENT',
     subtitle: 'Woven with metallic silver and gold threads, celebrating centuries of sacred temple art and the ethereal luster of pure mulberry silk in motion.',
     videoSrc: '/videos/saree_film_2.mp4',
+    poster: posterFilm2,
   },
 ];
 
@@ -84,7 +88,7 @@ export const SareeCinemaSection: React.FC<SareeCinemaSectionProps> = ({
           ref={videoRef}
           className="pavun-cinema__video"
           src={activeFilm.videoSrc}
-          poster={posterImage}
+          poster={activeFilm.poster}
           autoPlay
           muted
           playsInline

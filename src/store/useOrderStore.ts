@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Order, CartItem, Address, OrderStatus, PaymentStatus } from '../types/ecommerce';
+import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
+import sareeKanjivaramTemple from '../assets/products/saree_kanjivaram_temple.jpg';
 
 const INITIAL_DEMO_ORDERS: Order[] = [
   {
@@ -30,7 +32,7 @@ const INITIAL_DEMO_ORDERS: Order[] = [
         variantSku: 'PVN-MK-91751',
         title: 'Navy Crepe V-neck Hand Embroidered Saree And Blouse Set',
         designer: 'Mrunal Khimji',
-        image: '/assets/mrunal_navy_full_front-De9VyQkr.jpg',
+        image: mrunalNavyFront,
         quantity: 1,
         unitPrice: 91751,
         totalPrice: 91751,
@@ -83,7 +85,7 @@ const INITIAL_DEMO_ORDERS: Order[] = [
         variantSku: 'PVN-SAR-2026-02',
         title: 'Kanjivaram Korvai Pure Zari Silk Saree in Emerald & Ruby',
         designer: 'PAVUN Atelier Heritage',
-        image: '/assets/saree_kanjivaram_temple-BsuFem3E.jpg',
+        image: sareeKanjivaramTemple,
         quantity: 1,
         unitPrice: 84500,
         totalPrice: 84500,

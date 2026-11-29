@@ -15,6 +15,7 @@ import {
   Layers,
 } from 'lucide-react';
 import type { OrderStatus, SareeCategory } from '../types/ecommerce';
+import sareeBanarasiKatan from '../assets/products/saree_banarasi_katan.jpg';
 import './AdminDashboardPage.css';
 
 interface AdminDashboardPageProps {
@@ -72,7 +73,7 @@ export function AdminDashboardPage({
       sizes: ['Standard 5.5m + 1m Blouse Piece', 'Ready-to-Wear Pre-Pleated'],
       sku: newSku,
       stock: newStock,
-      image: products[0]?.image || '/assets/saree_banarasi_katan.jpg',
+      image: products[0]?.image || sareeBanarasiKatan,
       description: newDescription,
       details: [
         `Craftsmanship: Genuine Handloom Silk Mark Certified`,
