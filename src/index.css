@@ -1,78 +1,51 @@
 /* ==========================================================================
-   Sagita Luxury Couture Serif Font (@font-face with local + webfont support)
+   Roaming - Elegant Luxury Serif Font
+   (@font-face with local system font, font-display: swap, and webfont support)
    ========================================================================== */
 @font-face {
-  font-family: 'Sagita';
-  src: local('Sagita'),
-       local('Sagita Regular'),
-       local('Sagita-Regular'),
-       local('Sagita Regular Regular'),
-       local('Sagita-Display'),
-       local('Sagita-Serif'),
-       url('/fonts/Sagita.woff2') format('woff2'),
-       url('/fonts/Sagita.woff') format('woff'),
-       url('/fonts/Sagita.otf') format('opentype'),
-       url('/fonts/Sagita.ttf') format('truetype');
+  font-family: 'Roaming';
+  src: local('Roaming'),
+       local('Roaming Regular'),
+       local('Roaming-Regular'),
+       local('Roaming Regular Regular'),
+       local('Roaming-Display'),
+       local('Roaming-Serif'),
+       local('Roaming Elegant'),
+       local('Roaming Elegant Luxury Serif');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Sagita';
-  src: local('Sagita Italic'),
-       local('Sagita-Italic'),
-       url('/fonts/Sagita-Italic.woff2') format('woff2'),
-       url('/fonts/Sagita-Italic.woff') format('woff'),
-       url('/fonts/Sagita-Italic.otf') format('opentype'),
-       url('/fonts/Sagita-Italic.ttf') format('truetype');
+  font-family: 'Roaming';
+  src: local('Roaming Italic'),
+       local('Roaming-Italic'),
+       local('Roaming Regular Italic'),
+       local('Roaming-Display-Italic');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Sagita';
-  src: local('Sagita Bold'),
-       local('Sagita-Bold'),
-       url('/fonts/Sagita-Bold.woff2') format('woff2'),
-       url('/fonts/Sagita-Bold.woff') format('woff'),
-       url('/fonts/Sagita-Bold.otf') format('opentype'),
-       url('/fonts/Sagita-Bold.ttf') format('truetype');
+  font-family: 'Roaming';
+  src: local('Roaming Medium'),
+       local('Roaming-Medium'),
+       local('Roaming SemiBold'),
+       local('Roaming-SemiBold');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roaming';
+  src: local('Roaming Bold'),
+       local('Roaming-Bold'),
+       local('Roaming Bold Bold');
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
-}
-
-/* ==========================================================================
-   Swagume Font (@font-face with local system font + webfont support)
-   ========================================================================== */
-@font-face {
-  font-family: 'Swagume';
-  src: local('Swagume'),
-       local('Swagume Regular'),
-       local('Swagume-Regular'),
-       local('Swagume-Personal-Use'),
-       local('Swagume-Trial'),
-       url('/fonts/Swagume.woff2') format('woff2'),
-       url('/fonts/Swagume.woff') format('woff'),
-       url('/fonts/Swagume.otf') format('opentype'),
-       url('/fonts/Swagume.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Swagume';
-  src: local('Swagume Italic'),
-       local('Swagume-Italic'),
-       url('/fonts/Swagume-Italic.woff2') format('woff2'),
-       url('/fonts/Swagume-Italic.woff') format('woff'),
-       url('/fonts/Swagume-Italic.otf') format('opentype'),
-       url('/fonts/Swagume-Italic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -107,10 +80,13 @@
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1ebc59;
 
-  /* Primary Typography - Sagita Luxury Couture Serif */
-  --font-logo: 'Sagita', 'Swagume', 'Bodoni Moda', 'Playfair Display', Didot, 'Cormorant Garamond', Georgia, serif;
-  --font-heading: 'Sagita', 'Swagume', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Sagita', 'Swagume', 'Cormorant Garamond', Garamond, Georgia, serif;
+  /* ========================================================================
+     Primary Brand Typography - Roaming Elegant Luxury Serif
+     ======================================================================== */
+  --font-logo: 'Roaming', 'Bodoni Moda', 'Playfair Display', Didot, 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Roaming', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Roaming', 'Bodoni Moda', 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-display: 'Roaming', 'Bodoni Moda', 'Cinzel', serif;
   --font-nav: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -190,3 +166,79 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: #999999;
 }
+
+/* ==========================================================================
+   Roaming - Elegant Luxury Serif: Global Typography & Cross-Device Weight Hierarchy
+   ========================================================================== */
+h1, h2, h3, h4, .pavun-reveal-title, .pavun-brand-masthead {
+  font-family: var(--font-heading);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desktop Displays (1025px+): Light-Regular refined weight with generous editorial tracking */
+@media (min-width: 1025px) {
+  h1 {
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    line-height: 1.18;
+  }
+  h2 {
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.22;
+  }
+  h3 {
+    font-weight: 400;
+    letter-spacing: 0.10em;
+    line-height: 1.28;
+  }
+  .pavun-product-card__title {
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Tablet Screens (768px - 1024px): Medium balance for balanced viewing distance */
+@media (max-width: 1024px) {
+  h1 {
+    font-weight: 450;
+    letter-spacing: 0.14em;
+    line-height: 1.20;
+  }
+  h2 {
+    font-weight: 450;
+    letter-spacing: 0.12em;
+    line-height: 1.24;
+  }
+  h3 {
+    font-weight: 450;
+    letter-spacing: 0.08em;
+    line-height: 1.30;
+  }
+}
+
+/* Mobile Screens (Under 768px): Reinforced 500 weight ensures delicate hairlines stay sharp on OLED/Retina */
+@media (max-width: 768px) {
+  h1 {
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    line-height: 1.22;
+  }
+  h2 {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+  }
+  h3 {
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.28;
+  }
+  .pavun-product-card__title {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+}
+
