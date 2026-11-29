@@ -133,7 +133,7 @@
   width: 100%;
   aspect-ratio: 2 / 3;
   background-color: #f7f4ee;
-  border-radius: 4px;
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
   border: 1px solid #eee8df;
@@ -917,7 +917,7 @@
 .az-pdp__pairing-card {
   background-color: #ffffff;
   border: 1px solid #e8e2d8;
-  border-radius: 4px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -932,6 +932,7 @@
 .az-pdp__pairing-img-wrap {
   width: 100%;
   aspect-ratio: 3 / 4;
+  border-radius: 12px 12px 0 0;
   overflow: hidden;
   background-color: #f7f4ee;
 }
@@ -1011,6 +1012,8 @@
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
   transition: transform 0.2s ease;
 }
 
@@ -1024,7 +1027,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background-color: #f7f4ee;
-  border-radius: 2px;
+  border-radius: 12px 12px 0 0;
 }
 
 .az-pdp__similar-img {
@@ -1328,7 +1331,7 @@
   max-height: 90vh;
   object-fit: contain;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+  border-radius: 12px;
 }
 
 .az-pdp__lightbox-close {
@@ -1428,6 +1431,27 @@
     flex-shrink: 0;
     scroll-snap-align: start;
     aspect-ratio: 2 / 3;
+    border-radius: 10px;
+  }
+
+  .az-pdp__pairing-card {
+    border-radius: 10px;
+  }
+
+  .az-pdp__pairing-img-wrap {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .az-pdp__similar-card {
+    border-radius: 10px;
+  }
+
+  .az-pdp__similar-img-wrap {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .az-pdp__lightbox-img {
+    border-radius: 8px;
   }
 
   .az-pdp__title {

@@ -11,6 +11,8 @@ export interface CartDrawerProps {
   onRemoveItem: (index: number) => void;
   onClearCart?: () => void;
   onExploreProducts?: () => void;
+  onNavigateCartPage?: () => void;
+  onNavigateCheckout?: () => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -21,6 +23,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onRemoveItem,
   onClearCart,
   onExploreProducts,
+  onNavigateCartPage,
+  onNavigateCheckout,
 }) => {
   const [promoCode, setPromoCode] = useState('');
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
@@ -426,10 +430,45 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="button"
               className="pavun-cart-checkout-btn"
-              onClick={handleStartCheckout}
+              onClick={() => {
+                if (onNavigateCheckout) {
+                  onClose();
+                  onNavigateCheckout();
+                } else {
+                  handleStartCheckout();
+                }
+              }}
             >
               PROCEED TO SECURE CHECKOUT
             </button>
+
+            {onNavigateCartPage && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onNavigateCartPage();
+                }}
+                className="pavun-cart-secondary-view-btn"
+                style={{
+                  width: '100%',
+                  marginTop: '8px',
+                  padding: '10px',
+                  background: 'transparent',
+                  border: '1px solid var(--color-sand-beige, #E6DCC8)',
+                  borderRadius: '2px',
+                  fontFamily: 'var(--font-nav)',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  letterSpacing: '0.12em',
+                  color: 'var(--color-emerald-green, #0B4D3B)',
+                  cursor: 'pointer',
+                  textTransform: 'uppercase',
+                }}
+              >
+                VIEW FULL SHOPPING BAG
+              </button>
+            )}
 
             <a
               href="https://wa.me/919876543210?text=Hi%20PAVUN%20Team%2C%20I%20have%20items%20in%20my%20bag%20and%20would%20like%20stylist%20assistance."

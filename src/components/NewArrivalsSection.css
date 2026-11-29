@@ -185,6 +185,8 @@
   scroll-snap-align: start;
   background-color: #ffffff;
   border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -203,6 +205,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
+  border-radius: 12px 12px 0 0;
   overflow: hidden;
   background-color: #f1ede8;
 }
@@ -495,6 +498,11 @@
     flex: 0 0 78vw;
     min-width: 250px;
     max-width: 300px;
+    border-radius: 10px;
+  }
+
+  .pavun-new-arrivals__media {
+    border-radius: 10px 10px 0 0;
   }
 
   /* On mobile touch devices, keep actions accessible */

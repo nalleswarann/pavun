@@ -1,0 +1,433 @@
+/* ==========================================================================
+   PAVUN Haute Couture - Order Success Page Styles
+   ========================================================================== */
+
+.pavun-order-success-page {
+  width: 100%;
+  min-height: 85vh;
+  background-color: var(--color-bg, #F8F7F0);
+  color: #111111;
+  padding: 48px 0 100px;
+}
+
+.pavun-order-success-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.pavun-success-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.pavun-success-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 12px 30px rgba(11, 77, 59, 0.25);
+}
+
+.pavun-success-badge {
+  display: inline-block;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  color: var(--color-emerald-green, #0B4D3B);
+  font-family: var(--font-nav);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.pavun-success-title {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0 0 10px;
+}
+
+.pavun-success-subtitle {
+  font-family: var(--font-nav);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #5c5750;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.pavun-success-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pavun-success-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pavun-success-primary-btn:hover {
+  background-color: var(--color-royal-green, #1A6A53);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 77, 59, 0.2);
+}
+
+.pavun-success-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--color-emerald-green, #0B4D3B);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  padding: 12px 20px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-success-secondary-btn:hover {
+  background-color: var(--color-ivory, #F8F7F0);
+  border-color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* Cards */
+.pavun-success-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(11, 77, 59, 0.04);
+}
+
+.pavun-timeline-card {
+  margin-bottom: 32px;
+}
+
+.pavun-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-bottom: 24px;
+}
+
+.pavun-card-header h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  margin: 0;
+}
+
+.pavun-card-header p {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #777169;
+  margin: 2px 0 0;
+}
+
+/* Timeline */
+.pavun-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.pavun-timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.pavun-timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ede7dd;
+  color: #777169;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  z-index: 2;
+}
+
+.pavun-timeline-step--completed .pavun-timeline-dot {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+}
+
+.pavun-timeline-info strong {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #111111;
+  margin-bottom: 2px;
+}
+
+.pavun-timeline-info span {
+  font-family: var(--font-nav);
+  font-size: 10px;
+  color: #8c867c;
+}
+
+.pavun-delivery-estimate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* Grid Layout */
+.pavun-success-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.pavun-section-subtitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0 0 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Item List */
+.pavun-success-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pavun-success-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.pavun-success-item__img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #f7f3ee;
+}
+
+.pavun-success-item__details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pavun-item-designer {
+  font-family: var(--font-nav);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-antique-gold, #D4AF7C);
+}
+
+.pavun-item-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: #111111;
+  margin: 2px 0 4px;
+}
+
+.pavun-item-meta {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #77726b;
+}
+
+.pavun-item-price {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-top: 4px;
+}
+
+.pavun-card-divider {
+  height: 1px;
+  background-color: var(--color-sand-beige, #E6DCC8);
+  margin: 18px 0;
+}
+
+/* Summary Breakdown */
+.pavun-summary-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pavun-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  color: #555047;
+}
+
+.pavun-breakdown-row--discount {
+  color: #0b4d3b;
+  font-weight: 600;
+}
+
+.pavun-breakdown-total {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-nav);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* Info Column */
+.pavun-info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pavun-info-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-info-group__title strong {
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pavun-info-text {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #444038;
+  margin: 0;
+}
+
+.pavun-paid-pill {
+  display: inline-block;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.pavun-concierge-callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background-color: #f0f7f3;
+  border: 1px solid #c2e2cf;
+  border-radius: 8px;
+  padding: 14px;
+  color: #0b4d3b;
+}
+
+.pavun-concierge-callout strong {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.pavun-concierge-callout p {
+  font-family: var(--font-nav);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #3b5f49;
+  margin: 0;
+}
+
+.pavun-return-home-btn {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  padding: 14px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-emerald-green, #0B4D3B);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-return-home-btn:hover {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .pavun-timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .pavun-success-grid {
+    grid-template-columns: 1fr;
+  }
+}

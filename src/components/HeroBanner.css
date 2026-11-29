@@ -314,7 +314,7 @@
   width: 100%;
   cursor: pointer;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 12px;
   background-color: #f0ebe4;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
@@ -328,6 +328,7 @@
 .pavun-wedding-chapter__photo-wrap {
   position: relative;
   width: 100%;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -795,6 +796,14 @@
   .pavun-wedding-chapter__grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .pavun-wedding-chapter__photo-card {
+    border-radius: 10px;
+  }
+
+  .pavun-wedding-chapter__photo-wrap {
+    border-radius: 10px;
   }
 
   .pavun-wedding-chapter__col--1 {

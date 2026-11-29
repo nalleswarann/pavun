@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { PageId, Product, CartItem } from './types/ecommerce';
+import type { PageId, Product, Order } from './types/ecommerce';
 import { PRODUCTS } from './data/products';
 import Header from './components/Header';
 import MobileDrawer from './components/MobileDrawer';
@@ -20,9 +20,20 @@ import LookbookPage from './pages/LookbookPage';
 import StoresPage from './pages/StoresPage';
 import ContactPage from './pages/ContactPage';
 import ProductPage from './pages/ProductPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderSuccessPage from './pages/OrderSuccessPage';
+import AccountPage from './pages/AccountPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+
 import ScrollytellingTracker from './components/ScrollytellingTracker';
 import useScrollReveal from './hooks/useScrollReveal';
 import useSmoothScroll from './hooks/useSmoothScroll';
+
+// Zustand Global State
+import { useCartStore } from './store/useCartStore';
+import { useWishlistStore } from './store/useWishlistStore';
+import { useOrderStore } from './store/useOrderStore';
 
 import './App.css';
 
@@ -40,11 +51,30 @@ export function App() {
       'stores',
       'contact',
       'product',
+      'cart',
+      'checkout',
+      'order-success',
+      'account',
+      'admin',
     ];
     return validPages.includes(rawHash) ? rawHash : 'home';
   });
 
-  // Keep state synced with browser URL hash navigation (back/forward & direct links)
+  // Global Store Bindings
+  const { items: cartStoreItems, addItem: addToCartStore, removeItem: removeCartStoreItem, updateQuantity: updateCartStoreQty, clearCart: clearCartStore, getItemCount } = useCartStore();
+  const { wishlistIds, toggleWishlist } = useWishlistStore();
+  const { currentOrder } = useOrderStore();
+
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(PRODUCTS[0]);
+  const [completedOrder, setCompletedOrder] = useState<Order | null>(currentOrder);
+
+  // Modals & Drawers state
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCustomerCareOpen, setIsCustomerCareOpen] = useState(false);
+
+  // Sync state with browser URL hash navigation (back/forward & direct links)
   useEffect(() => {
     const onHashChange = () => {
       const rawHash = window.location.hash.replace('#', '') as PageId;
@@ -59,6 +89,11 @@ export function App() {
         'stores',
         'contact',
         'product',
+        'cart',
+        'checkout',
+        'order-success',
+        'account',
+        'admin',
       ];
       if (rawHash && validPages.includes(rawHash)) {
         setActiveNav(rawHash);
@@ -70,30 +105,13 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Activate modern scroll animations on every route navigation & mount
+  // Activate scroll animations on route navigation & mount
   useScrollReveal(activeNav);
 
-  // E-commerce state
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      product: PRODUCTS[0], // Pure Banarasi Katan Silk Shikargah Saree
-      quantity: 1,
-      selectedSize: 'Standard 5.5m + 1m Blouse Piece',
-    },
-  ]);
-  const [wishlistIds, setWishlistIds] = useState<string[]>(['sar-01', 'sar-02']);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  // Total cart count from Zustand
+  const cartCount = getItemCount();
 
-  // Modals & Drawers state
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isCustomerCareOpen, setIsCustomerCareOpen] = useState(false);
-
-  // Total cart count
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
-  // Preserves 100% native zero-lag 120Hz/144Hz compositor scrolling
+  // Preserves 100% native compositor scrolling
   const isAnyModalOpen = isMobileMenuOpen || isSearchOpen || isCartOpen || isCustomerCareOpen;
   useSmoothScroll({ enabled: false, isModalOpen: isAnyModalOpen });
 
@@ -102,49 +120,24 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeNav]);
 
-  // Cart operations
+  // Cart operations routed to Zustand
   const handleAddToCart = (product: Product, size: string, quantity = 1) => {
-    setCartItems((prev) => {
-      const existingIdx = prev.findIndex(
-        (item) => item.product.id === product.id && item.selectedSize === size
-      );
-      if (existingIdx > -1) {
-        const updated = [...prev];
-        updated[existingIdx].quantity += quantity;
-        return updated;
-      }
-      return [...prev, { product, quantity, selectedSize: size }];
-    });
+    addToCartStore(product, size, quantity);
     setIsCartOpen(true);
   };
 
   const handleUpdateQuantity = (index: number, newQty: number) => {
-    if (newQty <= 0) {
-      handleRemoveItem(index);
-      return;
+    const item = cartStoreItems[index];
+    if (item) {
+      updateCartStoreQty(item.id, newQty);
     }
-    setCartItems((prev) => {
-      const updated = [...prev];
-      updated[index] = { ...updated[index], quantity: newQty };
-      return updated;
-    });
   };
 
   const handleRemoveItem = (index: number) => {
-    setCartItems((prev) => prev.filter((_, idx) => idx !== index));
-  };
-
-  const handleClearCart = () => {
-    setCartItems([]);
-  };
-
-  // Wishlist toggle
-  const handleToggleWishlist = (product: Product) => {
-    setWishlistIds((prev) =>
-      prev.includes(product.id)
-        ? prev.filter((id) => id !== product.id)
-        : [...prev, product.id]
-    );
+    const item = cartStoreItems[index];
+    if (item) {
+      removeCartStoreItem(item.id);
+    }
   };
 
   // Navigation router
@@ -160,6 +153,11 @@ export function App() {
       'stores',
       'contact',
       'product',
+      'cart',
+      'checkout',
+      'order-success',
+      'account',
+      'admin',
     ];
     let target = page.replace('#', '') as PageId;
     if (target === ('lehengas' as PageId) || target === ('suits' as PageId)) {
@@ -187,10 +185,17 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOrderComplete = (order: Order) => {
+    setCompletedOrder(order);
+    setActiveNav('order-success');
+    window.location.hash = 'order-success';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="pavun-app-root">
       {/* Luxury Scrollytelling Floating Chapter Rail */}
-      <ScrollytellingTracker currentPage={activeNav} />
+      {activeNav === 'home' && <ScrollytellingTracker currentPage={activeNav} />}
 
       {/* Main Fluid Site Container */}
       <div className="pavun-main-wrapper">
@@ -204,8 +209,8 @@ export function App() {
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           onOpenSearch={() => setIsSearchOpen(true)}
           onOpenCart={() => setIsCartOpen(true)}
-          onOpenWishlist={() => setIsCartOpen(true)}
-          onOpenAccount={() => setIsCustomerCareOpen(true)}
+          onOpenWishlist={() => handleNavigate('account')}
+          onOpenAccount={() => handleNavigate('account')}
           onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
         />
 
@@ -221,7 +226,7 @@ export function App() {
                 onQuickView={(p) => handleOpenProduct(p)}
                 onAddToCart={(p, size) => handleAddToCart(p, size, 1)}
                 wishlistIds={wishlistIds}
-                onToggleWishlist={handleToggleWishlist}
+                onToggleWishlist={toggleWishlist}
                 onExploreCategory={(cat) => handleNavigate(cat)}
               />
               <ShopBySilhouetteSection
@@ -251,7 +256,7 @@ export function App() {
               onQuickView={(p) => handleOpenProduct(p)}
               onAddToCart={(p, size) => handleAddToCart(p, size, 1)}
               wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
+              onToggleWishlist={toggleWishlist}
               onNavigateHome={() => handleNavigate('home')}
               onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
             />
@@ -270,12 +275,58 @@ export function App() {
               product={selectedProduct}
               onAddToCart={(p, size, qty) => handleAddToCart(p, size, qty)}
               wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
+              onToggleWishlist={toggleWishlist}
               onNavigateHome={() => handleNavigate('home')}
               onNavigateCategory={(cat) => handleNavigate(cat)}
               onSelectProduct={(p) => handleOpenProduct(p)}
               onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
               onOpenCart={() => setIsCartOpen(true)}
+            />
+          )}
+
+          {activeNav === 'cart' && (
+            <CartPage
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateCheckout={() => handleNavigate('checkout')}
+              onNavigateProduct={(item) => handleOpenProduct(item.product)}
+              onExploreProducts={() => handleNavigate('sarees')}
+            />
+          )}
+
+          {activeNav === 'checkout' && (
+            <CheckoutPage
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateCart={() => handleNavigate('cart')}
+              onOrderComplete={handleOrderComplete}
+            />
+          )}
+
+          {activeNav === 'order-success' && (
+            <OrderSuccessPage
+              order={completedOrder}
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateAccount={() => handleNavigate('account')}
+            />
+          )}
+
+          {activeNav === 'account' && (
+            <AccountPage
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateProduct={(productId) => {
+                const p = PRODUCTS.find((prod) => prod.id === productId);
+                handleOpenProduct(p);
+              }}
+              onNavigateAdmin={() => handleNavigate('admin')}
+            />
+          )}
+
+          {activeNav === 'admin' && (
+            <AdminDashboardPage
+              onNavigateHome={() => handleNavigate('home')}
+              onNavigateProduct={(productId) => {
+                const p = PRODUCTS.find((prod) => prod.id === productId);
+                handleOpenProduct(p);
+              }}
             />
           )}
 
@@ -295,10 +346,12 @@ export function App() {
         </main>
 
         {/* Haute Couture Footer */}
-        <Footer
-          onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
-          onNavigatePage={handleNavigate}
-        />
+        {activeNav !== 'admin' && (
+          <Footer
+            onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
+            onNavigatePage={handleNavigate}
+          />
+        )}
       </div>
 
       {/* Mobile Drawer (Slide-in Navigation) */}
@@ -329,11 +382,13 @@ export function App() {
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
+        cartItems={cartStoreItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
+        onClearCart={clearCartStore}
         onExploreProducts={() => handleNavigate('sarees')}
+        onNavigateCartPage={() => handleNavigate('cart')}
+        onNavigateCheckout={() => handleNavigate('checkout')}
       />
 
       {/* WhatsApp Concierge Customer Care Modal */}

@@ -9,6 +9,7 @@
   background-color: #ffffff;
   cursor: pointer;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(9, 60, 46, 0.06);
 }
@@ -23,6 +24,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
+  border-radius: 12px 12px 0 0;
   overflow: hidden;
   background-color: #f7f3ee;
 }
@@ -265,6 +267,12 @@
 
 /* Mobile & Tablet Fine-tuning */
 @media (max-width: 768px) {
+  .pavun-product-card {
+    border-radius: 10px;
+  }
+  .pavun-product-card__media {
+    border-radius: 10px 10px 0 0;
+  }
   .pavun-product-card__details {
     padding: 12px 10px 10px;
   }

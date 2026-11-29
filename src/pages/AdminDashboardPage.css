@@ -1,0 +1,599 @@
+/* ==========================================================================
+   PAVUN Haute Couture - Admin Dashboard Styles
+   ========================================================================== */
+
+.pavun-admin-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f7f6f2;
+  color: #111111;
+  padding-bottom: 90px;
+}
+
+.pavun-admin-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.pavun-admin-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+  padding: 20px 0;
+  margin-bottom: 28px;
+}
+
+.pavun-admin-header .pavun-admin-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pavun-admin-back-btn {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.pavun-admin-badge {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-antique-gold, #D4AF7C);
+  text-transform: uppercase;
+}
+
+.pavun-admin-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0;
+}
+
+.pavun-admin-header__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #666057;
+}
+
+.pavun-admin-env {
+  color: #1a7a4c;
+  font-weight: 600;
+}
+
+/* Nav */
+.pavun-admin-nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+  margin-bottom: 32px;
+  overflow-x: auto;
+}
+
+.pavun-admin-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 20px;
+  font-family: var(--font-nav);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #666057;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pavun-admin-nav-item:hover {
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-admin-nav-item--active {
+  color: var(--color-emerald-green, #0B4D3B);
+  border-bottom-color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* KPI Grid */
+.pavun-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.pavun-kpi-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(11, 77, 59, 0.03);
+}
+
+.pavun-kpi-label {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #777168;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pavun-kpi-val {
+  font-family: var(--font-nav);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-bottom: 6px;
+}
+
+.pavun-kpi-val--alert {
+  color: #b45309;
+}
+
+.pavun-kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pavun-kpi-trend--up {
+  color: #15803d;
+}
+
+.pavun-kpi-sub {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #8c867c;
+}
+
+/* Section Card */
+.pavun-admin-sec-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 18px rgba(11, 77, 59, 0.04);
+}
+
+.pavun-sec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pavun-sec-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0;
+}
+
+.pavun-admin-link-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-antique-gold, #D4AF7C);
+  cursor: pointer;
+}
+
+/* Tables */
+.pavun-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+.pavun-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background-color: #ffffff;
+}
+
+.pavun-admin-table th {
+  background-color: var(--color-ivory, #F8F7F0);
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555047;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+.pavun-admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0ebe2;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  color: #222222;
+  vertical-align: middle;
+}
+
+.pavun-admin-table tr:hover td {
+  background-color: #faf8f5;
+}
+
+.pavun-pill-paid {
+  display: inline-block;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pavun-pill-status {
+  display: inline-block;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pavun-pill-active {
+  display: inline-block;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Actions Bar */
+.pavun-table-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pavun-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 6px;
+  padding: 10px 14px;
+  width: 360px;
+}
+
+.pavun-search-bar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-nav);
+  font-size: 12px;
+}
+
+.pavun-admin-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-admin-add-btn:hover {
+  background-color: var(--color-royal-green, #1A6A53);
+}
+
+.pavun-admin-prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pavun-admin-thumb {
+  width: 44px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #f5f2eb;
+}
+
+.pavun-admin-prod-cell strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  color: #111111;
+}
+
+.pavun-admin-prod-cell span {
+  font-size: 10.5px;
+  color: #777168;
+}
+
+.pavun-cat-tag {
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  text-transform: capitalize;
+}
+
+.pavun-stock-badge {
+  font-weight: 600;
+  color: #15803d;
+}
+
+.pavun-stock-badge--low {
+  color: #b45309;
+}
+
+.pavun-actions-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.pavun-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555047;
+  transition: all 0.2s ease;
+}
+
+.pavun-icon-btn:hover {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  border-color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-icon-btn--del:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* Inventory Stepper */
+.pavun-stock-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pavun-btn-stock-adj {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #555048;
+}
+
+.pavun-btn-stock-adj:hover {
+  background-color: #ece6dc;
+}
+
+.pavun-btn-stock-adj--plus {
+  color: #166534;
+}
+
+.pavun-stock-num {
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.pavun-low-stock-alert {
+  color: #b45309;
+}
+
+.pavun-status-select {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  outline: none;
+}
+
+/* Coupons Grid */
+.pavun-coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.pavun-coupon-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(11, 77, 59, 0.03);
+}
+
+.pavun-coupon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pavun-coupon-header strong {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-coupon-badge {
+  background-color: #d1fae5;
+  color: #065f46;
+  font-family: var(--font-nav);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pavun-coupon-card p {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  color: #555047;
+  margin: 0 0 12px;
+}
+
+.pavun-coupon-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-nav);
+  font-size: 10.5px;
+  color: #8c867c;
+  padding-top: 10px;
+  border-top: 1px solid #f0eee8;
+}
+
+/* Modal Overlay */
+.pavun-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.pavun-modal-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.pavun-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+.pavun-modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0;
+}
+
+.pavun-modal-header button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pavun-modal-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pavun-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pavun-btn-cancel {
+  background: none;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+}
+
+.pavun-btn-submit {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  border: none;
+  border-radius: 4px;
+  padding: 10px 22px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .pavun-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pavun-coupons-grid {
+    grid-template-columns: 1fr;
+  }
+}

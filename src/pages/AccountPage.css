@@ -1,0 +1,559 @@
+/* ==========================================================================
+   PAVUN Haute Couture - Customer Account Portal Styles
+   ========================================================================== */
+
+.pavun-account-page {
+  width: 100%;
+  min-height: 85vh;
+  background-color: var(--color-bg, #F8F7F0);
+  color: #111111;
+  padding: 32px 0 90px;
+}
+
+.pavun-account-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.pavun-account-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  color: #7a746c;
+  margin-bottom: 24px;
+}
+
+.pavun-account-breadcrumb__link {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pavun-account-breadcrumb__curr {
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* Top Banner */
+.pavun-account-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 18px rgba(11, 77, 59, 0.04);
+}
+
+.pavun-account-hero__info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pavun-account-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-emerald-green, #0B4D3B) 0%, var(--color-royal-green, #1A6A53) 100%);
+  color: var(--color-antique-gold, #D4AF7C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  border: 2px solid var(--color-antique-gold, #D4AF7C);
+}
+
+.pavun-account-tag {
+  display: inline-block;
+  font-family: var(--font-nav);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-antique-gold, #D4AF7C);
+  margin-bottom: 4px;
+}
+
+.pavun-account-name {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0 0 4px;
+}
+
+.pavun-account-email {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  color: #6d675e;
+  margin: 0;
+}
+
+.pavun-account-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.pavun-account-admin-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  color: var(--color-emerald-green, #0B4D3B);
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-account-admin-switch-btn:hover {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+}
+
+.pavun-account-open-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-account-open-admin-btn:hover {
+  background-color: var(--color-royal-green, #1A6A53);
+}
+
+/* Tabs */
+.pavun-account-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+
+.pavun-account-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 18px;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6a645b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pavun-account-tab:hover {
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-account-tab--active {
+  color: var(--color-emerald-green, #0B4D3B);
+  border-bottom-color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-account-tab--logout {
+  margin-left: auto;
+  color: #b33939;
+}
+
+/* Orders List */
+.pavun-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pavun-order-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(11, 77, 59, 0.03);
+}
+
+.pavun-order-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.pavun-order-date {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #7a746c;
+}
+
+.pavun-order-num {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 2px 0 0;
+}
+
+.pavun-order-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pavun-status-badge {
+  font-family: var(--font-nav);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.pavun-status-badge--confirmed {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.pavun-status-badge--atelier {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.pavun-status-badge--dispatched {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.pavun-status-badge--delivered {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.pavun-order-total-pill {
+  font-family: var(--font-nav);
+  font-size: 14px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.pavun-order-shipping-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  color: #444039;
+}
+
+.pavun-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+.pavun-order-item-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.pavun-order-item-img {
+  width: 56px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #f7f3ee;
+}
+
+.pavun-order-item-meta {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pavun-item-title-link {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: #111111;
+  margin: 2px 0 4px;
+  cursor: pointer;
+}
+
+.pavun-item-title-link:hover {
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-order-item-meta span {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #6a645d;
+}
+
+.pavun-order-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.pavun-order-dest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #777169;
+}
+
+.pavun-order-receipt-btn {
+  background: none;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pavun-order-receipt-btn:hover {
+  background-color: var(--color-ivory, #F8F7F0);
+  border-color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* Addresses */
+.pavun-addresses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pavun-addresses-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-add-address-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-antique-gold, #D4AF7C);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pavun-address-form-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.pavun-address-form-card h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-bottom: 16px;
+}
+
+.pavun-save-address-btn {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.pavun-addresses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.pavun-address-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pavun-address-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pavun-address-card__top strong {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: #111111;
+}
+
+.pavun-default-badge {
+  font-family: var(--font-nav);
+  font-size: 9px;
+  font-weight: 700;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-antique-gold, #D4AF7C);
+  color: var(--color-emerald-green, #0B4D3B);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.pavun-address-text {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555047;
+  flex-grow: 1;
+  margin: 0 0 16px;
+}
+
+.pavun-address-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+.pavun-addr-set-default {
+  background: none;
+  border: none;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: var(--color-emerald-green, #0B4D3B);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.pavun-addr-delete {
+  background: none;
+  border: none;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: #b33939;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* Profile Card */
+.pavun-profile-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.pavun-profile-card h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-bottom: 24px;
+}
+
+.pavun-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.pavun-profile-grid label {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #6a645d;
+  margin-bottom: 6px;
+}
+
+.pavun-profile-assurance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f0f7f3;
+  border: 1px solid #c2e2cf;
+  border-radius: 6px;
+  padding: 14px;
+  font-family: var(--font-nav);
+  font-size: 11.5px;
+  color: #0b4d3b;
+}
+
+@media (max-width: 768px) {
+  .pavun-account-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .pavun-account-hero__actions {
+    align-items: flex-start;
+  }
+  .pavun-addresses-grid,
+  .pavun-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

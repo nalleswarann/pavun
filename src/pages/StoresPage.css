@@ -168,6 +168,7 @@
 .pavun-store-card {
   background-color: #ffffff;
   border: 1px solid #eae5db;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -178,6 +179,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
+  border-radius: 12px 12px 0 0;
   overflow: hidden;
   background-color: #f7f3ee;
 }
@@ -355,6 +357,8 @@
 .pavun-booking-card {
   background-color: #ffffff;
   border: 1px solid #e5dfd4;
+  border-radius: 12px;
+  overflow: hidden;
   padding: 48px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
 }
@@ -574,11 +578,18 @@
   .pavun-stores-list-sec {
     padding: 30px 16px 60px;
   }
+  .pavun-store-card {
+    border-radius: 10px;
+  }
+  .pavun-store-card__media {
+    border-radius: 10px 10px 0 0;
+  }
   .pavun-booking-section {
     padding: 20px 16px 60px;
   }
   .pavun-booking-card {
     padding: 28px 18px;
+    border-radius: 10px;
   }
   .pavun-booking-form-grid {
     grid-template-columns: 1fr;

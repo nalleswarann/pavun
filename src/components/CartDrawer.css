@@ -163,6 +163,8 @@
   gap: 16px;
   background-color: #ffffff;
   border: 1px solid #ebe5dc;
+  border-radius: 10px;
+  overflow: hidden;
   padding: 14px;
 }
 
@@ -171,6 +173,7 @@
   height: 104px;
   flex-shrink: 0;
   background-color: #f7f3ee;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -616,5 +619,11 @@
 @media (max-width: 480px) {
   .pavun-cart-drawer {
     max-width: 100%;
+  }
+  .pavun-cart-item {
+    border-radius: 8px;
+  }
+  .pavun-cart-item__media {
+    border-radius: 6px;
   }
 }

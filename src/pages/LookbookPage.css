@@ -133,6 +133,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
 }
@@ -253,6 +254,7 @@
 .pavun-lookbook-duo__card {
   position: relative;
   background-color: #ffffff;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
 }
@@ -260,6 +262,7 @@
 .pavun-lookbook-duo__card img {
   width: 100%;
   aspect-ratio: 4 / 3.8;
+  border-radius: 12px 12px 0 0;
   object-fit: cover;
   display: block;
   transition: transform 0.6s ease;
@@ -298,12 +301,15 @@
   background-color: #ffffff;
   margin-top: 40px;
   padding: 32px;
+  border-radius: 12px;
+  overflow: hidden;
   border: 1px solid #ebe5dc;
 }
 
 .pavun-lookbook-highlight__img img {
   width: 100%;
   aspect-ratio: 4 / 3;
+  border-radius: 8px;
   object-fit: cover;
   display: block;
 }
@@ -330,6 +336,9 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+  .pavun-lookbook-spread__hero-img {
+    border-radius: 10px;
+  }
   .pavun-lookbook-spread--reversed .pavun-lookbook-spread__hero-img {
     order: 1;
   }
@@ -340,9 +349,16 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
+  .pavun-lookbook-duo__card {
+    border-radius: 10px;
+  }
+  .pavun-lookbook-duo__card img {
+    border-radius: 10px 10px 0 0;
+  }
   .pavun-lookbook-highlight {
     grid-template-columns: 1fr;
     padding: 20px;
+    border-radius: 10px;
   }
   .pavun-lookbook-chapter {
     padding: 48px 16px;

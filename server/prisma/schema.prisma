@@ -1,0 +1,556 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// -----------------------------------------------------------------------------
+// 1. AUTHENTICATION & ACCESS CONTROL (RBAC)
+// -----------------------------------------------------------------------------
+
+enum RoleName {
+  CUSTOMER
+  ADMIN
+  STAFF
+  ATELIER_MANAGER
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  fullName     String
+  phone        String?       @unique
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  roles        UserRole[]
+  profile      CustomerProfile?
+  addresses    UserAddress[]
+  orders       Order[]
+  carts        Cart[]
+  wishlists    Wishlist[]
+  reviews      ProductReview[]
+  auditLogs    AuditLog[]
+  notifications Notification[]
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        RoleName         @unique
+  description String?
+  users       UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(uuid())
+  action      String           // e.g. "product:create", "order:refund"
+  resource    String           // e.g. "products", "orders", "inventory"
+  roles       RolePermission[]
+
+  @@unique([action, resource])
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model CustomerProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferredDrape  String?  // e.g. "Traditional South Indian / Madisar / Pre-Pleated"
+  bridalOccasion  DateTime?
+  customNotes     String?
+}
+
+model UserAddress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName    String
+  phone       String
+  street      String
+  apartment   String?
+  city        String
+  state       String
+  pincode     String
+  country     String   @default("India")
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orders      Order[]
+}
+
+// -----------------------------------------------------------------------------
+// 2. PRODUCT CATALOG & CATEGORIES
+// -----------------------------------------------------------------------------
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  parentId    String?
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Collection {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  bannerImage String?
+  isFeatured  Boolean   @default(false)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+enum ClothingType {
+  SAREE
+  BLOUSE
+  KURTI
+  LEHENGA
+  ACCESSORY
+}
+
+model Product {
+  id               String          @id @default(uuid())
+  sku              String          @unique
+  title            String
+  subtitle         String?
+  designer         String?         @default("PAVUN Atelier")
+  clothingType     ClothingType    @default(SAREE)
+  categoryId       String
+  category         Category        @relation(fields: [categoryId], references: [id])
+  collectionId     String?
+  collection       Collection?     @relation(fields: [collectionId], references: [id])
+  priceInPaise     Int             // e.g. 9175100 = ₹91,751.00
+  originalPrice    Int?
+  fabric           String
+  color            String
+  description      String
+  careInstructions String[]
+  isPublished      Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  images           ProductImage[]
+  attributes       ProductAttribute[]
+  variants         ProductVariant[]
+  reviews          ProductReview[]
+}
+
+model ProductImage {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+}
+
+model ProductAttribute {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String   // e.g., "Zari Type", "Weave Technique", "Blouse Piece"
+  value     String   // e.g., "Pure Silver Zari Electroplated in 24K Gold"
+}
+
+// -----------------------------------------------------------------------------
+// 3. PRODUCT VARIANTS & SKU INVENTORY
+// -----------------------------------------------------------------------------
+
+model ProductVariant {
+  id           String          @id @default(uuid())
+  productId    String
+  product      Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku          String          @unique // Unique Barcode / SKU per variant
+  title        String          // e.g. "Size 34 - Corset Boned" or "Standard 5.5m + Unstitched Piece"
+  priceInPaise Int
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  attributeValues VariantAttributeValue[]
+  inventoryItems  InventoryItem[]
+  cartItems       CartItem[]
+}
+
+model VariantAttributeValue {
+  id        String         @id @default(uuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  key       String         // e.g. "size", "bust", "length", "blousePiece"
+  value     String         // e.g. "36", "5.5m", "Custom Stitched"
+}
+
+model Warehouse {
+  id             String          @id @default(uuid())
+  name           String          // e.g. "Kanchipuram Master Atelier"
+  code           String          @unique
+  city           String
+  state          String
+  pincode        String
+  isActive       Boolean         @default(true)
+  inventoryItems InventoryItem[]
+}
+
+model InventoryItem {
+  id                String             @id @default(uuid())
+  warehouseId       String
+  warehouse         Warehouse          @relation(fields: [warehouseId], references: [id])
+  variantId         String
+  variant           ProductVariant     @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  onHandQuantity    Int                @default(0)
+  reservedQuantity  Int                @default(0)
+  reorderThreshold  Int                @default(5)
+  updatedAt         DateTime           @updatedAt
+
+  reservations      StockReservation[]
+  movementLogs      InventoryMovementLog[]
+
+  @@unique([warehouseId, variantId])
+}
+
+model StockReservation {
+  id              String        @id @default(uuid())
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+  orderId         String?
+  quantity        Int
+  expiresAt       DateTime
+  isClaimed       Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+}
+
+model InventoryMovementLog {
+  id              String        @id @default(uuid())
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+  quantityDelta   Int           // Positive for restock, negative for deduction
+  reason          String        // e.g. "ORDER_FULFILLMENT", "ATELIER_RESTOCK", "DAMAGE_WRITE_OFF"
+  referenceId     String?       // e.g. Order ID or PO Number
+  performedBy     String?       // Admin user ID
+  createdAt       DateTime      @default(now())
+}
+
+// -----------------------------------------------------------------------------
+// 4. CART & PROMOTIONS (COUPONS)
+// -----------------------------------------------------------------------------
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    String?
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String?    @unique // Guest Cart Token
+  updatedAt DateTime   @updatedAt
+
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String         @id @default(uuid())
+  cartId    String
+  cart      Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity  Int            @default(1)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([cartId, variantId])
+}
+
+model Wishlist {
+  id        String         @id @default(uuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     WishlistItem[]
+}
+
+model WishlistItem {
+  id         String   @id @default(uuid())
+  wishlistId String
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  productId  String
+  createdAt  DateTime @default(now())
+
+  @@unique([wishlistId, productId])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+model Coupon {
+  id               String             @id @default(uuid())
+  code             String             @unique
+  discountType     DiscountType
+  discountValue    Int                // Percentage e.g. 15, or paise e.g. 500000 (₹5000)
+  minOrderPaise    Int                @default(0)
+  maxDiscountPaise Int?
+  usageLimit       Int?
+  usageCount       Int                @default(0)
+  expiresAt        DateTime?
+  isActive         Boolean            @default(true)
+  redemptions      CouponRedemption[]
+}
+
+model CouponRedemption {
+  id        String   @id @default(uuid())
+  couponId  String
+  coupon    Coupon   @relation(fields: [couponId], references: [id])
+  orderId   String
+  userId    String?
+  savings   Int      // in Paise
+  createdAt DateTime @default(now())
+}
+
+// -----------------------------------------------------------------------------
+// 5. ORDERS & IMMUTABLE ITEM SNAPSHOTS
+// -----------------------------------------------------------------------------
+
+enum OrderStatus {
+  CONFIRMED
+  PROCESSING
+  IN_ATELIER
+  DISPATCHED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id               String               @id @default(uuid())
+  orderNumber      String               @unique // e.g. "PVN-2026-9901"
+  userId           String?
+  user             User?                @relation(fields: [userId], references: [id])
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  addressId        String
+  address          UserAddress          @relation(fields: [addressId], references: [id])
+  subtotalPaise    Int
+  discountPaise    Int                  @default(0)
+  shippingFeePaise Int                  @default(0)
+  taxPaise         Int                  @default(0)
+  totalAmountPaise Int
+  status           OrderStatus          @default(CONFIRMED)
+  paymentStatus    PaymentStatus        @default(PENDING)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  items            OrderItem[]
+  statusHistory    OrderStatusHistory[]
+  payments         Payment[]
+  shipments        Shipment[]
+  returns          ReturnRequest[]
+}
+
+model OrderItem {
+  id             String   @id @default(uuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantSku     String   // Historical SKU snapshot
+  productTitle   String   // Historical title snapshot
+  designer       String?
+  imageSnapshot  String
+  selectedOption String   // e.g. "Size 34 - Corset Boned" or "5.5m Saree"
+  unitPricePaise Int
+  quantity       Int
+  totalPaise     Int
+}
+
+model OrderStatusHistory {
+  id        String      @id @default(uuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+}
+
+// -----------------------------------------------------------------------------
+// 6. PAYMENTS (RAZORPAY INTEGRATION & PAIS MATH)
+// -----------------------------------------------------------------------------
+
+enum PaymentGateway {
+  RAZORPAY
+  COD_CONCIERGE
+}
+
+model Payment {
+  id                  String         @id @default(uuid())
+  orderId             String
+  order               Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gateway             PaymentGateway @default(RAZORPAY)
+  razorpayOrderId     String?        @unique
+  razorpayPaymentId   String?        @unique
+  razorpaySignature   String?
+  amountInPaise       Int
+  currency            String         @default("INR")
+  status              PaymentStatus  @default(PENDING)
+  idempotencyKey      String?        @unique
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  events              PaymentEvent[]
+  refunds             Refund[]
+}
+
+model PaymentEvent {
+  id        String   @id @default(uuid())
+  paymentId String
+  payment   Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  eventType String   // e.g. "payment.authorized", "payment.captured", "payment.failed"
+  payload   Json
+  createdAt DateTime @default(now())
+}
+
+// -----------------------------------------------------------------------------
+// 7. SHIPPING & FULFILLMENT (SHIPROCKET ADAPTER)
+// -----------------------------------------------------------------------------
+
+enum ShipmentStatus {
+  PENDING
+  LABEL_GENERATED
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  RTO_INITIATED
+  RTO_DELIVERED
+}
+
+model Shipment {
+  id                String                  @id @default(uuid())
+  orderId           String
+  order             Order                   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrier           String                  @default("Shiprocket White-Glove")
+  awbNumber         String?                 @unique
+  shipmentId        String?                 // Shiprocket internal shipment_id
+  trackingUrl       String?
+  estimatedDelivery DateTime?
+  status            ShipmentStatus          @default(PENDING)
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  trackingEvents    ShipmentTrackingEvent[]
+}
+
+model ShipmentTrackingEvent {
+  id          String         @id @default(uuid())
+  shipmentId  String
+  shipment    Shipment       @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  status      ShipmentStatus
+  location    String?
+  milestone   String         // e.g. "Handloom Quality Certified in Kanchipuram"
+  timestamp   DateTime       @default(now())
+}
+
+// -----------------------------------------------------------------------------
+// 8. RETURNS, REFUNDS & AUDIT
+// -----------------------------------------------------------------------------
+
+enum ReturnStatus {
+  REQUESTED
+  APPROVED
+  PICKUP_SCHEDULED
+  RECEIVED_AT_ATELIER
+  INSPECTED
+  REFUNDED
+  REJECTED
+}
+
+model ReturnRequest {
+  id         String       @id @default(uuid())
+  orderId    String
+  order      Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reason     String
+  status     ReturnStatus @default(REQUESTED)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  refund     Refund?
+}
+
+model Refund {
+  id              String         @id @default(uuid())
+  paymentId       String
+  payment         Payment        @relation(fields: [paymentId], references: [id])
+  returnRequestId String?        @unique
+  returnRequest   ReturnRequest? @relation(fields: [returnRequestId], references: [id])
+  amountInPaise   Int
+  razorpayRefundId String?       @unique
+  reason          String?
+  createdAt       DateTime       @default(now())
+}
+
+model ProductReview {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int      // 1 to 5 stars
+  headline  String?
+  body      String
+  isVerified Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String   // e.g. "INVENTORY_ADJUSTMENT", "PRICE_OVERRIDE"
+  resource    String
+  ipAddress   String?
+  details     Json?
+  createdAt   DateTime @default(now())
+}

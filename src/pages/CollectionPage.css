@@ -291,7 +291,8 @@
   margin: 64px auto 0;
   background: linear-gradient(135deg, var(--color-emerald-green, #0B4D3B) 0%, var(--color-brand-green-dark, #07261D) 100%);
   color: #ffffff;
-  border-radius: 4px;
+  border-radius: 12px;
+  overflow: hidden;
   padding: 44px 40px;
   display: flex;
   align-items: center;
@@ -432,6 +433,7 @@
   .pavun-collection-concierge-card {
     margin-top: 40px;
     padding: 28px 16px;
+    border-radius: 10px;
   }
 
   .pavun-concierge-info h3 {
