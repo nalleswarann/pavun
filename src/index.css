@@ -1,53 +1,7 @@
 /* ==========================================================================
-   Roaming - Elegant Luxury Serif Font
-   (@font-face with local system font, font-display: swap, and webfont support)
+   PAVUN Haute Couture Royal Color & Design System
+   Modern Minimalist Luxury Typography: Inter & SF Pro
    ========================================================================== */
-@font-face {
-  font-family: 'Roaming';
-  src: local('Roaming'),
-       local('Roaming Regular'),
-       local('Roaming-Regular'),
-       local('Roaming Regular Regular'),
-       local('Roaming-Display'),
-       local('Roaming-Serif'),
-       local('Roaming Elegant'),
-       local('Roaming Elegant Luxury Serif');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roaming';
-  src: local('Roaming Italic'),
-       local('Roaming-Italic'),
-       local('Roaming Regular Italic'),
-       local('Roaming-Display-Italic');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roaming';
-  src: local('Roaming Medium'),
-       local('Roaming-Medium'),
-       local('Roaming SemiBold'),
-       local('Roaming-SemiBold');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roaming';
-  src: local('Roaming Bold'),
-       local('Roaming-Bold'),
-       local('Roaming Bold Bold');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   /* ========================================================================
@@ -81,14 +35,16 @@
   --color-whatsapp-hover: #1ebc59;
 
   /* ========================================================================
-     Primary Brand Typography - Roaming Elegant Luxury Serif
+     Modern Minimalist Luxury Typography - Inter & SF Pro
      ======================================================================== */
-  --font-logo: 'Roaming', 'Bodoni Moda', 'Playfair Display', Didot, 'Cormorant Garamond', Georgia, serif;
-  --font-heading: 'Roaming', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-  --font-serif: 'Roaming', 'Bodoni Moda', 'Cormorant Garamond', Garamond, Georgia, serif;
-  --font-display: 'Roaming', 'Bodoni Moda', 'Cinzel', serif;
-  --font-nav: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: 'SF Pro Display', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-logo: 'SF Pro Display', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'SF Pro Text', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-nav: 'SF Pro Text', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'SF Pro Text', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'SF Pro Display', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'SF Pro Text', 'SF Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --header-height-desktop: 132px;
   --header-height-mobile: 68px;
@@ -168,7 +124,7 @@ img {
 }
 
 /* ==========================================================================
-   Roaming - Elegant Luxury Serif: Global Typography & Cross-Device Weight Hierarchy
+   Inter & SF Pro: Global Modern Luxury Typography & Cross-Device Weights
    ========================================================================== */
 h1, h2, h3, h4, .pavun-reveal-title, .pavun-brand-masthead {
   font-family: var(--font-heading);
@@ -177,68 +133,68 @@ h1, h2, h3, h4, .pavun-reveal-title, .pavun-brand-masthead {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Desktop Displays (1025px+): Light-Regular refined weight with generous editorial tracking */
+/* Desktop Displays (1025px+): Architectural modern luxury tracking and weights */
 @media (min-width: 1025px) {
   h1 {
-    font-weight: 400;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.16;
+  }
+  h2 {
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    line-height: 1.20;
+  }
+  h3 {
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 1.28;
+  }
+  .pavun-product-card__title {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Tablet Screens (768px - 1024px): Balanced scale for intermediate viewing */
+@media (max-width: 1024px) {
+  h1 {
+    font-weight: 600;
+    letter-spacing: 0.08em;
     line-height: 1.18;
   }
   h2 {
-    font-weight: 400;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     line-height: 1.22;
   }
   h3 {
-    font-weight: 400;
-    letter-spacing: 0.10em;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     line-height: 1.28;
-  }
-  .pavun-product-card__title {
-    font-weight: 400;
-    letter-spacing: 0.04em;
   }
 }
 
-/* Tablet Screens (768px - 1024px): Medium balance for balanced viewing distance */
-@media (max-width: 1024px) {
+/* Mobile Screens (Under 768px): Crisp, high-DPI calibrated touch legibility */
+@media (max-width: 768px) {
   h1 {
-    font-weight: 450;
-    letter-spacing: 0.14em;
-    line-height: 1.20;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.22;
   }
   h2 {
-    font-weight: 450;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     line-height: 1.24;
   }
   h3 {
-    font-weight: 450;
-    letter-spacing: 0.08em;
-    line-height: 1.30;
-  }
-}
-
-/* Mobile Screens (Under 768px): Reinforced 500 weight ensures delicate hairlines stay sharp on OLED/Retina */
-@media (max-width: 768px) {
-  h1 {
     font-weight: 500;
-    letter-spacing: 0.10em;
-    line-height: 1.22;
-  }
-  h2 {
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    line-height: 1.25;
-  }
-  h3 {
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.01em;
     line-height: 1.28;
   }
   .pavun-product-card__title {
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
   }
 }
 
