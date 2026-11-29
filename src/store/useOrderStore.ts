@@ -10,14 +10,14 @@ const INITIAL_DEMO_ORDERS: Order[] = [
     orderNumber: 'PVN-2026-9901',
     createdAt: '2026-11-20T14:30:00Z',
     customer: {
-      fullName: 'Ananya Sundaram',
-      email: 'ananya.sundaram@heritage.in',
+      fullName: 'Nalleswaran Naganathan Pichai',
+      email: 'nalleswaran.pichai@heritage.in',
       phone: '+91 98401 23456',
     },
     shippingAddress: {
       id: 'addr-01',
-      fullName: 'Ananya Sundaram',
-      email: 'ananya.sundaram@heritage.in',
+      fullName: 'Nalleswaran Naganathan Pichai',
+      email: 'nalleswaran.pichai@heritage.in',
       phone: '+91 98401 23456',
       street: '72, Boat Club Road, Raja Annamalaipuram',
       apartment: 'Villa 4B, The Palatial Enclave',
@@ -64,14 +64,14 @@ const INITIAL_DEMO_ORDERS: Order[] = [
     orderNumber: 'PVN-2026-9844',
     createdAt: '2026-11-10T11:15:00Z',
     customer: {
-      fullName: 'Ananya Sundaram',
-      email: 'ananya.sundaram@heritage.in',
+      fullName: 'Nalleswaran Naganathan Pichai',
+      email: 'nalleswaran.pichai@heritage.in',
       phone: '+91 98401 23456',
     },
     shippingAddress: {
       id: 'addr-01',
-      fullName: 'Ananya Sundaram',
-      email: 'ananya.sundaram@heritage.in',
+      fullName: 'Nalleswaran Naganathan Pichai',
+      email: 'nalleswaran.pichai@heritage.in',
       phone: '+91 98401 23456',
       street: '72, Boat Club Road, Raja Annamalaipuram',
       city: 'Chennai',
@@ -109,7 +109,7 @@ const INITIAL_DEMO_ORDERS: Order[] = [
       awb: 'BD-PVN-7738201',
       trackingUrl: 'https://bluedart.com/tracking/BD-PVN-7738201',
       estimatedDeliveryDate: '2026-11-15',
-      currentMilestone: 'Delivered and Signed by Ananya Sundaram',
+      currentMilestone: 'Delivered and Signed by Nalleswaran Naganathan Pichai',
     },
   },
 ];
@@ -258,7 +258,7 @@ export const useOrderStore = create<OrderState>()(
       },
     }),
     {
-      name: 'pavun-orders-storage',
+      name: 'pavun-orders-storage-v2',
     }
   )
 );

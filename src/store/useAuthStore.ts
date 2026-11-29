@@ -4,8 +4,8 @@ import type { CustomerUser, Address } from '../types/ecommerce';
 
 const DEFAULT_DEMO_ADDRESS: Address = {
   id: 'addr-01',
-  fullName: 'Ananya Sundaram',
-  email: 'ananya.sundaram@heritage.in',
+  fullName: 'Nalleswaran Naganathan Pichai',
+  email: 'nalleswaran.pichai@heritage.in',
   phone: '+91 98401 23456',
   street: '72, Boat Club Road, Raja Annamalaipuram',
   apartment: 'Villa 4B, The Palatial Enclave',
@@ -18,8 +18,8 @@ const DEFAULT_DEMO_ADDRESS: Address = {
 
 const DEFAULT_CUSTOMER: CustomerUser = {
   id: 'usr-pvn-001',
-  fullName: 'Ananya Sundaram',
-  email: 'ananya.sundaram@heritage.in',
+  fullName: 'Nalleswaran Naganathan Pichai',
+  email: 'nalleswaran.pichai@heritage.in',
   phone: '+91 98401 23456',
   role: 'CUSTOMER',
   addresses: [DEFAULT_DEMO_ADDRESS],
@@ -124,7 +124,7 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
     {
-      name: 'pavun-auth-storage',
+      name: 'pavun-auth-storage-v2',
     }
   )
 );

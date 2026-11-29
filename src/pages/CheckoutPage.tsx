@@ -36,8 +36,8 @@ export function CheckoutPage({
   const [currentStep, setCurrentStep] = useState<CheckoutStep>('customer');
 
   // Customer Form State
-  const [customerName, setCustomerName] = useState(user?.fullName || 'Ananya Sundaram');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'ananya.sundaram@heritage.in');
+  const [customerName, setCustomerName] = useState(user?.fullName || 'Nalleswaran Naganathan Pichai');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || 'nalleswaran.pichai@heritage.in');
   const [customerPhone, setCustomerPhone] = useState(user?.phone || '+91 98401 23456');
 
   // Shipping Address State
@@ -214,7 +214,7 @@ export function CheckoutPage({
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="e.g. Ananya Sundaram"
+                      placeholder="e.g. Nalleswaran Naganathan Pichai"
                       className="pavun-form-input"
                     />
                   </div>
@@ -226,7 +226,7 @@ export function CheckoutPage({
                         type="email"
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
-                        placeholder="ananya@example.com"
+                        placeholder="nalleswaran@example.com"
                         className="pavun-form-input"
                       />
                     </div>
