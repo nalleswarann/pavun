@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
 import { WhatsAppIcon, PhoneIcon, ChevronDownIcon, CheckIcon } from '../components/Icons';
-import EditorialStudioBanner from '../components/EditorialStudioBanner';
-import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
-import sareeCrimsonBridal from '../assets/products/saree_crimson_bridal.jpg';
-import sareeTissueGold from '../assets/products/saree_tissue_gold.jpg';
 import './ContactPage.css';
 
 interface ContactPageProps {
@@ -75,34 +71,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   return (
     <div className="pavun-contact-page">
-      {/* High-Fashion Editorial Studio Banner (Reference Design) */}
-      <EditorialStudioBanner
-        wordmark="concierge"
-        tagline="Whether inquiring about custom bridal embroidery, made-to-measure sizing, or scheduling an atelier fitting, our senior couture team is at your service."
-        topBarLeftText="• Home"
-        onTopBarLeft={onNavigateHome}
-        topActionText="→ Direct WhatsApp Stylist"
-        onTopAction={onOpenCustomerCare}
-        provenanceText="PAVUN Global Client Concierge • Dedicated Saree & Bridal Stylists"
-        models={{
-          left: mrunalNavyFront,
-          center: sareeCrimsonBridal,
-          right: sareeTissueGold,
-        }}
-        marqueeItems={[
-          'WhatsApp Concierge',
-          'Video Measurements',
-          'White-Glove DHL Shipping',
-          'Muslin Fitting Trials',
-          'Custom Monograms',
-          'Bridal Priority Rush',
-          '28-Point Precision Sizing',
-        ]}
-        onExplore={() => {
-          const el = document.querySelector('.pavun-contact-cards-sec');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
+      {/* Hero Header */}
+      <section className="pavun-contact-hero">
+        <div className="pavun-contact-hero__container">
+          <nav className="pavun-contact-breadcrumb">
+            <button type="button" onClick={onNavigateHome}>
+              HOME
+            </button>
+            <span className="pavun-co-sep">/</span>
+            <span className="pavun-co-current">CLIENT CONCIERGE</span>
+          </nav>
+
+          <span className="pavun-contact-hero__eyebrow pavun-reveal-eyebrow">DEDICATED STYLIST DESK</span>
+          <h1 className="pavun-contact-hero__title pavun-reveal-title">CLIENT SERVICES &amp; INQUIRIES</h1>
+          <div className="pavun-contact-hero__divider pavun-reveal-divider" />
+          <p className="pavun-contact-hero__desc pavun-reveal-text">
+            Whether inquiring about custom bridal embroidery, made-to-measure sizing, or scheduling an atelier fitting, our senior couture team is at your service.
+          </p>
+        </div>
+      </section>
 
       {/* Direct Contact Cards */}
       <section className="pavun-contact-cards-sec">

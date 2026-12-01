@@ -3,20 +3,6 @@ import type { Product, SareeCategory } from '../types/ecommerce';
 import { PRODUCTS } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import { WhatsAppIcon } from '../components/Icons';
-import EditorialStudioBanner from '../components/EditorialStudioBanner';
-
-import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
-import aariyanaGoldFront from '../assets/products/aariyana/aariyana_gold_front_full.jpg';
-import sareeTissueGold from '../assets/products/saree_tissue_gold.jpg';
-import sareeBanarasiKatan from '../assets/products/saree_banarasi_katan.jpg';
-import sareeCrimsonBridal from '../assets/products/saree_crimson_bridal.jpg';
-import sareeRoyalEmerald from '../assets/products/saree_royal_emerald.jpg';
-import sareeKanjivaramTemple from '../assets/products/saree_kanjivaram_temple.jpg';
-import sareeHeritagePatan from '../assets/products/saree_heritage_patan.jpg';
-import sareeChampagneTissue from '../assets/products/saree_champagne_tissue.jpg';
-import sareeFloralOrganza from '../assets/products/saree_floral_organza.jpg';
-import sareeOrganzaPastel from '../assets/products/saree_organza_pastel.jpg';
-import sareeChanderiHeritage from '../assets/products/saree_chanderi_heritage.jpg';
 import './CollectionPage.css';
 
 interface CollectionPageProps {
@@ -74,78 +60,6 @@ const META_MAP: Record<SareeCategory, PageMeta> = {
   },
 };
 
-const CATEGORY_BANNER_CONFIG: Record<
-  SareeCategory,
-  {
-    wordmark: string;
-    tagline: string;
-    provenanceText: string;
-    marqueeItems: string[];
-    models: { left: string; center: string; right: string };
-  }
-> = {
-  sarees: {
-    wordmark: 'pavun',
-    tagline:
-      'Centuries of Indian handloom heritage captured in pure katan silk, intricate zari jaal, and liquid-gold tissue drapes woven for royalty.',
-    provenanceText: 'Curated Selection of 400+ Handloom Silks & Heirloom Drapes',
-    marqueeItems: ['Varanasi Pit-Looms', 'Kanchipuram Silk', 'Tissue & Zari', 'Kadwa Jaal', 'Organza Sheers', 'Chanderi Weaves'],
-    models: {
-      left: mrunalNavyFront,
-      center: aariyanaGoldFront,
-      right: sareeTissueGold,
-    },
-  },
-  banarasi: {
-    wordmark: 'banarasi',
-    tagline:
-      'Woven with real tested gold and silver zari on centuries-old Varanasi pit looms by generational artisans along the sacred Ganga ghats.',
-    provenanceText: 'Imperial Varanasi Pit-Looms • Pure Katan Mulberry Silk',
-    marqueeItems: ['Shahi Katan Silk', 'Kadwa Meenakari', 'Tested Silver Zari', 'Roopa Sona Jaal', 'Ganga Ghat Weavers'],
-    models: {
-      left: sareeBanarasiKatan,
-      center: sareeCrimsonBridal,
-      right: sareeRoyalEmerald,
-    },
-  },
-  kanjivaram: {
-    wordmark: 'kanjivaram',
-    tagline:
-      'Interlocking Korvai borders and rich contrast zari pallus woven with 3-ply pure mulberry silk honoring sacred South Indian temple architecture.',
-    provenanceText: 'Sacred Korvai Weaves • 24K Gold Dipped Zari Guild',
-    marqueeItems: ['Korvai Interlock', 'Temple Gopuram Borders', '3-Ply Mulberry Silk', 'Pure Gold Zari', 'Kanchipuram Guild'],
-    models: {
-      left: sareeKanjivaramTemple,
-      center: sareeHeritagePatan,
-      right: sareeCrimsonBridal,
-    },
-  },
-  tissue: {
-    wordmark: 'tissue',
-    tagline:
-      'Ethereal metallic weaves offering a fluid liquid-gold drape that glimmers under evening chandeliers and red-carpet galas worldwide.',
-    provenanceText: 'Liquid-Gold Red Carpet Silhouettes • Tested Metallic Zari',
-    marqueeItems: ['Liquid Gold Drape', 'Champagne Metallic Zari', 'Ultra-Lightweight', 'Modern Regal Drapes', 'Soiree Silhouettes'],
-    models: {
-      left: sareeChampagneTissue,
-      center: aariyanaGoldFront,
-      right: sareeTissueGold,
-    },
-  },
-  organza: {
-    wordmark: 'organza',
-    tagline:
-      'Airy, featherlight sheer silks hand-painted with botanical blooms and framed by exquisite pearl and zardozi scalloped borders.',
-    provenanceText: 'Gossamer Hand-Painted Florals • Scalloped Pearl Zardozi',
-    marqueeItems: ['Gossamer Silk Sheer', 'Hand-Painted Florals', 'Scalloped Zardozi', 'Pastel Heritage', 'Chanderi Weaves'],
-    models: {
-      left: sareeFloralOrganza,
-      center: sareeOrganzaPastel,
-      right: sareeChanderiHeritage,
-    },
-  },
-};
-
 export const CollectionPage: React.FC<CollectionPageProps> = ({
   pageId,
   onQuickView,
@@ -196,30 +110,11 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
     return result;
   }, [baseProducts, selectedSubcat, selectedColor, sortBy]);
 
-  const bannerConfig = CATEGORY_BANNER_CONFIG[pageId] || CATEGORY_BANNER_CONFIG.sarees;
-
   return (
     <div className="pavun-collection-page">
-      {/* High-Fashion Editorial Studio Banner (Reference Design) */}
-      <EditorialStudioBanner
-        wordmark={bannerConfig.wordmark}
-        tagline={bannerConfig.tagline}
-        topBarLeftText="• Home"
-        onTopBarLeft={onNavigateHome}
-        topActionText="→ Atelier Stylist Desk"
-        onTopAction={onOpenCustomerCare}
-        provenanceText={bannerConfig.provenanceText}
-        marqueeItems={bannerConfig.marqueeItems}
-        models={bannerConfig.models}
-        onExplore={() => {
-          const el = document.querySelector('.pavun-collection-body');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
-
-      {/* Main Listing Section */}
-      <section className="pavun-collection-body">
-        <div className="pavun-collection-container">
+      {/* Category Hero Banner */}
+      <section className="pavun-collection-hero">
+        <div className="pavun-collection-hero__container">
           {/* Breadcrumb Navigation */}
           <nav className="pavun-collection-breadcrumb" aria-label="Breadcrumb">
             <button
@@ -234,6 +129,23 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
               {meta.title}
             </span>
           </nav>
+
+          <span className="pavun-collection-hero__eyebrow pavun-reveal-eyebrow">
+            {meta.tagline}
+          </span>
+          <h1 className="pavun-collection-hero__title pavun-reveal-title">
+            {meta.title}
+          </h1>
+          <div className="pavun-collection-hero__divider pavun-reveal-divider" />
+          <p className="pavun-collection-hero__desc pavun-reveal-text">
+            {meta.bannerDesc}
+          </p>
+        </div>
+      </section>
+
+      {/* Main Listing Section */}
+      <section className="pavun-collection-body">
+        <div className="pavun-collection-container">
           
           {/* Filters & Sorting Toolbar */}
           <div className="pavun-collection-toolbar">

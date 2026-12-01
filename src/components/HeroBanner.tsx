@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
-import EditorialStudioBanner from './EditorialStudioBanner';
-import mrunalNavyFront from '../assets/products/mrunal/mrunal_navy_full_front.jpg';
-import aariyanaGoldFront from '../assets/products/aariyana/aariyana_gold_front_full.jpg';
-import sareeTissueGold from '../assets/products/saree_tissue_gold.jpg';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import sareeCrimsonDesktop from '../assets/new_banner_sarees/saree_crimson_banarasi_desktop.jpg';
+import sareeCrimsonMobile from '../assets/new_banner_sarees/saree_crimson_banarasi_mobile.jpg';
+import sareeKanjivaramDesktop from '../assets/new_banner_sarees/saree_kanjivaram_gold_desktop.jpg';
+import sareeKanjivaramMobile from '../assets/new_banner_sarees/saree_kanjivaram_gold_mobile.jpg';
+import sareeTempleDesktop from '../assets/new_banner_sarees/saree_temple_tissue_desktop.jpg';
+import sareeTempleMobile from '../assets/new_banner_sarees/saree_temple_tissue_mobile.jpg';
+import sareeBridalDesktop from '../assets/new_banner_sarees/saree_bridal_ornate_desktop.jpg';
+import sareeBridalMobile from '../assets/new_banner_sarees/saree_bridal_ornate_mobile.jpg';
 
 import sareeCrimsonBridal from '../assets/products/saree_crimson_bridal.jpg';
 import edit2IvoryBrides from '../assets/new_images/edit_2_ivory_brides.jpg';
-import edit3BurgundyVelvet from '../assets/new_images/edit_3_burgundy_velvet.jpg';
 import edit4TurquoiseDrape from '../assets/new_images/edit_4_turquoise_drape.jpg';
 import edit5CrimsonVeil from '../assets/new_images/edit_5_crimson_veil.jpg';
 
@@ -17,6 +20,70 @@ interface HeroBannerProps {
   onOpenCustomerCare?: () => void;
   onExploreCategory?: (category: string) => void;
 }
+
+interface SlideData {
+  id: string;
+  chapter: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  imageDesktop: string;
+  imageMobile: string;
+  ctaText: string;
+  ctaLink: string;
+  accentColor: string;
+}
+
+const SLIDES: SlideData[] = [
+  {
+    id: 'wedding-chapter',
+    chapter: '01 / CHAPTER I',
+    badge: 'AUTUMN • WINTER COUTURE 2026',
+    title: 'THE WEDDING CHAPTER',
+    subtitle: 'Inspired by nature and handcrafted with intention, celebrating heirloom saree motifs, bespoke zardozi, and timeless Indian royalty.',
+    imageDesktop: sareeBridalDesktop,
+    imageMobile: sareeBridalMobile,
+    ctaText: 'EXPLORE NOW',
+    ctaLink: '#wedding-chapter-gallery',
+    accentColor: '#D4AF7C',
+  },
+  {
+    id: 'banarasi-heirlooms',
+    chapter: '02 / CHAPTER II',
+    badge: 'SACRED PIT-LOOM WEAVES',
+    title: 'BANARASI SYMPHONY',
+    subtitle: 'Woven with authentic gold and silver zari threads on centuries-old pit looms by master artisans of Varanasi.',
+    imageDesktop: sareeCrimsonDesktop,
+    imageMobile: sareeCrimsonMobile,
+    ctaText: 'DISCOVER BANARASI',
+    ctaLink: '#banarasi',
+    accentColor: '#D4AF7C',
+  },
+  {
+    id: 'kanjivaram-temple',
+    chapter: '03 / CHAPTER III',
+    badge: 'SACRED TEMPLE SILKS',
+    title: 'KANJIVARAM HEIRLOOM SILKS',
+    subtitle: 'Woven with 24-karat gold dipped zari and pure 3-ply mulberry silk, honoring centuries of divine temple architecture.',
+    imageDesktop: sareeKanjivaramDesktop,
+    imageMobile: sareeKanjivaramMobile,
+    ctaText: 'DISCOVER KANJIVARAM',
+    ctaLink: '#kanjivaram',
+    accentColor: '#1A6A53',
+  },
+  {
+    id: 'tissue-gold-weaves',
+    chapter: '04 / CHAPTER IV',
+    badge: 'METALLIC TISSUE & ZARI',
+    title: 'PURE GOLD TISSUE DRAPES',
+    subtitle: 'Fluid liquid-gold metallic weaves for modern soirees, glowing with ethereal luster under evening chandeliers.',
+    imageDesktop: sareeTempleDesktop,
+    imageMobile: sareeTempleMobile,
+    ctaText: 'EXPLORE TISSUE DRAPES',
+    ctaLink: '#tissue',
+    accentColor: '#D4AF7C',
+  },
+];
 
 interface GalleryItem {
   id: string;
@@ -43,7 +110,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'burgundy-velvet',
-    image: edit3BurgundyVelvet,
+    image: sareeBridalDesktop,
     title: 'Heritage Zardozi Bridal Saree',
     tag: 'Hand-Embroidered Zari',
     alt: 'Regal Indian bride in gold and crimson embroidered handloom saree with jewelry',
@@ -68,12 +135,58 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   onOpenCustomerCare,
   onExploreCategory,
 }) => {
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [activeLightboxImage, setActiveLightboxImage] = useState<GalleryItem | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const handleCtaClick = (e: React.MouseEvent, target: string) => {
+  const slideDuration = 5500; // ms per slide
+  const touchStartX = useRef<number>(0);
+  const touchEndX = useRef<number>(0);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  }, []);
+
+  // House of Masaba style auto-advance with pause on hover
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      nextSlide();
+    }, slideDuration);
+
+    return () => clearInterval(timer);
+  }, [nextSlide, isPaused]);
+
+  // Touch Swipe Handlers for Mobile & Tablet
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    if (diff > 50) {
+      nextSlide();
+    } else if (diff < -50) {
+      prevSlide();
+    }
+  };
+
+  const handleCtaClick = (e: React.MouseEvent, link: string) => {
     e.preventDefault();
     if (onExploreCategory) {
-      onExploreCategory(target.replace('#', ''));
+      onExploreCategory(link.replace('#', ''));
+    }
+    const target = document.querySelector(link);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -81,28 +194,85 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
     <div className="pavun-experience" id="home">
       
       {/* =========================================================================
-          SECTION 1: Modern Editorial Studio Banner (Reference Design)
+          SECTION 1: House of Masaba-Style Haute Couture Banner Slider
           ========================================================================= */}
-      <EditorialStudioBanner
-        wordmark="pavun"
-        tagline="Pavun turns centuries of handloom silk weaving into photoreal heirloom looks you can drape, celebrate and produce—in one place."
-        topActionText="→ Explore New Season"
-        onTopAction={() => {
-          if (onExploreCategory) onExploreCategory('sarees');
-          const el = document.getElementById('wedding-chapter-gallery');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}
-        provenanceText="Trusted by 400+ master weavers and atelier craft houses worldwide"
-        models={{
-          left: mrunalNavyFront,
-          center: aariyanaGoldFront,
-          right: sareeTissueGold,
-        }}
-        onOpenMenu={onOpenCustomerCare}
-        onExplore={() => {
-          if (onExploreCategory) onExploreCategory('sarees');
-        }}
-      />
+      <section
+        className="pavun-hero-slider"
+        aria-label="Haute Couture Saree Banner"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {/* Slides Container */}
+        <div className="pavun-hero-slider__slides">
+          {SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+
+            return (
+              <div
+                key={slide.id}
+                className={`pavun-hero-slider__slide ${isActive ? 'pavun-hero-slider__slide--active' : ''}`}
+                aria-hidden={!isActive}
+                onClick={(e) => handleCtaClick(e, slide.ctaLink)}
+              >
+                {/* Responsive Picture: Desktop 16:9 vs Mobile 9:16 Portrait */}
+                <div className="pavun-hero-slider__media-wrap">
+                  <picture className="pavun-hero-slider__picture">
+                    <source media="(max-width: 767px)" srcSet={slide.imageMobile} />
+                    <img
+                      src={slide.imageDesktop}
+                      alt={slide.title}
+                      className="pavun-hero-slider__img"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </picture>
+                </div>
+
+                {/* Ambient Cinematic Vignette Overlays */}
+                <div className="pavun-hero-slider__overlay-vignette" />
+                <div className="pavun-hero-slider__overlay-gradient" />
+
+                {/* Animated Title ONLY */}
+                <div className="pavun-hero-slider__content-wrap">
+                  <div className="pavun-hero-slider__content">
+                    <h1 className="pavun-hero-slider__title">
+                      <span className="pavun-hero-slider__title-inner">
+                        {slide.title}
+                      </span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Minimalist Navigation Arrows (House of Masaba Style) */}
+        <button
+          type="button"
+          className="pavun-hero-slider__arrow pavun-hero-slider__arrow--prev"
+          onClick={(e) => {
+            e.stopPropagation();
+            prevSlide();
+          }}
+          aria-label="Previous Slide"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className="pavun-hero-slider__arrow pavun-hero-slider__arrow--next"
+          onClick={(e) => {
+            e.stopPropagation();
+            nextSlide();
+          }}
+          aria-label="Next Slide"
+        >
+          ›
+        </button>
+      </section>
 
       {/* =========================================================================
           SECTION 2: The Wedding Chapter Curated Editorial Grid (From Reference)

@@ -27,12 +27,12 @@
 .pavun-collection-breadcrumb {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 8px;
   font-family: var(--font-nav);
   font-size: 11px;
   letter-spacing: 0.16em;
-  padding: 24px 0 16px;
+  margin-bottom: 18px;
 }
 
 .pavun-collection-breadcrumb__link {
