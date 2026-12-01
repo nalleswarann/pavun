@@ -1,6 +1,6 @@
 /* ==========================================================================
    PAVUN 50/50 Split-Color Saree Spotlight Section
-   Full Viewport Width & Height | Full Uncropped Subject | All Devices
+   Full Viewport Width & Height | Full Size Saree Subject | All Devices
    ========================================================================== */
 
 .pavun-split-showcase {
@@ -51,7 +51,7 @@
   margin: 0;
   padding: 0 clamp(24px, 4vw, 72px);
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 34vw) 1fr;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   box-sizing: border-box;
 }
@@ -134,34 +134,32 @@
   color: #ffffff;
 }
 
-/* Center Transparent Saree Cutout - Full Uncropped Subject */
+/* Center Transparent Saree Cutout - Full Size & Full Height */
 .pavun-split-showcase__center-col {
-  width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: clamp(20px, 3vh, 40px) 0 clamp(12px, 2vh, 24px);
+  padding: 12px 0 0;
   position: relative;
   z-index: 4;
   box-sizing: border-box;
 }
 
 .pavun-split-showcase__img {
-  width: auto;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  width: auto;
+  max-width: 46vw;
   object-fit: contain;
-  object-position: center center;
+  object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.26));
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .pavun-split-showcase:hover .pavun-split-showcase__img {
-  transform: scale(1.025);
+  transform: scale(1.02);
 }
 
 /* Mobile Floating CTA (Hidden on Desktop/Tablet) */
@@ -183,7 +181,10 @@
 
   .pavun-split-showcase__container {
     padding: 0 24px;
-    grid-template-columns: 1fr minmax(260px, 38vw) 1fr;
+  }
+
+  .pavun-split-showcase__img {
+    max-width: 44vw;
   }
 }
 
@@ -198,7 +199,6 @@
 
   .pavun-split-showcase__container {
     padding: 0 18px;
-    grid-template-columns: 1fr minmax(220px, 40vw) 1fr;
   }
 
   .pavun-split-showcase__word {
@@ -215,6 +215,10 @@
     padding: 9px 16px;
     font-size: 10px;
   }
+
+  .pavun-split-showcase__img {
+    max-width: 48vw;
+  }
 }
 
 /* Mobile Screens (Under 768px - e.g. 375px / 390px / 430px) */
@@ -222,7 +226,7 @@
   .pavun-split-showcase {
     height: 100vh;
     height: 100svh;
-    min-height: 540px;
+    min-height: 560px;
   }
 
   .pavun-split-showcase__container {
@@ -236,7 +240,7 @@
   /* Position PAVUN top-left on white half, MAGENTA top-right on magenta half */
   .pavun-split-showcase__left-col {
     position: absolute;
-    top: 22px;
+    top: 20px;
     left: 14px;
     width: calc(50% - 20px);
     align-items: flex-start;
@@ -245,7 +249,7 @@
 
   .pavun-split-showcase__right-col {
     position: absolute;
-    top: 22px;
+    top: 20px;
     right: 14px;
     width: calc(50% - 20px);
     align-items: flex-end;
@@ -267,29 +271,29 @@
     display: none;
   }
 
-  /* Full Uncropped Subject centered between top labels and bottom CTA pill */
+  /* Full-Size Uncropped Saree spanning down to the bottom edge */
   .pavun-split-showcase__center-col {
     position: absolute;
     inset: 0;
-    padding: 76px 12px 68px;
-    align-items: center;
+    padding: 64px 4px 0;
+    align-items: flex-end;
     justify-content: center;
   }
 
   .pavun-split-showcase__img {
     width: auto;
     height: 100%;
-    max-width: 100%;
+    max-width: 96vw;
     max-height: 100%;
     object-fit: contain;
-    object-position: center center;
+    object-position: bottom center;
   }
 
   .pavun-split-showcase__mobile-cta-wrap {
     display: flex;
     justify-content: center;
     position: absolute;
-    bottom: 16px;
+    bottom: 14px;
     left: 0;
     right: 0;
     z-index: 6;
@@ -318,7 +322,7 @@
 /* Extra Small Phones (Under 380px) */
 @media (max-width: 380px) {
   .pavun-split-showcase {
-    min-height: 500px;
+    min-height: 510px;
   }
 
   .pavun-split-showcase__word {
@@ -326,6 +330,6 @@
   }
 
   .pavun-split-showcase__center-col {
-    padding: 68px 8px 64px;
+    padding: 58px 4px 0;
   }
 }
