@@ -4,7 +4,7 @@
 
 .pavun-real-brides {
   width: 100%;
-  background-color: var(--color-ivory, #F8F7F0);
+  background-color: rgba(248, 247, 240, 0.38);
   padding: 92px 32px 108px;
   position: relative;
   border-top: 1px solid var(--color-sand-beige, #E6DCC8);

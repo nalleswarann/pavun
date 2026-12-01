@@ -5,7 +5,7 @@
 .pavun-admin-page {
   width: 100%;
   min-height: 100vh;
-  background-color: #f7f6f2;
+  background-color: rgba(248, 247, 240, 0.42);
   color: #111111;
   padding-bottom: 90px;
 }
