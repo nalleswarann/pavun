@@ -1,6 +1,6 @@
 /* ==========================================================================
    PAVUN 50/50 Split-Color Saree Spotlight Section
-   Full Viewport Width & Height | Full Uncropped Subject | All Devices
+   2-Second Auto-Cycling Colors | Full Screen Width & Height | All Devices
    ========================================================================== */
 
 .pavun-split-showcase {
@@ -39,7 +39,7 @@
   background-color: var(--split-saree-color);
   width: 100%;
   height: 100%;
-  transition: background-color 0.45s ease;
+  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Full-Width Foreground 3-Column Container */
@@ -78,7 +78,7 @@
 }
 
 .pavun-split-showcase__eyebrow--light {
-  color: var(--color-antique-gold, #D4AF7C);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .pavun-split-showcase__word {
@@ -98,6 +98,19 @@
 
 .pavun-split-showcase__word--right {
   color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  animation: pavunWordFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pavunWordFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .pavun-split-showcase:hover .pavun-split-showcase__word--left {
@@ -134,7 +147,36 @@
   color: #ffffff;
 }
 
-/* Center Transparent Saree Cutout - Reduced Proportional Size & Centered */
+/* Interactive Swatch Dots on Right Color Panel */
+.pavun-split-showcase__swatches {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pavun-split-showcase__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0;
+}
+
+.pavun-split-showcase__swatch:hover {
+  transform: scale(1.18);
+  border-color: #ffffff;
+}
+
+.pavun-split-showcase__swatch--active {
+  transform: scale(1.25);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+}
+
+/* Center Transparent Saree Cutout Stage - Reduced Proportional Size & Centered */
 .pavun-split-showcase__center-col {
   width: 100%;
   height: 100%;
@@ -147,21 +189,42 @@
   box-sizing: border-box;
 }
 
-.pavun-split-showcase__img {
-  width: auto;
+.pavun-split-showcase__img-stage {
+  position: relative;
+  width: 100%;
   height: 74%;
-  max-width: 92%;
   max-height: 74dvh;
-  object-fit: contain;
-  object-position: center center;
-  display: block;
-  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.25));
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-.pavun-split-showcase:hover .pavun-split-showcase__img {
+.pavun-split-showcase:hover .pavun-split-showcase__img-stage {
   transform: scale(1.025);
+}
+
+.pavun-split-showcase__img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 100%;
+  max-width: 92%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.25));
+  transition: opacity 0.55s ease-in-out;
+}
+
+.pavun-split-showcase__img--active {
+  opacity: 1;
+  z-index: 2;
 }
 
 /* Mobile Floating CTA (Hidden on Desktop/Tablet) */
@@ -186,7 +249,7 @@
     grid-template-columns: 1fr minmax(200px, 32vw) 1fr;
   }
 
-  .pavun-split-showcase__img {
+  .pavun-split-showcase__img-stage {
     height: 72%;
     max-height: 72dvh;
   }
@@ -206,7 +269,7 @@
     grid-template-columns: 1fr minmax(180px, 34vw) 1fr;
   }
 
-  .pavun-split-showcase__img {
+  .pavun-split-showcase__img-stage {
     height: 68%;
     max-height: 68dvh;
   }
@@ -224,6 +287,16 @@
   .pavun-split-showcase__cta {
     padding: 9px 16px;
     font-size: 10px;
+  }
+
+  .pavun-split-showcase__swatches {
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  .pavun-split-showcase__swatch {
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -243,7 +316,7 @@
     height: 100%;
   }
 
-  /* Position PAVUN top-left on white half, MAGENTA top-right on magenta half */
+  /* Position PAVUN top-left on white half, Color word top-right on colored half */
   .pavun-split-showcase__left-col {
     position: absolute;
     top: 22px;
@@ -277,22 +350,33 @@
     display: none;
   }
 
+  .pavun-split-showcase__swatches {
+    margin-top: 10px;
+    gap: 7px;
+  }
+
+  .pavun-split-showcase__swatch {
+    width: 12px;
+    height: 12px;
+  }
+
   /* Reduced Proportional Subject centered cleanly between top labels and bottom CTA pill */
   .pavun-split-showcase__center-col {
     position: absolute;
     inset: 0;
-    padding: 80px 24px 76px;
+    padding: 94px 24px 76px;
     align-items: center;
     justify-content: center;
   }
 
+  .pavun-split-showcase__img-stage {
+    width: 100%;
+    height: 100%;
+    max-height: 62svh;
+  }
+
   .pavun-split-showcase__img {
-    width: auto;
-    height: 82%;
     max-width: 82%;
-    max-height: 64svh;
-    object-fit: contain;
-    object-position: center center;
   }
 
   .pavun-split-showcase__mobile-cta-wrap {
@@ -336,12 +420,14 @@
   }
 
   .pavun-split-showcase__center-col {
-    padding: 72px 18px 70px;
+    padding: 86px 18px 70px;
+  }
+
+  .pavun-split-showcase__img-stage {
+    max-height: 58svh;
   }
 
   .pavun-split-showcase__img {
-    height: 78%;
     max-width: 80%;
-    max-height: 60svh;
   }
 }
