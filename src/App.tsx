@@ -5,6 +5,7 @@ import Header from './components/Header';
 import MobileDrawer from './components/MobileDrawer';
 import HeroBanner from './components/HeroBanner';
 import NewArrivalsSection from './components/NewArrivalsSection';
+import SareeSplitShowcaseSection from './components/SareeSplitShowcaseSection';
 import ShopBySilhouetteSection from './components/ShopBySilhouetteSection';
 import SareeCinemaSection from './components/SareeCinemaSection';
 import RealBridesSection from './components/RealBridesSection';
@@ -231,6 +232,9 @@ export function App() {
                 wishlistIds={wishlistIds}
                 onToggleWishlist={toggleWishlist}
                 onExploreCategory={(cat) => handleNavigate(cat)}
+              />
+              <SareeSplitShowcaseSection
+                onQuickView={(p) => handleOpenProduct(p)}
               />
               <ShopBySilhouetteSection
                 onExploreCategory={(cat) => handleNavigate(cat)}

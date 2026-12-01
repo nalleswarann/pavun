@@ -23,6 +23,7 @@ import sareeCrimsonBridal from '../assets/products/saree_crimson_bridal.jpg';
 import sareeChampagneTissue from '../assets/products/saree_champagne_tissue.jpg';
 import sareeFloralOrganza from '../assets/products/saree_floral_organza.jpg';
 import sareeHeritagePatan from '../assets/products/saree_heritage_patan.jpg';
+import sareeRaniMagenta from '../assets/products/saree_rani_magenta_cutout.png';
 import sareeTurquoiseDrape from '../assets/new_images/edit_4_turquoise_drape.jpg';
 
 import storeMumbai from '../assets/products/store_mumbai.jpg';
@@ -203,6 +204,39 @@ export const PRODUCTS: Product[] = [
   // --------------------------------------------------------------------------
   // KANJIVARAM SAREES
   // --------------------------------------------------------------------------
+  {
+    id: 'sar-rani-magenta',
+    itemCode: 'PVN-KNJ-MG',
+    designer: 'PAVUN Kanchipuram Guild',
+    title: 'Rani Magenta Kanjivaram Pure Zari Silk Saree',
+    subtitle: 'Luminous Mulberry Silk with Handwoven Gold Zari Border & Embroidered Blouse',
+    category: 'kanjivaram',
+    subcategory: 'Kanjivaram Temple Silk',
+    price: 118000,
+    originalPrice: 135000,
+    tag: 'Signature Edition',
+    wishlistCountBadge: 'Wishlisted by 80+',
+    containsBadge: 'Contains: Saree,Embroidered Blouse',
+    image: sareeRaniMagenta,
+    secondaryImage: sareeKanjivaramTemple,
+    gallery: [
+      sareeRaniMagenta,
+      sareeKanjivaramTemple,
+      sareeRoyalEmerald,
+      aariyanaGoldFront,
+    ],
+    color: 'Rani Magenta & Antique Gold',
+    fabric: '100% Pure Kanchipuram Mulberry Silk (3-ply) with Tested Gold Zari',
+    sizes: ['Standard 5.5m + 1m Blouse Piece', 'Ready-to-Wear Pre-Pleated', 'Custom Made-to-Measure'],
+    sku: 'PVN-KNJ-MG-2026',
+    description: 'Draped in a regal Rani Magenta hue, this heirloom Kanjivaram pure silk saree features shimmering gold zari temple borders, delicate woven buttis, and a richly hand-embroidered antique gold blouse.',
+    details: [
+      'Certified Silk Mark India & Kanchipuram GI Tag pure mulberry silk',
+      'Richly woven gold zari pallu with hand-knotted silk tassels',
+      'Paired with antique gold zardozi hand-embroidered blouse option',
+      'Dry clean only; store folded in pure unbleached muslin',
+    ],
+  },
   {
     id: 'sar-04',
     itemCode: 'PVN-KNJ-04',
