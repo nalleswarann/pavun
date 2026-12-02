@@ -6,7 +6,7 @@
 
 .az-pdp {
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.36);
+  background-color: #ffffff;
   color: #1a1a1a;
   min-height: 100vh;
   padding-bottom: 90px;
@@ -48,9 +48,7 @@
    -------------------------------------------------------------------------- */
 .az-pdp__breadcrumb-bar {
   width: 100%;
-  background-color: rgba(248, 247, 240, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--color-ivory, #F8F7F0);
   border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
   padding: 10px 0;
 }

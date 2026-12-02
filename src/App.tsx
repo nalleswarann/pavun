@@ -198,9 +198,6 @@ export function App() {
 
   return (
     <div className="pavun-app-root">
-      {/* Global Ivory Silk Backdrop */}
-      <div className="pavun-silk-backdrop" aria-hidden="true" />
-
       {/* Luxury Scrollytelling Floating Chapter Rail */}
       {activeNav === 'home' && <ScrollytellingTracker currentPage={activeNav} />}
 

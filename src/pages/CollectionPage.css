@@ -4,7 +4,7 @@
 
 .pavun-collection-page {
   width: 100%;
-  background-color: transparent;
+  background-color: var(--color-ivory, #F8F7F0);
   min-height: 100vh;
 }
 
@@ -12,7 +12,7 @@
    Hero Section
    -------------------------------------------------------------------------- */
 .pavun-collection-hero {
-  background: linear-gradient(180deg, rgba(230, 220, 200, 0.56) 0%, rgba(248, 247, 240, 0.28) 100%);
+  background: linear-gradient(180deg, var(--color-sand-beige, #E6DCC8) 0%, var(--color-ivory, #F8F7F0) 100%);
   padding: 56px 24px 36px;
   text-align: center;
   border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);

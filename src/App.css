@@ -9,16 +9,15 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: transparent;
+  background-color: var(--color-ivory, #F8F7F0);
   width: 100%;
   overflow-x: hidden;
   position: relative;
 }
 
 .pavun-main-wrapper {
-  background-color: transparent;
+  background-color: var(--color-ivory, #F8F7F0);
   position: relative;
-  z-index: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
