@@ -1,19 +1,24 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useCartStore } from '../store/useCartStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { useOrderStore } from '../store/useOrderStore';
 import confetti from 'canvas-confetti';
 import {
-  ShieldCheck,
-  Lock,
-  Truck,
+  ArrowLeft,
+  X,
+  Check,
   CreditCard,
-  QrCode,
-  Building,
-  ChevronLeft,
+  Smartphone,
+  Building2,
+  Truck,
+  Lock,
+  ShieldCheck,
+  Leaf,
   AlertCircle,
-  HelpCircle,
 } from 'lucide-react';
+import pavunOfficialLogo from '../assets/pavun_official_logo.png';
+import sareeBanarasiKatan from '../assets/products/saree_banarasi_katan.jpg';
 import type { Address, Order } from '../types/ecommerce';
 import './CheckoutPage.css';
 
@@ -23,41 +28,67 @@ interface CheckoutPageProps {
   onOrderComplete: (order: Order) => void;
 }
 
-type CheckoutStep = 'customer' | 'shipping' | 'delivery' | 'payment' | 'review';
+type CheckoutStep = 1 | 2;
+type PaymentChoice = 'RAZORPAY_CARDS' | 'RAZORPAY_UPI' | 'RAZORPAY_NETBANKING' | 'COD_CONCIERGE';
+
+function generateGatewayRefs() {
+  return {
+    addrId: `addr-${Date.now()}`,
+    razorpayOrderId: `order_${Math.random().toString(36).substring(2, 12).toUpperCase()}`,
+    razorpayPaymentId: `pay_${Math.random().toString(36).substring(2, 12).toUpperCase()}`,
+  };
+}
 
 export function CheckoutPage({
+  onNavigateHome,
   onNavigateCart,
   onOrderComplete,
 }: CheckoutPageProps) {
-  const { items, getSubtotal, getDiscount, getShippingFee, getTax, clearCart, appliedCoupon } = useCartStore();
+  const { items, getSubtotal, getDiscount, getShippingFee, getTax, clearCart, appliedCoupon } =
+    useCartStore();
   const { user } = useAuthStore();
   const { createOrder } = useOrderStore();
 
-  const [currentStep, setCurrentStep] = useState<CheckoutStep>('customer');
+  const [step, setStep] = useState<CheckoutStep>(2);
 
-  // Customer Form State
-  const [customerName, setCustomerName] = useState(user?.fullName || 'Nalleswaran Naganathan Pichai');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'nalleswaran.pichai@heritage.in');
-  const [customerPhone, setCustomerPhone] = useState(user?.phone || '+91 98401 23456');
-
-  // Shipping Address State
+  // Customer & Shipping State (Pre-filled from Patron Profile)
   const defaultAddr = user?.addresses[0];
-  const [street, setStreet] = useState(defaultAddr?.street || '72, Boat Club Road, Raja Annamalaipuram');
-  const [apartment, setApartment] = useState(defaultAddr?.apartment || 'Villa 4B, The Palatial Enclave');
+  const [customerName, setCustomerName] = useState(
+    user?.fullName || 'Nalleswaran Naganathan Pichai'
+  );
+  const [customerEmail, setCustomerEmail] = useState(
+    user?.email || 'nalleswaran.pichai@heritage.in'
+  );
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '+91 98401 23456');
+  const [street, setStreet] = useState(
+    defaultAddr?.street || '72, Boat Club Road, Raja Annamalaipuram'
+  );
+  const [apartment, setApartment] = useState(
+    defaultAddr?.apartment || 'Villa 4B, The Palatial Enclave'
+  );
   const [city, setCity] = useState(defaultAddr?.city || 'Chennai');
-  const [state, setState] = useState(defaultAddr?.state || 'Tamil Nadu');
+  const [stateName, setStateName] = useState(defaultAddr?.state || 'Tamil Nadu');
   const [pincode, setPincode] = useState(defaultAddr?.pincode || '600028');
   const country = defaultAddr?.country || 'India';
 
-  // Delivery Method State
+  // Delivery & Payment State
   const [deliveryMethod, setDeliveryMethod] = useState<'STANDARD' | 'EXPRESS'>('STANDARD');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentChoice>('RAZORPAY_CARDS');
 
-  // Payment Method State
-  const [paymentMethod, setPaymentMethod] = useState<
-    'RAZORPAY_UPI' | 'RAZORPAY_CARDS' | 'RAZORPAY_NETBANKING' | 'COD_CONCIERGE'
-  >('RAZORPAY_UPI');
+  // Card Input State
+  const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
+  const [cardExpiry, setCardExpiry] = useState('08 / 29');
+  const [cardCvc, setCardCvc] = useState('123');
+  const [cardHolder, setCardHolder] = useState(
+    user?.fullName || 'Nalleswaran Naganathan Pichai'
+  );
+  const [saveCard, setSaveCard] = useState(true);
 
-  // Razorpay Simulation State
+  // UPI & NetBanking State
+  const [upiId, setUpiId] = useState('nalleswaran@okicici');
+  const [selectedBank, setSelectedBank] = useState('HDFC Bank');
+
+  // Processing State
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
 
@@ -67,41 +98,66 @@ export function CheckoutPage({
   const expressFee = deliveryMethod === 'EXPRESS' ? 850 : 0;
   const shippingFee = baseShipping + expressFee;
   const tax = getTax();
-  const total = subtotal - discount + shippingFee;
+  const total = Math.max(0, subtotal - discount + shippingFee);
+  const totalItemCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Validation
-  const validateCustomer = () => {
-    return customerName.trim().length > 2 && customerEmail.includes('@') && customerPhone.length >= 10;
+  const formatPrice = (amount: number) =>
+    new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(amount);
+
+  const formatCardInput = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 16);
+    return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
   };
 
-  const validateAddress = () => {
-    return street.trim().length > 3 && city.trim().length > 2 && pincode.trim().length === 6;
+  const formatExpiryInput = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 4);
+    if (digits.length >= 3) {
+      return `${digits.slice(0, 2)} / ${digits.slice(2)}`;
+    }
+    return digits;
   };
 
-  // Trigger Razorpay Payment & Order Creation
-  const handleProceedToPayment = async () => {
+  const validateAddress = () =>
+    customerName.trim().length > 2 &&
+    customerEmail.includes('@') &&
+    street.trim().length > 3 &&
+    city.trim().length > 1 &&
+    pincode.trim().length === 6;
+
+  const handlePayNow = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (items.length === 0) return;
+
+    if (!validateAddress()) {
+      setStep(1);
+      setPaymentError('Please complete your delivery address and pincode before payment.');
+      return;
+    }
+
     setIsProcessingPayment(true);
     setPaymentError(null);
 
-    // Simulate authentic Razorpay transaction flow with 1.2s gateway verification
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1400));
+      await new Promise((resolve) => setTimeout(resolve, 1300));
+
+      const { addrId, razorpayOrderId, razorpayPaymentId } = generateGatewayRefs();
 
       const selectedAddress: Address = {
-        id: `addr-${Date.now()}`,
+        id: addrId,
         fullName: customerName,
         email: customerEmail,
         phone: customerPhone,
         street,
         apartment,
         city,
-        state,
+        state: stateName,
         pincode,
         country,
       };
-
-      const razorpayOrderId = `order_${Math.random().toString(36).substring(2, 12).toUpperCase()}`;
-      const razorpayPaymentId = `pay_${Math.random().toString(36).substring(2, 12).toUpperCase()}`;
 
       const newOrder = createOrder({
         customer: {
@@ -122,7 +178,6 @@ export function CheckoutPage({
         razorpayPaymentId,
       });
 
-      // Confetti celebration for order completion
       try {
         confetti({
           particleCount: 80,
@@ -131,7 +186,7 @@ export function CheckoutPage({
           colors: ['#0B4D3B', '#D4AF7C', '#1A6A53', '#F8F7F0'],
         });
       } catch {
-        // Safe fallback if canvas is unavailable
+        // Safe fallback if canvas confetti fails
       }
 
       clearCart();
@@ -139,448 +194,566 @@ export function CheckoutPage({
       onOrderComplete(newOrder);
     } catch {
       setIsProcessingPayment(false);
-      setPaymentError('Payment verification failed. Please try again or select another payment option.');
+      setPaymentError('Payment verification failed. Please retry or select another method.');
     }
   };
 
+  const paymentOptions: {
+    id: PaymentChoice;
+    title: string;
+    subtitle: string;
+    icon: React.ReactNode;
+  }[] = [
+    {
+      id: 'RAZORPAY_CARDS',
+      title: 'Card',
+      subtitle: 'Visa, Mastercard, RuPay, Amex',
+      icon: <CreditCard size={18} />,
+    },
+    {
+      id: 'RAZORPAY_UPI',
+      title: 'UPI / Google Pay',
+      subtitle: 'Instant payment via UPI ID or app',
+      icon: <Smartphone size={18} />,
+    },
+    {
+      id: 'RAZORPAY_NETBANKING',
+      title: 'NetBanking',
+      subtitle: 'HDFC, ICICI, SBI, Axis & more',
+      icon: <Building2 size={18} />,
+    },
+    {
+      id: 'COD_CONCIERGE',
+      title: 'Atelier Concierge COD',
+      subtitle: 'Pay on white-glove delivery',
+      icon: <Truck size={18} />,
+    },
+  ];
+
+  const getRightHeading = () => {
+    if (step === 1) return 'Delivery details';
+    switch (paymentMethod) {
+      case 'RAZORPAY_CARDS':
+        return 'Pay with card';
+      case 'RAZORPAY_UPI':
+        return 'Pay with UPI';
+      case 'RAZORPAY_NETBANKING':
+        return 'Pay via NetBanking';
+      case 'COD_CONCIERGE':
+        return 'Concierge Cash on Delivery';
+    }
+  };
+
+  const previewImage = items[0]?.product.image || sareeBanarasiKatan;
+
   return (
-    <div className="pavun-checkout-page">
-      <div className="pavun-checkout-container">
-        {/* Header Bar */}
-        <header className="pavun-checkout-header">
-          <button type="button" onClick={onNavigateCart} className="pavun-checkout-back-btn">
-            <ChevronLeft size={16} />
-            Return to Bag
-          </button>
-
-          <div className="pavun-checkout-header__brand">
-            <span className="pavun-checkout-header__title">PAVUN ATELIER CHECKOUT</span>
-            <span className="pavun-checkout-header__tag">Secure 256-Bit Encrypted</span>
-          </div>
-
-          <div className="pavun-checkout-header__security">
-            <Lock size={14} />
-            <span>Bank-Grade Security</span>
-          </div>
-        </header>
-
-        {/* Stepper Progress */}
-        <div className="pavun-checkout-stepper">
-          <div className={`pavun-step-item ${currentStep === 'customer' ? 'pavun-step-item--active' : 'pavun-step-item--completed'}`}>
-            <span className="pavun-step-number">1</span>
-            <span className="pavun-step-name">Customer</span>
-          </div>
-          <div className="pavun-step-line" />
-          <div className={`pavun-step-item ${currentStep === 'shipping' ? 'pavun-step-item--active' : currentStep === 'delivery' || currentStep === 'payment' || currentStep === 'review' ? 'pavun-step-item--completed' : ''}`}>
-            <span className="pavun-step-number">2</span>
-            <span className="pavun-step-name">Shipping</span>
-          </div>
-          <div className="pavun-step-line" />
-          <div className={`pavun-step-item ${currentStep === 'delivery' ? 'pavun-step-item--active' : currentStep === 'payment' || currentStep === 'review' ? 'pavun-step-item--completed' : ''}`}>
-            <span className="pavun-step-number">3</span>
-            <span className="pavun-step-name">Delivery</span>
-          </div>
-          <div className="pavun-step-line" />
-          <div className={`pavun-step-item ${currentStep === 'payment' || currentStep === 'review' ? 'pavun-step-item--active' : ''}`}>
-            <span className="pavun-step-number">4</span>
-            <span className="pavun-step-name">Payment</span>
-          </div>
-        </div>
-
-        {/* Main Grid */}
-        <div className="pavun-checkout-layout">
-          {/* Left Flow Column */}
-          <div className="pavun-checkout-main-col">
-            {/* Step 1: Customer Contact Info */}
-            <section className="pavun-checkout-section">
-              <div className="pavun-checkout-section__header">
-                <h2 className="pavun-checkout-section__title">1. Customer Information</h2>
-                {currentStep !== 'customer' && (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentStep('customer')}
-                    className="pavun-checkout-edit-btn"
-                  >
-                    Edit
-                  </button>
-                )}
+    <div className="pvn-chk-page">
+      <div className="pvn-chk-shell">
+        {/* =================================================================
+            LEFT COLUMN: Order Summary & Payment Method Selector
+           ================================================================= */}
+        <aside className="pvn-chk-left">
+          {/* Top Bar */}
+          <div className="pvn-chk-left__top">
+            <div className="pvn-chk-title-row">
+              <button
+                type="button"
+                className="pvn-chk-back-icon"
+                onClick={() => (step === 2 ? setStep(1) : onNavigateCart())}
+                aria-label="Go back"
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <div>
+                <h1 className="pvn-chk-heading">Checkout</h1>
+                <span className="pvn-chk-step-sub">
+                  Step {step} of 2 · {step === 1 ? 'Delivery' : 'Payment'}
+                </span>
               </div>
+            </div>
 
-              {currentStep === 'customer' ? (
-                <div className="pavun-checkout-form">
-                  <div className="pavun-form-group">
-                    <label className="pavun-form-label">Full Name *</label>
+            <img
+              src={pavunOfficialLogo}
+              alt="Pavun Official Logo"
+              className="pvn-chk-brand-logo"
+              onClick={onNavigateHome}
+            />
+          </div>
+
+          {/* Order Summary Block */}
+          <div className="pvn-chk-summary-block">
+            <div className="pvn-chk-summary-head">
+              <span>Order summary</span>
+              <button
+                type="button"
+                className="pvn-chk-edit-link"
+                onClick={onNavigateCart}
+              >
+                Edit order
+              </button>
+            </div>
+
+            <div className="pvn-chk-item-preview">
+              <img
+                src={previewImage}
+                alt={items[0]?.product.title || 'Pavun Couture Saree'}
+                className="pvn-chk-item-thumb"
+              />
+              <div className="pvn-chk-item-meta">
+                <strong>
+                  {totalItemCount} {totalItemCount === 1 ? 'couture piece' : 'couture pieces'}
+                </strong>
+                <span>
+                  Deliver to {city}, {pincode}
+                </span>
+                <span className="pvn-chk-eta">
+                  {deliveryMethod === 'EXPRESS'
+                    ? 'Express Air Dispatch · 2–3 days'
+                    : 'White-Glove Insured · 4–6 days'}
+                </span>
+                <button
+                  type="button"
+                  className="pvn-chk-edit-addr-link"
+                  onClick={() => setStep(1)}
+                >
+                  Change delivery address
+                </button>
+              </div>
+            </div>
+
+            <div className="pvn-chk-totals">
+              <div className="pvn-chk-total-row">
+                <span>Subtotal</span>
+                <span>{formatPrice(subtotal)}</span>
+              </div>
+              {discount > 0 && (
+                <div className="pvn-chk-total-row pvn-chk-total-row--disc">
+                  <span>Privilege ({appliedCoupon?.code})</span>
+                  <span>-{formatPrice(discount)}</span>
+                </div>
+              )}
+              <div className="pvn-chk-total-row">
+                <span>Insured Shipping</span>
+                <span>{shippingFee === 0 ? 'Complimentary' : formatPrice(shippingFee)}</span>
+              </div>
+              <div className="pvn-chk-total-row">
+                <span>Included Luxury GST (3%)</span>
+                <span>{formatPrice(tax)}</span>
+              </div>
+              <div className="pvn-chk-grand-row">
+                <span>Total</span>
+                <strong>{formatPrice(total)}</strong>
+              </div>
+            </div>
+          </div>
+
+          {/* Payment Method Stack (Exact Reference Cards) */}
+          <div className="pvn-chk-methods">
+            <span className="pvn-chk-methods__label">Payment method</span>
+
+            <div className="pvn-chk-method-list">
+              {paymentOptions.map((opt) => {
+                const isActive = paymentMethod === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`pvn-chk-method-card ${
+                      isActive ? 'pvn-chk-method-card--active' : ''
+                    }`}
+                    onClick={() => {
+                      setPaymentMethod(opt.id);
+                      setStep(2);
+                    }}
+                  >
+                    <div className="pvn-chk-method-icon">{opt.icon}</div>
+                    <div className="pvn-chk-method-text">
+                      <strong>{opt.title}</strong>
+                      <span>{opt.subtitle}</span>
+                    </div>
+                    {isActive && (
+                      <span className="pvn-chk-method-check">
+                        <Check size={13} strokeWidth={2.5} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pvn-chk-secure-foot">
+            <Lock size={13} />
+            <span>Your payment is secure and encrypted</span>
+          </div>
+        </aside>
+
+        {/* =================================================================
+            RIGHT COLUMN: Delivery Form (Step 1) or Payment Form (Step 2)
+           ================================================================= */}
+        <section className="pvn-chk-right">
+          <div className="pvn-chk-right__top">
+            <h2 className="pvn-chk-right__title">{getRightHeading()}</h2>
+            <button
+              type="button"
+              className="pvn-chk-close-btn"
+              onClick={onNavigateCart}
+              aria-label="Close checkout and return to bag"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {paymentError && (
+            <div className="pvn-chk-error">
+              <AlertCircle size={15} />
+              <span>{paymentError}</span>
+            </div>
+          )}
+
+          <AnimatePresence mode="wait">
+            {/* ---------------------------------------------------------------
+                STEP 1: DELIVERY & PATRON DETAILS
+               --------------------------------------------------------------- */}
+            {step === 1 && (
+              <motion.div
+                key="step-1"
+                className="pvn-chk-panel"
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 16 }}
+                transition={{ duration: 0.25 }}
+              >
+                <p className="pvn-chk-right__sub">
+                  Confirm your patron contact &amp; insured shipping address.
+                </p>
+
+                <div className="pvn-chk-field-group">
+                  <div className="pvn-chk-boxed-field">
+                    <label>Patron full name</label>
                     <input
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="e.g. Nalleswaran Naganathan Pichai"
-                      className="pavun-form-input"
+                      placeholder="Nalleswaran Naganathan Pichai"
                     />
                   </div>
-
-                  <div className="pavun-form-row">
-                    <div className="pavun-form-group">
-                      <label className="pavun-form-label">Email Address (for Order Updates & Tracking) *</label>
+                  <div className="pvn-chk-boxed-row">
+                    <div className="pvn-chk-boxed-field">
+                      <label>Email address</label>
                       <input
                         type="email"
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
-                        placeholder="nalleswaran@example.com"
-                        className="pavun-form-input"
                       />
                     </div>
-                    <div className="pavun-form-group">
-                      <label className="pavun-form-label">Mobile Phone Number (for Delivery Concierge) *</label>
+                    <div className="pvn-chk-boxed-field">
+                      <label>Mobile number</label>
                       <input
                         type="tel"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
-                        placeholder="+91 98401 23456"
-                        className="pavun-form-input"
                       />
                     </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (validateCustomer()) setCurrentStep('shipping');
-                    }}
-                    disabled={!validateCustomer()}
-                    className="pavun-checkout-continue-btn"
-                  >
-                    Proceed to Shipping Address
-                  </button>
-                </div>
-              ) : (
-                <div className="pavun-checkout-summary-box">
-                  <p><strong>{customerName}</strong> ({customerEmail}) • {customerPhone}</p>
-                </div>
-              )}
-            </section>
-
-            {/* Step 2: Delivery Address */}
-            <section className="pavun-checkout-section">
-              <div className="pavun-checkout-section__header">
-                <h2 className="pavun-checkout-section__title">2. Delivery Address</h2>
-                {currentStep !== 'shipping' && currentStep !== 'customer' && (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentStep('shipping')}
-                    className="pavun-checkout-edit-btn"
-                  >
-                    Edit
-                  </button>
-                )}
-              </div>
-
-              {currentStep === 'shipping' && (
-                <div className="pavun-checkout-form">
-                  <div className="pavun-form-group">
-                    <label className="pavun-form-label">Street Address & Landmark *</label>
+                  <div className="pvn-chk-boxed-field">
+                    <label>Street address &amp; residence</label>
                     <input
                       type="text"
                       value={street}
                       onChange={(e) => setStreet(e.target.value)}
-                      placeholder="House/Plot no., Street name, Landmark"
-                      className="pavun-form-input"
                     />
                   </div>
-
-                  <div className="pavun-form-group">
-                    <label className="pavun-form-label">Apartment / Suite / Enclave (Optional)</label>
-                    <input
-                      type="text"
-                      value={apartment}
-                      onChange={(e) => setApartment(e.target.value)}
-                      placeholder="e.g. Villa 4B, The Palatial Enclave"
-                      className="pavun-form-input"
-                    />
-                  </div>
-
-                  <div className="pavun-form-row">
-                    <div className="pavun-form-group">
-                      <label className="pavun-form-label">City *</label>
+                  <div className="pvn-chk-boxed-row pvn-chk-boxed-row--3">
+                    <div className="pvn-chk-boxed-field">
+                      <label>City</label>
                       <input
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Chennai"
-                        className="pavun-form-input"
                       />
                     </div>
-                    <div className="pavun-form-group">
-                      <label className="pavun-form-label">State *</label>
+                    <div className="pvn-chk-boxed-field">
+                      <label>State</label>
                       <input
                         type="text"
-                        value={state}
-                        onChange={(e) => setState(e.target.value)}
-                        placeholder="Tamil Nadu"
-                        className="pavun-form-input"
+                        value={stateName}
+                        onChange={(e) => setStateName(e.target.value)}
                       />
                     </div>
-                    <div className="pavun-form-group">
-                      <label className="pavun-form-label">PIN Code *</label>
+                    <div className="pvn-chk-boxed-field">
+                      <label>PIN Code</label>
                       <input
                         type="text"
                         maxLength={6}
                         value={pincode}
-                        onChange={(e) => setPincode(e.target.value)}
-                        placeholder="600028"
-                        className="pavun-form-input"
+                        onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
                       />
                     </div>
                   </div>
+                  <div className="pvn-chk-boxed-field">
+                    <label>Landmark / Villa (Optional)</label>
+                    <input
+                      type="text"
+                      value={apartment}
+                      onChange={(e) => setApartment(e.target.value)}
+                    />
+                  </div>
+                </div>
 
+                {/* Delivery Speed Choice */}
+                <div className="pvn-chk-delivery-toggle">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (validateAddress()) setCurrentStep('delivery');
-                    }}
-                    disabled={!validateAddress()}
-                    className="pavun-checkout-continue-btn"
-                  >
-                    Proceed to Delivery Options
-                  </button>
-                </div>
-              )}
-
-              {currentStep !== 'shipping' && currentStep !== 'customer' && (
-                <div className="pavun-checkout-summary-box">
-                  <p>{street}, {apartment ? `${apartment}, ` : ''}{city}, {state} - {pincode}, {country}</p>
-                </div>
-              )}
-            </section>
-
-            {/* Step 3: Delivery Method */}
-            <section className="pavun-checkout-section">
-              <div className="pavun-checkout-section__header">
-                <h2 className="pavun-checkout-section__title">3. Delivery Method</h2>
-                {(currentStep === 'payment' || currentStep === 'review') && (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentStep('delivery')}
-                    className="pavun-checkout-edit-btn"
-                  >
-                    Edit
-                  </button>
-                )}
-              </div>
-
-              {currentStep === 'delivery' && (
-                <div className="pavun-delivery-options">
-                  <label
-                    className={`pavun-delivery-option ${deliveryMethod === 'STANDARD' ? 'pavun-delivery-option--active' : ''}`}
+                    className={`pvn-chk-deliv-btn ${
+                      deliveryMethod === 'STANDARD' ? 'pvn-chk-deliv-btn--active' : ''
+                    }`}
                     onClick={() => setDeliveryMethod('STANDARD')}
                   >
-                    <input
-                      type="radio"
-                      name="deliveryMethod"
-                      checked={deliveryMethod === 'STANDARD'}
-                      onChange={() => setDeliveryMethod('STANDARD')}
-                    />
-                    <div className="pavun-delivery-info">
-                      <div className="pavun-delivery-title-row">
-                        <strong>White-Glove Insured Delivery</strong>
-                        <span className="pavun-delivery-badge">{baseShipping === 0 ? 'FREE' : '₹450'}</span>
-                      </div>
-                      <p>Estimated Delivery: 4-6 business days with transit insurance & OTP verification.</p>
-                    </div>
-                  </label>
-
-                  <label
-                    className={`pavun-delivery-option ${deliveryMethod === 'EXPRESS' ? 'pavun-delivery-option--active' : ''}`}
+                    <strong>White-Glove Standard</strong>
+                    <span>Complimentary (4–6 days)</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`pvn-chk-deliv-btn ${
+                      deliveryMethod === 'EXPRESS' ? 'pvn-chk-deliv-btn--active' : ''
+                    }`}
                     onClick={() => setDeliveryMethod('EXPRESS')}
                   >
-                    <input
-                      type="radio"
-                      name="deliveryMethod"
-                      checked={deliveryMethod === 'EXPRESS'}
-                      onChange={() => setDeliveryMethod('EXPRESS')}
-                    />
-                    <div className="pavun-delivery-info">
-                      <div className="pavun-delivery-title-row">
-                        <strong>Express Atelier Hand-Delivery (+₹850)</strong>
-                        <span className="pavun-delivery-badge">2-3 DAYS</span>
-                      </div>
-                      <p>Priority handloom finishing, dedicated courier flight & personalized trousseau packaging.</p>
-                    </div>
-                  </label>
-
-                  <button
-                    type="button"
-                    onClick={() => setCurrentStep('payment')}
-                    className="pavun-checkout-continue-btn"
-                  >
-                    Proceed to Payment
+                    <strong>Express Air Couture</strong>
+                    <span>+₹850 (2–3 days)</span>
                   </button>
                 </div>
-              )}
 
-              {(currentStep === 'payment' || currentStep === 'review') && (
-                <div className="pavun-checkout-summary-box">
-                  <p>
-                    {deliveryMethod === 'STANDARD'
-                      ? 'White-Glove Insured Delivery (4-6 business days)'
-                      : 'Express Atelier Hand-Delivery (2-3 business days)'}
-                  </p>
-                </div>
-              )}
-            </section>
+                <button
+                  type="button"
+                  className="pvn-chk-pay-btn"
+                  onClick={() => {
+                    if (!validateAddress()) {
+                      setPaymentError('Please fill in valid patron details and 6-digit PIN code.');
+                      return;
+                    }
+                    setPaymentError(null);
+                    setStep(2);
+                  }}
+                >
+                  Continue to Payment
+                </button>
+              </motion.div>
+            )}
 
-            {/* Step 4: Razorpay Payment System */}
-            <section className="pavun-checkout-section">
-              <div className="pavun-checkout-section__header">
-                <h2 className="pavun-checkout-section__title">4. Payment Gateway (Razorpay Verified)</h2>
-              </div>
-
-              {(currentStep === 'payment' || currentStep === 'review') && (
-                <div className="pavun-payment-box">
-                  <div className="pavun-payment-methods-grid">
-                    {/* UPI Option */}
-                    <div
-                      className={`pavun-pm-card ${paymentMethod === 'RAZORPAY_UPI' ? 'pavun-pm-card--active' : ''}`}
-                      onClick={() => setPaymentMethod('RAZORPAY_UPI')}
-                    >
-                      <QrCode size={22} />
-                      <strong>UPI / QR</strong>
-                      <span>Google Pay, PhonePe, Paytm, CRED</span>
+            {/* ---------------------------------------------------------------
+                STEP 2: PAYMENT FORM (Reference Layout)
+               --------------------------------------------------------------- */}
+            {step === 2 && (
+              <motion.form
+                key={`step-2-${paymentMethod}`}
+                className="pvn-chk-panel"
+                onSubmit={handlePayNow}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.25 }}
+              >
+                {paymentMethod === 'RAZORPAY_CARDS' && (
+                  <>
+                    <div className="pvn-chk-subhead-block">
+                      <strong>Pay with card</strong>
+                      <p>Enter your card details to complete your couture order.</p>
                     </div>
 
-                    {/* Cards Option */}
-                    <div
-                      className={`pavun-pm-card ${paymentMethod === 'RAZORPAY_CARDS' ? 'pavun-pm-card--active' : ''}`}
-                      onClick={() => setPaymentMethod('RAZORPAY_CARDS')}
-                    >
-                      <CreditCard size={22} />
-                      <strong>Credit / Debit Cards</strong>
-                      <span>Visa, Mastercard, Amex, Diners</span>
-                    </div>
-
-                    {/* NetBanking Option */}
-                    <div
-                      className={`pavun-pm-card ${paymentMethod === 'RAZORPAY_NETBANKING' ? 'pavun-pm-card--active' : ''}`}
-                      onClick={() => setPaymentMethod('RAZORPAY_NETBANKING')}
-                    >
-                      <Building size={22} />
-                      <strong>NetBanking</strong>
-                      <span>HDFC, ICICI, SBI, Axis, 50+ Banks</span>
-                    </div>
-
-                    {/* Concierge COD Consultation */}
-                    <div
-                      className={`pavun-pm-card ${paymentMethod === 'COD_CONCIERGE' ? 'pavun-pm-card--active' : ''}`}
-                      onClick={() => setPaymentMethod('COD_CONCIERGE')}
-                    >
-                      <Truck size={22} />
-                      <strong>Concierge Inspection</strong>
-                      <span>Pay on Atelier Fitting</span>
-                    </div>
-                  </div>
-
-                  {paymentError && (
-                    <div className="pavun-payment-error">
-                      <AlertCircle size={16} />
-                      <span>{paymentError}</span>
-                    </div>
-                  )}
-
-                  {/* Payment Reassurance */}
-                  <div className="pavun-payment-security-notice">
-                    <ShieldCheck size={18} />
-                    <span>
-                      Transactions are processed using 256-bit SSL encryption via official Razorpay integration.
-                      We never store your complete card details or UPI PIN.
-                    </span>
-                  </div>
-
-                  {/* Complete Order Button */}
-                  <button
-                    type="button"
-                    onClick={handleProceedToPayment}
-                    disabled={isProcessingPayment}
-                    className="pavun-payment-submit-btn"
-                  >
-                    {isProcessingPayment ? (
-                      <span className="pavun-loading-text">
-                        Verifying Signature with Razorpay...
+                    {/* Card Brand Badges */}
+                    <div className="pvn-chk-card-brands" aria-hidden="true">
+                      <span className="pvn-brand-pill pvn-brand-pill--visa">VISA</span>
+                      <span className="pvn-brand-pill pvn-brand-pill--mc">
+                        <span className="mc-red" />
+                        <span className="mc-gold" />
                       </span>
-                    ) : (
-                      <>
-                        <Lock size={15} />
-                        Authorize & Pay ₹{total.toLocaleString('en-IN')}
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
-            </section>
-          </div>
+                      <span className="pvn-brand-pill pvn-brand-pill--amex">AMEX</span>
+                      <span className="pvn-brand-pill pvn-brand-pill--rupay">RuPay</span>
+                    </div>
 
-          {/* Right Summary Column */}
-          <aside className="pavun-checkout-sidebar">
-            <div className="pavun-checkout-summary-card">
-              <h3 className="pavun-checkout-summary-title">Trousseau Items ({items.length})</h3>
+                    <span className="pvn-chk-section-lbl">Card information</span>
 
-              <div className="pavun-checkout-items-preview">
-                {items.map((item) => (
-                  <div key={item.id} className="pavun-checkout-item-row">
-                    <img
-                      src={item.product.image}
-                      alt={item.product.title}
-                      className="pavun-checkout-item-img"
-                    />
-                    <div className="pavun-checkout-item-meta">
-                      <strong>{item.product.title}</strong>
-                      <span>Option: {item.selectedSize}</span>
-                      <span>Qty: {item.quantity}</span>
-                      <div className="pavun-checkout-item-price">
-                        ₹{item.itemTotal.toLocaleString('en-IN')}
+                    <div className="pvn-chk-field-group">
+                      <div className="pvn-chk-boxed-field pvn-chk-boxed-field--with-badge">
+                        <div className="pvn-chk-boxed-inner">
+                          <label>Card number</label>
+                          <input
+                            type="text"
+                            value={cardNumber}
+                            onChange={(e) => setCardNumber(formatCardInput(e.target.value))}
+                            placeholder="4242 4242 4242 4242"
+                            required
+                          />
+                        </div>
+                        <span className="pvn-inline-visa">VISA</span>
+                      </div>
+
+                      <div className="pvn-chk-boxed-row">
+                        <div className="pvn-chk-boxed-field">
+                          <label>Expiration date</label>
+                          <input
+                            type="text"
+                            value={cardExpiry}
+                            onChange={(e) => setCardExpiry(formatExpiryInput(e.target.value))}
+                            placeholder="MM / YY"
+                            required
+                          />
+                        </div>
+                        <div className="pvn-chk-boxed-field pvn-chk-boxed-field--with-badge">
+                          <div className="pvn-chk-boxed-inner">
+                            <label>CVC</label>
+                            <input
+                              type="text"
+                              maxLength={4}
+                              value={cardCvc}
+                              onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, ''))}
+                              placeholder="123"
+                              required
+                            />
+                          </div>
+                          <CreditCard size={16} className="pvn-inline-icon" />
+                        </div>
+                      </div>
+
+                      <div className="pvn-chk-boxed-field">
+                        <label>Cardholder name</label>
+                        <input
+                          type="text"
+                          value={cardHolder}
+                          onChange={(e) => setCardHolder(e.target.value)}
+                          placeholder="Nalleswaran Naganathan Pichai"
+                          required
+                        />
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
 
-              <div className="pavun-checkout-divider" />
+                    <label className="pvn-chk-save-check">
+                      <input
+                        type="checkbox"
+                        checked={saveCard}
+                        onChange={(e) => setSaveCard(e.target.checked)}
+                      />
+                      <span>Save card for faster atelier checkout</span>
+                    </label>
+                  </>
+                )}
 
-              <div className="pavun-checkout-row">
-                <span>Subtotal</span>
-                <span>₹{subtotal.toLocaleString('en-IN')}</span>
-              </div>
+                {paymentMethod === 'RAZORPAY_UPI' && (
+                  <>
+                    <div className="pvn-chk-subhead-block">
+                      <strong>Instant UPI Payment</strong>
+                      <p>Enter your UPI ID or select a preferred app to authorize securely.</p>
+                    </div>
 
-              {discount > 0 && (
-                <div className="pavun-checkout-row pavun-checkout-row--discount">
-                  <span>Discount ({appliedCoupon?.code || 'Promotional'})</span>
-                  <span>-₹{discount.toLocaleString('en-IN')}</span>
+                    <div className="pvn-chk-upi-apps">
+                      {['Google Pay', 'PhonePe', 'Paytm', 'BHIM UPI'].map((app) => (
+                        <button
+                          key={app}
+                          type="button"
+                          className="pvn-chk-upi-chip"
+                          onClick={() =>
+                            setUpiId(`nalleswaran@${app.toLowerCase().replace(/\s+/g, '')}`)
+                          }
+                        >
+                          {app}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="pvn-chk-field-group">
+                      <div className="pvn-chk-boxed-field">
+                        <label>UPI ID / VPA</label>
+                        <input
+                          type="text"
+                          value={upiId}
+                          onChange={(e) => setUpiId(e.target.value)}
+                          placeholder="username@okicici"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {paymentMethod === 'RAZORPAY_NETBANKING' && (
+                  <>
+                    <div className="pvn-chk-subhead-block">
+                      <strong>NetBanking Transfer</strong>
+                      <p>Select your bank to authorize payment via Razorpay gateway.</p>
+                    </div>
+
+                    <div className="pvn-chk-bank-grid">
+                      {['HDFC Bank', 'ICICI Bank', 'State Bank of India', 'Axis Bank'].map(
+                        (bank) => (
+                          <button
+                            key={bank}
+                            type="button"
+                            className={`pvn-chk-deliv-btn ${
+                              selectedBank === bank ? 'pvn-chk-deliv-btn--active' : ''
+                            }`}
+                            onClick={() => setSelectedBank(bank)}
+                          >
+                            <strong>{bank}</strong>
+                            <span>Instant settlement</span>
+                          </button>
+                        )
+                      )}
+                    </div>
+                  </>
+                )}
+
+                {paymentMethod === 'COD_CONCIERGE' && (
+                  <>
+                    <div className="pvn-chk-subhead-block">
+                      <strong>Atelier Concierge White-Glove COD</strong>
+                      <p>
+                        Settle via cash or mobile POS terminal upon personal inspection of your
+                        silk weave at {city} ({pincode}).
+                      </p>
+                    </div>
+                    <div className="pvn-chk-cod-note">
+                      Includes complimentary 15-minute doorstep draping &amp; quality inspection.
+                    </div>
+                  </>
+                )}
+
+                <button
+                  type="submit"
+                  className="pvn-chk-pay-btn"
+                  disabled={isProcessingPayment || items.length === 0}
+                >
+                  {isProcessingPayment
+                    ? 'Verifying with Razorpay...'
+                    : `Pay ${formatPrice(total)}`}
+                </button>
+
+                <div className="pvn-chk-powered">
+                  <ShieldCheck size={14} />
+                  <span>Secure checkout powered by Razorpay (Integer Paise Verified)</span>
                 </div>
-              )}
 
-              <div className="pavun-checkout-row">
-                <span>White-Glove Shipping</span>
-                <span>{shippingFee === 0 ? 'FREE' : `₹${shippingFee.toLocaleString('en-IN')}`}</span>
-              </div>
-
-              <div className="pavun-checkout-row">
-                <span>Inclusive Handloom GST (5%)</span>
-                <span>₹{tax.toLocaleString('en-IN')}</span>
-              </div>
-
-              <div className="pavun-checkout-divider" />
-
-              <div className="pavun-checkout-total-row">
-                <span>Total Payable</span>
-                <span>₹{total.toLocaleString('en-IN')}</span>
-              </div>
-
-              <div className="pavun-checkout-help">
-                <HelpCircle size={15} />
-                <span>Need assistance with your bridal order? WhatsApp stylist concierge: <strong>+91 98401 23456</strong></span>
-              </div>
-            </div>
-          </aside>
-        </div>
+                {/* Bottom Signature Packaging Card (Matches Reference) */}
+                <div className="pvn-chk-packaging-card">
+                  <div className="pvn-chk-packaging-text">
+                    <span className="pvn-chk-pkg-icon">
+                      <Leaf size={15} />
+                    </span>
+                    <p>
+                      Every order arrives in our signature PAVUN muslin &amp; heirloom box packaging.
+                    </p>
+                  </div>
+                  <img
+                    src={previewImage}
+                    alt="PAVUN Signature Packaging"
+                    className="pvn-chk-packaging-img"
+                  />
+                </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </section>
       </div>
     </div>
   );

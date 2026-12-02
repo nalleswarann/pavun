@@ -1,573 +1,741 @@
 /* ==========================================================================
-   PAVUN Haute Couture - Checkout Page Styles
+   PAVUN Luxury Split Checkout Page (Clean 2-Column Reference Architecture)
+   Emerald Green (#0B4D3B), Royal Green (#1A6A53), Antique Gold (#D4AF7C),
+   Ivory (#F8F7F0) & Sand Beige (#E6DCC8) | Responsive for All Devices
    ========================================================================== */
 
-.pavun-checkout-page {
+.pvn-chk-page {
   width: 100%;
-  min-height: 100vh;
-  background-color: var(--color-bg, #F8F7F0);
-  color: #111111;
-  padding: 32px 0 90px;
-}
-
-.pavun-checkout-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
-  box-sizing: border-box;
-}
-
-.pavun-checkout-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
-  margin-bottom: 32px;
-}
-
-.pavun-checkout-back-btn {
-  background: none;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-nav);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--color-emerald-green, #0B4D3B);
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.2s ease;
-}
-
-.pavun-checkout-back-btn:hover {
-  color: var(--color-antique-gold, #D4AF7C);
-}
-
-.pavun-checkout-header__brand {
-  text-align: center;
-}
-
-.pavun-checkout-header__title {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 19px;
-  letter-spacing: 0.16em;
-  color: var(--color-emerald-green, #0B4D3B);
-}
-
-.pavun-checkout-header__tag {
-  display: block;
-  font-family: var(--font-nav);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--color-antique-gold, #D4AF7C);
-  text-transform: uppercase;
-}
-
-.pavun-checkout-header__security {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-nav);
-  font-size: 11px;
-  color: #6d675e;
-}
-
-/* Stepper Bar */
-.pavun-checkout-stepper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 600px;
-  margin: 0 auto 36px;
-}
-
-.pavun-step-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
-}
-
-.pavun-step-item--active {
-  opacity: 1;
-}
-
-.pavun-step-item--completed {
-  opacity: 0.85;
-}
-
-.pavun-step-number {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: var(--color-sand-beige, #E6DCC8);
-  color: #111111;
-  font-family: var(--font-nav);
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pavun-step-item--active .pavun-step-number {
-  background-color: var(--color-emerald-green, #0B4D3B);
-  color: var(--color-antique-gold, #D4AF7C);
-}
-
-.pavun-step-item--completed .pavun-step-number {
-  background-color: var(--color-royal-green, #1A6A53);
-  color: #ffffff;
-}
-
-.pavun-step-name {
-  font-family: var(--font-nav);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pavun-step-line {
-  flex-grow: 1;
-  height: 1px;
-  background-color: var(--color-sand-beige, #E6DCC8);
-  margin: 0 14px;
-  max-width: 50px;
-}
-
-/* Main Layout */
-.pavun-checkout-layout {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 36px;
-  align-items: flex-start;
-}
-
-.pavun-checkout-main-col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.pavun-checkout-section {
-  background-color: #ffffff;
-  border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 18px rgba(11, 77, 59, 0.03);
-}
-
-.pavun-checkout-section__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.pavun-checkout-section__title {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--color-emerald-green, #0B4D3B);
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.pavun-checkout-edit-btn {
-  background: none;
-  border: none;
-  color: var(--color-antique-gold, #D4AF7C);
-  font-family: var(--font-nav);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-}
-
-.pavun-checkout-summary-box {
+  min-height: calc(100vh - 100px);
   background-color: var(--color-ivory, #F8F7F0);
-  border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 6px;
-  padding: 12px 16px;
-  font-family: var(--font-nav);
-  font-size: 12px;
-  color: #44403c;
-}
-
-/* Form Styles */
-.pavun-checkout-form {
+  padding: 36px 20px 72px;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  color: #111815;
 }
 
-.pavun-form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-grow: 1;
-}
-
-.pavun-form-row {
-  display: flex;
-  gap: 16px;
-}
-
-.pavun-form-label {
-  font-family: var(--font-nav);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #555049;
-  text-transform: uppercase;
-}
-
-.pavun-form-input {
+.pvn-chk-shell {
+  width: 100%;
+  max-width: 1080px;
   background-color: #ffffff;
   border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 6px;
-  padding: 12px 14px;
-  font-family: var(--font-nav);
-  font-size: 13px;
-  color: #111111;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  box-shadow: 0 24px 60px rgba(11, 77, 59, 0.08);
 }
 
-.pavun-form-input:focus {
-  border-color: var(--color-emerald-green, #0B4D3B);
-  box-shadow: 0 0 0 3px rgba(11, 77, 59, 0.08);
-}
-
-.pavun-checkout-continue-btn {
-  margin-top: 8px;
-  background-color: var(--color-emerald-green, #0B4D3B);
-  color: var(--color-antique-gold, #D4AF7C);
-  border: 1px solid var(--color-antique-gold, #D4AF7C);
-  border-radius: 4px;
-  padding: 13px 20px;
-  font-family: var(--font-nav);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  align-self: flex-start;
-}
-
-.pavun-checkout-continue-btn:hover:not(:disabled) {
-  background-color: var(--color-royal-green, #1A6A53);
-  transform: translateY(-1px);
-}
-
-.pavun-checkout-continue-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Delivery Options */
-.pavun-delivery-options {
+/* ==========================================================================
+   LEFT COLUMN: Order Summary & Payment Method Cards
+   ========================================================================== */
+.pvn-chk-left {
+  background-color: #f4f1ea;
+  border-right: 1px solid var(--color-sand-beige, #E6DCC8);
+  padding: 30px 32px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pvn-chk-left__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 12px;
 }
 
-.pavun-delivery-option {
+.pvn-chk-title-row {
   display: flex;
-  gap: 14px;
   align-items: flex-start;
-  background-color: var(--color-ivory, #F8F7F0);
+  gap: 12px;
+}
+
+.pvn-chk-back-icon {
+  margin-top: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111815;
+  transition: background-color 0.2s ease;
+}
+
+.pvn-chk-back-icon:hover {
+  background-color: rgba(11, 77, 59, 0.08);
+}
+
+.pvn-chk-heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pvn-chk-step-sub {
+  display: block;
+  font-size: 12px;
+  color: #6b7670;
+  margin-top: 3px;
+}
+
+.pvn-chk-brand-logo {
+  height: 34px;
+  width: auto;
+  max-width: 112px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Order Summary */
+.pvn-chk-summary-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pvn-chk-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d4943;
+}
+
+.pvn-chk-edit-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-royal-green, #1A6A53);
+  cursor: pointer;
+}
+
+.pvn-chk-edit-link:hover {
+  text-decoration: underline;
+}
+
+.pvn-chk-item-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pvn-chk-item-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: top center;
   border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 8px;
-  padding: 16px;
+  flex-shrink: 0;
+}
+
+.pvn-chk-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  color: #5b6862;
+}
+
+.pvn-chk-item-meta strong {
+  font-size: 14px;
+  color: #111815;
+}
+
+.pvn-chk-eta {
+  color: var(--color-royal-green, #1A6A53);
+  font-weight: 600;
+}
+
+.pvn-chk-edit-addr-link {
+  align-self: flex-start;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  text-decoration: underline;
+}
+
+.pvn-chk-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 175, 124, 0.35);
+}
+
+.pvn-chk-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #55615b;
+}
+
+.pvn-chk-total-row--disc {
+  color: var(--color-emerald-green, #0B4D3B);
+  font-weight: 600;
+}
+
+.pvn-chk-grand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(212, 175, 124, 0.35);
+}
+
+.pvn-chk-grand-row span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111815;
+}
+
+.pvn-chk-grand-row strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-emerald-green, #0B4D3B);
+  letter-spacing: -0.02em;
+}
+
+/* Payment Method Selector Stack */
+.pvn-chk-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pvn-chk-methods__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d4943;
+}
+
+.pvn-chk-method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pvn-chk-method-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  text-align: left;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.pavun-delivery-option--active {
-  border-color: var(--color-emerald-green, #0B4D3B);
+.pvn-chk-method-card:hover {
   background-color: #ffffff;
-  box-shadow: 0 4px 14px rgba(11, 77, 59, 0.06);
-}
-
-.pavun-delivery-info {
-  flex-grow: 1;
-}
-
-.pavun-delivery-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 4px;
-}
-
-.pavun-delivery-title-row strong {
-  font-family: var(--font-nav);
-  font-size: 13px;
-  color: #111111;
-}
-
-.pavun-delivery-badge {
-  font-family: var(--font-nav);
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--color-emerald-green, #0B4D3B);
-}
-
-.pavun-delivery-info p {
-  font-family: var(--font-nav);
-  font-size: 11.5px;
-  color: #6a645d;
-  margin: 0;
-}
-
-/* Payment Methods Grid */
-.pavun-payment-methods-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.pavun-pm-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 18px 12px;
-  background-color: var(--color-ivory, #F8F7F0);
-  border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  color: var(--color-emerald-green, #0B4D3B);
-}
-
-.pavun-pm-card--active {
   border-color: var(--color-antique-gold, #D4AF7C);
-  background-color: #ffffff;
-  box-shadow: 0 6px 18px rgba(11, 77, 59, 0.08);
 }
 
-.pavun-pm-card strong {
-  font-family: var(--font-nav);
-  font-size: 12px;
-  color: #111111;
-  margin: 8px 0 2px;
+.pvn-chk-method-card--active {
+  background-color: var(--color-emerald-green, #0B4D3B) !important;
+  border-color: var(--color-emerald-green, #0B4D3B) !important;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(11, 77, 59, 0.2);
 }
 
-.pavun-pm-card span {
-  font-family: var(--font-nav);
-  font-size: 10px;
-  color: #7a746b;
-}
-
-.pavun-payment-security-notice {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background-color: #f0f7f3;
-  border: 1px solid #cce8d9;
-  border-radius: 6px;
-  padding: 12px 14px;
-  margin-bottom: 20px;
-  font-family: var(--font-nav);
-  font-size: 11px;
-  color: #0b4d3b;
-}
-
-.pavun-payment-error {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #fde8e8;
-  border: 1px solid #f8b4b4;
-  border-radius: 6px;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  font-family: var(--font-nav);
-  font-size: 11.5px;
-  color: #c81e1e;
-}
-
-.pavun-payment-submit-btn {
-  width: 100%;
+.pvn-chk-method-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: rgba(11, 77, 59, 0.08);
+  color: var(--color-emerald-green, #0B4D3B);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background-color: var(--color-emerald-green, #0B4D3B);
-  color: var(--color-antique-gold, #D4AF7C);
-  border: 1px solid var(--color-antique-gold, #D4AF7C);
-  border-radius: 6px;
-  padding: 16px;
-  font-family: var(--font-nav);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.pavun-payment-submit-btn:hover:not(:disabled) {
-  background-color: var(--color-royal-green, #1A6A53);
-  box-shadow: 0 8px 24px rgba(11, 77, 59, 0.25);
-}
-
-.pavun-payment-submit-btn:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-/* Sidebar */
-.pavun-checkout-sidebar {
-  position: sticky;
-  top: 100px;
-}
-
-.pavun-checkout-summary-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-sand-beige, #E6DCC8);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(11, 77, 59, 0.05);
-}
-
-.pavun-checkout-summary-title {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  color: var(--color-emerald-green, #0B4D3B);
-  margin: 0 0 16px;
-}
-
-.pavun-checkout-items-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
-
-.pavun-checkout-item-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.pavun-checkout-item-img {
-  width: 50px;
-  height: 66px;
-  object-fit: cover;
-  border-radius: 4px;
-  background-color: #f8f6f0;
-}
-
-.pavun-checkout-item-meta {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.pavun-checkout-item-meta strong {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  color: #111111;
-  line-height: 1.3;
-}
-
-.pavun-checkout-item-meta span {
-  font-family: var(--font-nav);
-  font-size: 10.5px;
-  color: #77726b;
-}
-
-.pavun-checkout-item-price {
-  font-family: var(--font-nav);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-emerald-green, #0B4D3B);
-  margin-top: 2px;
-}
-
-.pavun-checkout-divider {
-  height: 1px;
-  background-color: var(--color-sand-beige, #E6DCC8);
-  margin: 16px 0;
-}
-
-.pavun-checkout-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-family: var(--font-nav);
-  font-size: 12px;
-  color: #555048;
-}
-
-.pavun-checkout-row--discount {
-  color: #0b4d3b;
-  font-weight: 600;
-}
-
-.pavun-checkout-total-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-nav);
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--color-emerald-green, #0B4D3B);
-  margin-bottom: 20px;
-}
-
-.pavun-checkout-help {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-sand-beige, #E6DCC8);
-  font-family: var(--font-nav);
-  font-size: 10.5px;
-  line-height: 1.5;
-  color: #6a645d;
-}
-
-.pavun-checkout-help svg {
-  color: var(--color-antique-gold, #D4AF7C);
   flex-shrink: 0;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .pavun-checkout-layout {
+.pvn-chk-method-card--active .pvn-chk-method-icon {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-antique-gold, #D4AF7C);
+}
+
+.pvn-chk-method-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pvn-chk-method-text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pvn-chk-method-text span {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.pvn-chk-method-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-emerald-green, #0B4D3B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pvn-chk-secure-foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #6b7670;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: Delivery / Payment Form
+   ========================================================================== */
+.pvn-chk-right {
+  background-color: #ffffff;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pvn-chk-right__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.pvn-chk-right__title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin: 0;
+}
+
+.pvn-chk-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #55615b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.pvn-chk-close-btn:hover {
+  background-color: var(--color-ivory, #F8F7F0);
+  color: #111815;
+}
+
+.pvn-chk-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+.pvn-chk-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pvn-chk-subhead-block strong {
+  display: block;
+  font-size: 14px;
+  color: #111815;
+  margin-bottom: 4px;
+}
+
+.pvn-chk-subhead-block p,
+.pvn-chk-right__sub {
+  font-size: 13px;
+  color: #5b6862;
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+/* Card Brand Badges */
+.pvn-chk-card-brands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pvn-brand-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid #e2e6e4;
+  background-color: #f9faf9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pvn-brand-pill--visa {
+  color: #1a1f71;
+}
+
+.pvn-brand-pill--mc {
+  gap: 0;
+}
+
+.mc-red {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #eb001b;
+}
+
+.mc-gold {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #f79e1b;
+  margin-left: -4px;
+  opacity: 0.9;
+}
+
+.pvn-brand-pill--amex {
+  background-color: #2e77bc;
+  color: #ffffff;
+  border-color: #2e77bc;
+}
+
+.pvn-brand-pill--rupay {
+  color: #0b4d3b;
+}
+
+.pvn-chk-section-lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #24302a;
+  margin-bottom: 10px;
+}
+
+/* Boxed Minimalist Inputs (Reference Style) */
+.pvn-chk-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pvn-chk-boxed-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pvn-chk-boxed-row--3 {
+  grid-template-columns: 1fr 1fr 0.85fr;
+}
+
+.pvn-chk-boxed-field {
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pvn-chk-boxed-field:focus-within {
+  background-color: #ffffff;
+  border-color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pvn-chk-boxed-field label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #707c76;
+}
+
+.pvn-chk-boxed-field input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111815;
+  font-family: inherit;
+  width: 100%;
+  padding: 2px 0 0;
+}
+
+.pvn-chk-boxed-field--with-badge {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pvn-chk-boxed-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pvn-inline-visa {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1a1f71;
+  font-style: italic;
+}
+
+.pvn-inline-icon {
+  color: #4f5c55;
+}
+
+.pvn-chk-save-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #3d4943;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.pvn-chk-save-check input {
+  accent-color: var(--color-emerald-green, #0B4D3B);
+  width: 15px;
+  height: 15px;
+}
+
+/* Delivery & Bank Grids */
+.pvn-chk-delivery-toggle,
+.pvn-chk-bank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pvn-chk-deliv-btn {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pvn-chk-deliv-btn strong {
+  font-size: 12.5px;
+  color: #111815;
+}
+
+.pvn-chk-deliv-btn span {
+  font-size: 11px;
+  color: #6b7670;
+}
+
+.pvn-chk-deliv-btn--active {
+  background-color: #eef5f1;
+  border-color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pvn-chk-deliv-btn--active strong {
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+/* UPI Chips */
+.pvn-chk-upi-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pvn-chk-upi-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  transition: all 0.2s ease;
+}
+
+.pvn-chk-upi-chip:hover {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+}
+
+.pvn-chk-cod-note {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #eef5f1;
+  border: 1px solid #cde2d7;
+  color: var(--color-emerald-green, #0B4D3B);
+  font-size: 12.5px;
+  margin-bottom: 18px;
+}
+
+/* Primary Pay Button */
+.pvn-chk-pay-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  box-shadow: 0 8px 20px rgba(11, 77, 59, 0.22);
+}
+
+.pvn-chk-pay-btn:hover:not(:disabled) {
+  background-color: var(--color-royal-green, #1A6A53);
+  transform: translateY(-1px);
+}
+
+.pvn-chk-pay-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.pvn-chk-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: #6b7670;
+}
+
+/* Signature Packaging Banner (Matches Reference) */
+.pvn-chk-packaging-card {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--color-ivory, #F8F7F0);
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.pvn-chk-packaging-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pvn-chk-pkg-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #e7f3ed;
+  color: var(--color-emerald-green, #0B4D3B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pvn-chk-packaging-text p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #3d4943;
+}
+
+.pvn-chk-packaging-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  border: 1px solid var(--color-sand-beige, #E6DCC8);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ALL DEVICES)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .pvn-chk-page {
+    padding: 20px 14px 56px;
+  }
+
+  .pvn-chk-shell {
     grid-template-columns: 1fr;
   }
-  .pavun-checkout-sidebar {
-    position: static;
+
+  .pvn-chk-left {
+    border-right: none;
+    border-bottom: 1px solid var(--color-sand-beige, #E6DCC8);
+    padding: 24px 20px;
+  }
+
+  .pvn-chk-right {
+    padding: 24px 20px;
   }
 }
 
-@media (max-width: 600px) {
-  .pavun-checkout-container {
-    padding: 0 16px;
-  }
-  .pavun-form-row {
-    flex-direction: column;
-  }
-  .pavun-payment-methods-grid {
+@media (max-width: 560px) {
+  .pvn-chk-boxed-row,
+  .pvn-chk-boxed-row--3,
+  .pvn-chk-delivery-toggle,
+  .pvn-chk-bank-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pvn-chk-grand-row strong {
+    font-size: 21px;
+  }
+
+  .pvn-chk-packaging-card {
+    padding: 12px;
+  }
+
+  .pvn-chk-packaging-img {
+    width: 52px;
+    height: 52px;
   }
 }
