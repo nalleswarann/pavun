@@ -41,6 +41,7 @@ import './App.css';
 export function App() {
   const [activeNav, setActiveNav] = useState<PageId>(() => {
     const rawHash = window.location.hash.replace('#', '') as PageId;
+    const rawPath = window.location.pathname.replace('/', '') as PageId;
     const validPages: PageId[] = [
       'home',
       'sarees',
@@ -58,7 +59,9 @@ export function App() {
       'account',
       'admin',
     ];
-    return validPages.includes(rawHash) ? rawHash : 'home';
+    if (validPages.includes(rawHash)) return rawHash;
+    if (validPages.includes(rawPath)) return rawPath;
+    return 'home';
   });
 
   // Global Store Bindings
@@ -204,19 +207,21 @@ export function App() {
       {/* Main Fluid Site Container */}
       <div className="pavun-main-wrapper">
         
-        {/* Navigation & Header */}
-        <Header
-          cartCount={cartCount}
-          wishlistCount={wishlistIds.length}
-          activeNav={activeNav}
-          onSelectNav={handleNavigate}
-          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
-          onOpenCart={() => setIsCartOpen(true)}
-          onOpenWishlist={() => handleNavigate('account')}
-          onOpenAccount={() => handleNavigate('account')}
-          onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
-        />
+        {/* Navigation & Header (hidden on standalone Admin Dashboard) */}
+        {activeNav !== 'admin' && (
+          <Header
+            cartCount={cartCount}
+            wishlistCount={wishlistIds.length}
+            activeNav={activeNav}
+            onSelectNav={handleNavigate}
+            onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+            onOpenSearch={() => setIsSearchOpen(true)}
+            onOpenCart={() => setIsCartOpen(true)}
+            onOpenWishlist={() => handleNavigate('account')}
+            onOpenAccount={() => handleNavigate('account')}
+            onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
+          />
+        )}
 
         {/* Dynamic Route Render */}
         <main className="pavun-page-outlet">
