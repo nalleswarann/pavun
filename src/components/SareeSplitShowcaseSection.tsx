@@ -17,7 +17,6 @@ interface SareeColorSlide {
   id: string;
   colorName: string;
   colorHex: string;
-  swatchHex: string;
   image: string;
   alt: string;
   productId: string;
@@ -28,7 +27,6 @@ const SAREE_SLIDES: SareeColorSlide[] = [
     id: 'magenta',
     colorName: 'MAGENTA',
     colorHex: '#9B0A4E',
-    swatchHex: '#B80E5E',
     image: sareeMagentaCutout,
     alt: 'Rani Magenta Kanjivaram Pure Zari Silk Saree',
     productId: 'sar-rani-magenta',
@@ -37,7 +35,6 @@ const SAREE_SLIDES: SareeColorSlide[] = [
     id: 'gold',
     colorName: 'GOLD',
     colorHex: '#B87300',
-    swatchHex: '#D98E04',
     image: sareeGoldCutout,
     alt: 'Imperial Haldi Gold Kanjivaram Pure Zari Silk Saree',
     productId: 'sar-06',
@@ -46,7 +43,6 @@ const SAREE_SLIDES: SareeColorSlide[] = [
     id: 'crimson',
     colorName: 'CRIMSON',
     colorHex: '#8F0A14',
-    swatchHex: '#B30E1C',
     image: sareeCrimsonCutout,
     alt: 'Shahi Crimson Kanjivaram Pure Zari Silk Saree',
     productId: 'sar-02',
@@ -55,7 +51,6 @@ const SAREE_SLIDES: SareeColorSlide[] = [
     id: 'emerald',
     colorName: 'EMERALD',
     colorHex: '#0B4D3B',
-    swatchHex: '#127359',
     image: sareeEmeraldCutout,
     alt: 'Royal Emerald Kanjivaram Pure Zari Silk Saree',
     productId: 'sar-03',
@@ -64,7 +59,6 @@ const SAREE_SLIDES: SareeColorSlide[] = [
     id: 'royal-blue',
     colorName: 'SAPPHIRE',
     colorHex: '#0A2472',
-    swatchHex: '#1036A3',
     image: sareeRoyalBlueCutout,
     alt: 'Royal Sapphire Blue Kanjivaram Pure Zari Silk Saree',
     productId: 'sar-mrunal-navy',
@@ -75,8 +69,9 @@ export const SareeSplitShowcaseSection: React.FC<SareeSplitShowcaseSectionProps>
   onQuickView,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState<number | null>(null);
 
-  // Cycle saree image and matching right-half color every 2 seconds
+  // Slow, smooth cycle with a generous 3.8s delay between transitions
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -85,8 +80,11 @@ export const SareeSplitShowcaseSection: React.FC<SareeSplitShowcaseSectionProps>
     if (prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SAREE_SLIDES.length);
-    }, 2000);
+      setActiveIndex((prev) => {
+        setPrevIndex(prev);
+        return (prev + 1) % SAREE_SLIDES.length;
+      });
+    }, 3800);
 
     return () => window.clearInterval(timer);
   }, []);
@@ -118,7 +116,7 @@ export const SareeSplitShowcaseSection: React.FC<SareeSplitShowcaseSectionProps>
         <div className="pavun-split-showcase__bg-right" />
       </div>
 
-      {/* Content Grid: Left Label | Center Cutout Saree | Right Color Label */}
+      {/* Content Grid: Left Label | Center Zoomed Saree | Right Color Label */}
       <div className="pavun-split-showcase__container">
         <div className="pavun-split-showcase__left-col">
           <span className="pavun-split-showcase__eyebrow">KANJIVARAM PURE SILK</span>
@@ -138,56 +136,39 @@ export const SareeSplitShowcaseSection: React.FC<SareeSplitShowcaseSectionProps>
           </button>
         </div>
 
-        {/* Center Stacked Cutout Stage for Seamless 2s Crossfade */}
+        {/* Center Stacked Cutout Stage: Every Saree Locked to Same Alignment */}
         <div className="pavun-split-showcase__center-col">
           <div className="pavun-split-showcase__img-stage">
-            {SAREE_SLIDES.map((slide, idx) => (
-              <img
-                key={slide.id}
-                src={slide.image}
-                alt={slide.alt}
-                className={`pavun-split-showcase__img ${
-                  idx === activeIndex ? 'pavun-split-showcase__img--active' : ''
-                }`}
-                loading="eager"
-              />
-            ))}
+            {SAREE_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              const isExiting = idx === prevIndex && !isActive;
+
+              return (
+                <img
+                  key={slide.id}
+                  src={slide.image}
+                  alt={slide.alt}
+                  className={`pavun-split-showcase__img ${
+                    isActive
+                      ? 'pavun-split-showcase__img--active'
+                      : isExiting
+                      ? 'pavun-split-showcase__img--exiting'
+                      : 'pavun-split-showcase__img--idle'
+                  }`}
+                  loading="eager"
+                />
+              );
+            })}
           </div>
         </div>
 
         <div className="pavun-split-showcase__right-col">
-          <span className="pavun-split-showcase__eyebrow pavun-split-showcase__eyebrow--light">
-            SIGNATURE PALETTE
-          </span>
           <span
             key={activeSlide.id}
             className="pavun-split-showcase__word pavun-split-showcase__word--right"
           >
             {activeSlide.colorName}
           </span>
-
-          {/* Interactive Color Swatch Dots */}
-          <div
-            className="pavun-split-showcase__swatches"
-            onClick={(e) => e.stopPropagation()}
-            role="tablist"
-            aria-label="Saree color variants"
-          >
-            {SAREE_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
-                aria-label={`Select ${slide.colorName} saree`}
-                className={`pavun-split-showcase__swatch ${
-                  idx === activeIndex ? 'pavun-split-showcase__swatch--active' : ''
-                }`}
-                style={{ backgroundColor: slide.swatchHex }}
-                onClick={() => setActiveIndex(idx)}
-              />
-            ))}
-          </div>
         </div>
       </div>
 

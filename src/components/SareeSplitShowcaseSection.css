@@ -1,6 +1,7 @@
 /* ==========================================================================
    PAVUN 50/50 Split-Color Saree Spotlight Section
-   2-Second Auto-Cycling Colors | Full Screen Width & Height | All Devices
+   Zoomed Subject | Pixel-Locked Alignment | Slow Silky Slide & Color Transitions
+   Responsive across Desktop, Laptop, Tablet, and Mobile
    ========================================================================== */
 
 .pavun-split-showcase {
@@ -9,7 +10,7 @@
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 600px;
+  min-height: 620px;
   overflow: hidden;
   cursor: pointer;
   border-top: 1px solid var(--color-sand-beige, #E6DCC8);
@@ -36,10 +37,25 @@
 }
 
 .pavun-split-showcase__bg-right {
+  position: relative;
   background-color: var(--split-saree-color);
   width: 100%;
   height: 100%;
-  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Subtle luxury ambient sheen over the colored half */
+.pavun-split-showcase__bg-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 50%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  pointer-events: none;
 }
 
 /* Full-Width Foreground 3-Column Container */
@@ -51,7 +67,7 @@
   margin: 0;
   padding: 0 clamp(24px, 4vw, 72px);
   display: grid;
-  grid-template-columns: 1fr minmax(220px, 28vw) 1fr;
+  grid-template-columns: 1fr minmax(300px, 38vw) 1fr;
   align-items: center;
   box-sizing: border-box;
 }
@@ -77,19 +93,15 @@
   margin-bottom: 12px;
 }
 
-.pavun-split-showcase__eyebrow--light {
-  color: rgba(255, 255, 255, 0.85);
-}
-
 .pavun-split-showcase__word {
   font-family: var(--font-heading);
-  font-size: clamp(42px, 5.2vw, 78px);
+  font-size: clamp(42px, 5vw, 76px);
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;
   margin: 0;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pavun-split-showcase__word--left {
@@ -98,18 +110,20 @@
 
 .pavun-split-showcase__word--right {
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
-  animation: pavunWordFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.16);
+  animation: pavunLuxuryWordGlide 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes pavunWordFade {
-  from {
+@keyframes pavunLuxuryWordGlide {
+  0% {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate3d(24px, 0, 0);
+    filter: blur(4px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
   }
 }
 
@@ -138,7 +152,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pavun-split-showcase__cta:hover {
@@ -147,36 +161,7 @@
   color: #ffffff;
 }
 
-/* Interactive Swatch Dots on Right Color Panel */
-.pavun-split-showcase__swatches {
-  margin-top: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pavun-split-showcase__swatch {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  padding: 0;
-}
-
-.pavun-split-showcase__swatch:hover {
-  transform: scale(1.18);
-  border-color: #ffffff;
-}
-
-.pavun-split-showcase__swatch--active {
-  transform: scale(1.25);
-  border-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
-}
-
-/* Center Transparent Saree Cutout Stage - Reduced Proportional Size & Centered */
+/* Center Transparent Saree Cutout Stage: Zoomed & Pixel-Locked Alignment */
 .pavun-split-showcase__center-col {
   width: 100%;
   height: 100%;
@@ -192,39 +177,59 @@
 .pavun-split-showcase__img-stage {
   position: relative;
   width: 100%;
-  height: 74%;
-  max-height: 74dvh;
+  height: 92%;
+  max-height: 92dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .pavun-split-showcase:hover .pavun-split-showcase__img-stage {
-  transform: scale(1.025);
+  transform: scale(1.02);
 }
 
+/* Every Saree Image Uses Identical Alignment & Smooth Slow Slide Transition */
 .pavun-split-showcase__img {
   position: absolute;
   inset: 0;
   margin: auto;
   width: auto;
   height: 100%;
-  max-width: 92%;
+  max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   object-position: center center;
   display: block;
-  opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.25));
-  transition: opacity 0.55s ease-in-out;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.26));
+  will-change: transform, opacity;
 }
 
 .pavun-split-showcase__img--active {
   opacity: 1;
+  z-index: 3;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pavun-split-showcase__img--exiting {
+  opacity: 0;
   z-index: 2;
+  transform: translate3d(-34px, 0, 0) scale(0.985);
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pavun-split-showcase__img--idle {
+  opacity: 0;
+  z-index: 1;
+  transform: translate3d(34px, 0, 0) scale(1.015);
+  transition: none;
 }
 
 /* Mobile Floating CTA (Hidden on Desktop/Tablet) */
@@ -241,17 +246,17 @@
   .pavun-split-showcase {
     height: 100vh;
     height: 100dvh;
-    min-height: 560px;
+    min-height: 580px;
   }
 
   .pavun-split-showcase__container {
     padding: 0 24px;
-    grid-template-columns: 1fr minmax(200px, 32vw) 1fr;
+    grid-template-columns: 1fr minmax(280px, 40vw) 1fr;
   }
 
   .pavun-split-showcase__img-stage {
-    height: 72%;
-    max-height: 72dvh;
+    height: 90%;
+    max-height: 90dvh;
   }
 }
 
@@ -260,18 +265,18 @@
   .pavun-split-showcase {
     height: 100vh;
     height: 100dvh;
-    min-height: 540px;
+    min-height: 560px;
     max-height: 920px;
   }
 
   .pavun-split-showcase__container {
     padding: 0 18px;
-    grid-template-columns: 1fr minmax(180px, 34vw) 1fr;
+    grid-template-columns: 1fr minmax(240px, 42vw) 1fr;
   }
 
   .pavun-split-showcase__img-stage {
-    height: 68%;
-    max-height: 68dvh;
+    height: 86%;
+    max-height: 86dvh;
   }
 
   .pavun-split-showcase__word {
@@ -287,16 +292,6 @@
   .pavun-split-showcase__cta {
     padding: 9px 16px;
     font-size: 10px;
-  }
-
-  .pavun-split-showcase__swatches {
-    margin-top: 18px;
-    gap: 8px;
-  }
-
-  .pavun-split-showcase__swatch {
-    width: 14px;
-    height: 14px;
   }
 }
 
@@ -350,21 +345,11 @@
     display: none;
   }
 
-  .pavun-split-showcase__swatches {
-    margin-top: 10px;
-    gap: 7px;
-  }
-
-  .pavun-split-showcase__swatch {
-    width: 12px;
-    height: 12px;
-  }
-
-  /* Reduced Proportional Subject centered cleanly between top labels and bottom CTA pill */
+  /* Zoomed Subject centered cleanly between top labels and bottom CTA pill */
   .pavun-split-showcase__center-col {
     position: absolute;
     inset: 0;
-    padding: 94px 24px 76px;
+    padding: 68px 10px 62px;
     align-items: center;
     justify-content: center;
   }
@@ -372,18 +357,18 @@
   .pavun-split-showcase__img-stage {
     width: 100%;
     height: 100%;
-    max-height: 62svh;
+    max-height: 78svh;
   }
 
   .pavun-split-showcase__img {
-    max-width: 82%;
+    max-width: 96%;
   }
 
   .pavun-split-showcase__mobile-cta-wrap {
     display: flex;
     justify-content: center;
     position: absolute;
-    bottom: 16px;
+    bottom: 14px;
     left: 0;
     right: 0;
     z-index: 6;
@@ -420,14 +405,23 @@
   }
 
   .pavun-split-showcase__center-col {
-    padding: 86px 18px 70px;
+    padding: 64px 8px 58px;
   }
 
   .pavun-split-showcase__img-stage {
-    max-height: 58svh;
+    max-height: 74svh;
   }
 
   .pavun-split-showcase__img {
-    max-width: 80%;
+    max-width: 94%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pavun-split-showcase__bg-right,
+  .pavun-split-showcase__img,
+  .pavun-split-showcase__word--right {
+    transition: none;
+    animation: none;
   }
 }
