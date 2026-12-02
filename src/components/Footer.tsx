@@ -229,164 +229,147 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
       </div>
 
-      {/* PANORAMIC SOUTH INDIAN CULTURE & TRADITIONS ILLUSTRATION */}
+      {/* PANORAMIC SOUTH INDIAN TEMPLES, TRADITION & CULTURE SKYLINE */}
       <div className="pavun-footer__panorama" aria-hidden="true">
         <svg
-          viewBox="0 0 1440 210"
+          viewBox="0 0 1440 230"
           preserveAspectRatio="xMidYMax slice"
           className="pavun-footer__svg"
         >
-          <defs>
-            <linearGradient id="pvnGopuramGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#D4AF7C" />
-              <stop offset="100%" stopColor="#B88E56" />
-            </linearGradient>
-            <linearGradient id="pvnEmeraldStone" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1A6A53" />
-              <stop offset="100%" stopColor="#0B4D3B" />
-            </linearGradient>
-            <linearGradient id="pvnSandstone" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#E6DCC8" />
-              <stop offset="100%" stopColor="#CBBBA0" />
-            </linearGradient>
-            <linearGradient id="pvnTerracotta" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#B55B45" />
-              <stop offset="100%" stopColor="#8E3E2C" />
-            </linearGradient>
-          </defs>
+          {/* Base Horizon Ribbon (Reference-Style Two-Tone Strip) */}
+          <rect x="0" y="212" width="1440" height="8" fill="#D4AF7C" />
+          <rect x="0" y="220" width="1440" height="10" fill="#0B4D3B" />
 
-          {/* Soft Ground Horizon */}
-          <rect x="0" y="198" width="1440" height="12" fill="#0B4D3B" />
-          <rect x="0" y="195" width="1440" height="3" fill="#D4AF7C" />
+          {/* 1. MYSORE PALACE (Left Wing - Cream & Sandstone with Dark Ink Outlines) */}
+          <g stroke="#2C241B" strokeWidth="1.4" strokeLinejoin="round">
+            {/* Left & Right Corner Chhatri Towers */}
+            <rect x="18" y="106" width="28" height="106" fill="#F2ECE0" />
+            <path d="M14,106 Q32,82 50,106 Z" fill="#D4AF7C" />
+            <line x1="32" y1="82" x2="32" y2="72" strokeWidth="1.6" />
 
-          {/* 1. LEFT: Coconut Palms & Thanjavur Brihadeeswarar Vimana */}
-          <g transform="translate(24, 0)">
-            {/* Palm Tree 1 */}
-            <path d="M22,195 Q28,135 20,88" stroke="#8C6D46" strokeWidth="5" fill="none" />
-            <path d="M20,88 Q0,75 -10,92 Q8,86 20,88 Z" fill="#1A6A53" />
-            <path d="M20,88 Q6,62 24,54 Q20,74 20,88 Z" fill="#0B4D3B" />
-            <path d="M20,88 Q42,66 52,84 Q34,82 20,88 Z" fill="#1A6A53" />
-            <path d="M20,88 Q44,90 48,108 Q32,96 20,88 Z" fill="#0B4D3B" />
+            <rect x="246" y="106" width="28" height="106" fill="#F2ECE0" />
+            <path d="M242,106 Q260,82 278,106 Z" fill="#D4AF7C" />
+            <line x1="260" y1="82" x2="260" y2="72" strokeWidth="1.6" />
 
-            {/* Brihadeeswarar Temple Stepped Vimana */}
-            <polygon points="116,18 122,30 110,30" fill="#D4AF7C" />
-            <circle cx="116" cy="34" r="7" fill="url(#pvnGopuramGold)" />
-            <rect x="96" y="42" width="40" height="14" rx="2" fill="url(#pvnSandstone)" />
-            <rect x="86" y="56" width="60" height="18" rx="2" fill="#DFC9A6" />
-            <rect x="76" y="74" width="80" height="22" rx="2" fill="url(#pvnSandstone)" />
-            <rect x="66" y="96" width="100" height="24" rx="2" fill="#D6BE98" />
-            <rect x="56" y="120" width="120" height="26" rx="2" fill="url(#pvnSandstone)" />
-            <rect x="44" y="146" width="144" height="49" fill="#C9B28C" />
-            {/* Temple Sanctum Arch */}
-            <path d="M98,195 L98,158 Q116,144 134,158 L134,195 Z" fill="#0B4D3B" />
-            <rect x="62" y="156" width="16" height="24" rx="8" fill="#9E8664" />
-            <rect x="154" y="156" width="16" height="24" rx="8" fill="#9E8664" />
+            {/* Main Palace Body */}
+            <rect x="46" y="128" width="200" height="84" fill="#F7F3EA" />
+            {/* Central Grand Dome */}
+            <rect x="116" y="96" width="60" height="32" fill="#EFE7D6" />
+            <path d="M112,96 Q146,56 180,96 Z" fill="#D97A54" />
+            <line x1="146" y1="56" x2="146" y2="44" strokeWidth="1.6" />
+            <circle cx="146" cy="44" r="2.5" fill="#D4AF7C" />
+
+            {/* Side Domes */}
+            <path d="M74,128 Q90,108 106,128 Z" fill="#C9A875" />
+            <path d="M186,128 Q202,108 218,128 Z" fill="#C9A875" />
+
+            {/* Arched Colonnade Windows */}
+            <path d="M62,212 L62,168 Q74,154 86,168 L86,212 Z" fill="#5D4B3B" />
+            <path d="M98,212 L98,168 Q110,154 122,168 L122,212 Z" fill="#5D4B3B" />
+            <path d="M134,212 L134,158 Q146,142 158,158 L158,212 Z" fill="#0B4D3B" />
+            <path d="M170,212 L170,168 Q182,154 194,168 L194,212 Z" fill="#5D4B3B" />
+            <path d="M206,212 L206,168 Q218,154 230,168 L230,212 Z" fill="#5D4B3B" />
           </g>
 
-          {/* 2. LEFT-CENTER: Chettinad Heritage Pillared Mandapam & Banana Leaves */}
-          <g transform="translate(235, 0)">
-            <rect x="10" y="114" width="190" height="81" fill="#F2ECE1" stroke="#D4AF7C" strokeWidth="1.5" />
-            <rect x="0" y="106" width="210" height="10" rx="2" fill="url(#pvnEmeraldStone)" />
-            {/* Chettinad Carved Pillars */}
-            <rect x="26" y="116" width="10" height="79" fill="#B88E56" />
-            <rect x="68" y="116" width="10" height="79" fill="#B88E56" />
-            <rect x="132" y="116" width="10" height="79" fill="#B88E56" />
-            <rect x="174" y="116" width="10" height="79" fill="#B88E56" />
-            {/* Central Arch */}
-            <path d="M84,195 L84,142 Q105,124 126,142 L126,195 Z" fill="url(#pvnTerracotta)" />
-            {/* Traditional Toran (Mango Leaf Garland) */}
-            <path d="M36,120 Q52,134 68,120 Q88,136 105,120 Q122,136 142,120 Q158,134 174,120" fill="none" stroke="#1A6A53" strokeWidth="3" />
+          {/* 2. CHETTINAD HERITAGE MANSION (Ornate Terracotta & Cream Facade) */}
+          <g stroke="#2C241B" strokeWidth="1.3" strokeLinejoin="round">
+            <rect x="292" y="98" width="210" height="114" fill="#F09A7E" />
+            <path d="M292,98 Q397,68 502,98 Z" fill="#E37C5D" />
+            {/* Upper Ornate Balconies & Windows */}
+            <rect x="308" y="108" width="26" height="32" rx="13" fill="#FFF7EB" />
+            <rect x="348" y="108" width="26" height="32" rx="13" fill="#FFF7EB" />
+            <rect x="384" y="104" width="26" height="36" rx="13" fill="#FFF7EB" />
+            <rect x="420" y="108" width="26" height="32" rx="13" fill="#FFF7EB" />
+            <rect x="460" y="108" width="26" height="32" rx="13" fill="#FFF7EB" />
+            {/* Lower Athangudi Verandah Arches */}
+            <rect x="304" y="152" width="186" height="60" fill="#F5DFC4" />
+            <path d="M318,212 L318,172 Q332,158 346,172 L346,212 Z" fill="#6E4E3A" />
+            <path d="M362,212 L362,172 Q376,158 390,172 L390,212 Z" fill="#6E4E3A" />
+            <path d="M406,212 L406,172 Q420,158 434,172 L434,212 Z" fill="#6E4E3A" />
+            <path d="M450,212 L450,172 Q464,158 478,172 L478,212 Z" fill="#6E4E3A" />
           </g>
 
-          {/* 3. CENTER-LEFT: Sacred Brass Kuthuvilakku (Nilavilakku) Lamp & Kolam */}
-          <g transform="translate(480, 0)">
-            {/* Golden Flame */}
-            <path d="M40,86 C48,98 46,108 40,110 C34,108 32,98 40,86 Z" fill="#F4C465" />
-            <path d="M40,94 C44,100 43,106 40,108 C37,106 36,100 40,94 Z" fill="#FFF7D6" />
-            {/* Brass Lamp Crown & Stem */}
-            <polygon points="40,110 44,118 36,118" fill="#D4AF7C" />
-            <ellipse cx="40" cy="122" rx="18" ry="5" fill="#B88E56" />
-            <rect x="37" y="124" width="6" height="58" fill="url(#pvnGopuramGold)" />
-            <ellipse cx="40" cy="152" rx="9" ry="3" fill="#B88E56" />
-            <path d="M20,195 L28,182 L52,182 L60,195 Z" fill="#B88E56" />
-            {/* Lotus Kolam on Floor */}
-            <ellipse cx="40" cy="195" rx="34" ry="3" fill="#FFFFFF" opacity="0.85" />
-          </g>
-
-          {/* 4. CENTER: Grand Madurai Meenakshi / Kanchipuram Gopuram */}
-          <g transform="translate(590, 0)">
-            {/* Kalasams on Top */}
-            <circle cx="110" cy="18" r="4" fill="#D4AF7C" />
-            <circle cx="130" cy="16" r="4.5" fill="#D4AF7C" />
-            <circle cx="150" cy="18" r="4" fill="#D4AF7C" />
+          {/* 3. MADURAI MEENAKSHI AMMAN TEMPLE GOPURAM (Center-Left Landmark) */}
+          <g stroke="#2C241B" strokeWidth="1.4" strokeLinejoin="round">
+            {/* Golden Kalasams */}
+            <circle cx="595" cy="24" r="3.5" fill="#F3C463" />
+            <circle cx="615" cy="22" r="4" fill="#F3C463" />
+            <circle cx="635" cy="24" r="3.5" fill="#F3C463" />
             {/* Barrel Vault Roof (Sala) */}
-            <path d="M90,38 Q130,14 170,38 L170,48 L90,48 Z" fill="url(#pvnGopuramGold)" />
-            {/* Tiered Dravidian Stories */}
-            <rect x="82" y="48" width="96" height="18" rx="2" fill="url(#pvnEmeraldStone)" />
-            <rect x="72" y="66" width="116" height="22" rx="2" fill="url(#pvnTerracotta)" />
-            <rect x="62" y="88" width="136" height="24" rx="2" fill="url(#pvnEmeraldStone)" />
-            <rect x="52" y="112" width="156" height="26" rx="2" fill="url(#pvnGopuramGold)" />
-            <rect x="40" y="138" width="180" height="57" fill="url(#pvnSandstone)" />
-            {/* Intricate Gopuram Windows */}
-            <rect x="116" y="52" width="28" height="12" rx="6" fill="#F8F7F0" opacity="0.6" />
-            <rect x="114" y="71" width="32" height="14" rx="7" fill="#F8F7F0" opacity="0.6" />
-            <rect x="110" y="93" width="40" height="16" rx="8" fill="#F8F7F0" opacity="0.6" />
-            <rect x="108" y="117" width="44" height="18" rx="9" fill="#F8F7F0" opacity="0.65" />
+            <path d="M578,42 Q615,20 652,42 L652,52 L578,52 Z" fill="#D4AF7C" />
+            {/* 5 Stepped Dravidian Gopuram Tiers */}
+            <rect x="570" y="52" width="90" height="20" fill="#E8A96B" />
+            <rect x="560" y="72" width="110" height="24" fill="#1A6A53" />
+            <rect x="550" y="96" width="130" height="26" fill="#D97A54" />
+            <rect x="538" y="122" width="154" height="28" fill="#E6C38E" />
+            <rect x="524" y="150" width="182" height="62" fill="#C9B393" />
+            {/* Central Tier Windows */}
+            <rect x="603" y="56" width="24" height="12" rx="6" fill="#FFF7EB" />
+            <rect x="600" y="77" width="30" height="14" rx="7" fill="#FFF7EB" />
+            <rect x="598" y="101" width="34" height="16" rx="8" fill="#FFF7EB" />
+            <rect x="595" y="127" width="40" height="18" rx="9" fill="#FFF7EB" />
             {/* Grand Temple Gateway Arch */}
-            <path d="M104,195 L104,150 Q130,136 156,150 L156,195 Z" fill="#07261D" />
-            {/* Side Sculptural Niches */}
-            <rect x="58" y="150" width="22" height="32" rx="11" fill="#1A6A53" opacity="0.85" />
-            <rect x="180" y="150" width="22" height="32" rx="11" fill="#1A6A53" opacity="0.85" />
+            <path d="M590,212 L590,164 Q615,148 640,164 L640,212 Z" fill="#0B4D3B" />
           </g>
 
-          {/* 5. CENTER-RIGHT: Temple Elephant with Golden Nettipattam & Classical Veena */}
-          <g transform="translate(880, 0)">
-            {/* Ceremonial Temple Elephant */}
+          {/* 4. SACRED KUTHUVILAKKU LAMP & TEMPLE ELEPHANT (Culture & Tradition) */}
+          <g stroke="#2C241B" strokeWidth="1.3" strokeLinejoin="round">
+            {/* Brass Kuthuvilakku */}
+            <path d="M748,126 C754,136 752,144 748,146 C744,144 742,136 748,126 Z" fill="#F8C856" />
+            <ellipse cx="748" cy="152" rx="14" ry="4" fill="#D4AF7C" />
+            <rect x="745" y="154" width="6" height="46" fill="#D4AF7C" />
+            <path d="M732,212 L740,200 L756,200 L764,212 Z" fill="#B88E56" />
+
+            {/* Ceremonial Temple Elephant with Golden Nettipattam */}
             <path
-              d="M36,195 L36,152 Q34,122 66,118 Q98,116 108,136 Q116,152 104,174 Q98,186 112,188 Q118,188 118,182 Q122,188 114,194 Q100,196 94,180 L92,195 L78,195 L78,172 L56,172 L56,195 Z"
-              fill="#46544D"
+              d="M786,212 L786,168 Q784,138 814,134 Q846,132 856,152 Q864,168 852,190 Q846,202 860,204 Q866,204 866,198 Q870,204 862,210 Q848,212 842,196 L840,212 L826,212 L826,188 L804,188 L804,212 Z"
+              fill="#626D67"
             />
-            {/* Golden Caparison (Nettipattam) & Silk Blanket */}
-            <path d="M44,128 Q68,122 86,132 L82,162 L44,160 Z" fill="url(#pvnTerracotta)" />
-            <path d="M48,132 L78,136 L76,156 L48,154 Z" fill="none" stroke="#D4AF7C" strokeWidth="2.5" />
-            <path d="M98,128 Q106,134 104,156 L92,150 Z" fill="#D4AF7C" />
-            {/* Silk Umbrella (Muthukuda) */}
-            <line x1="64" y1="74" x2="64" y2="126" stroke="#8C6D46" strokeWidth="2.5" />
-            <path d="M32,84 Q64,60 96,84 Z" fill="url(#pvnTerracotta)" />
-            <path d="M32,84 L96,84" stroke="#D4AF7C" strokeWidth="3" strokeDasharray="4 3" />
-
-            {/* Saraswati Veena Silhouette */}
-            <g transform="translate(152, 108)">
-              <circle cx="22" cy="68" r="18" fill="#8C4A27" stroke="#D4AF7C" strokeWidth="2" />
-              <line x1="28" y1="54" x2="62" y2="12" stroke="#6E3619" strokeWidth="6" strokeLinecap="round" />
-              <circle cx="62" cy="12" r="8" fill="#D4AF7C" />
-              <circle cx="50" cy="36" r="10" fill="#B88E56" />
-            </g>
+            <path d="M794,144 Q818,138 836,148 L832,178 L794,176 Z" fill="#D97A54" />
+            <path d="M846,144 Q854,150 852,172 L840,166 Z" fill="#F3C463" />
           </g>
 
-          {/* 6. RIGHT: Mahabalipuram Shore Temple & Swaying Coastal Palms */}
-          <g transform="translate(1135, 0)">
-            {/* Shore Temple Twin Towers */}
-            <polygon points="74,42 78,52 70,52" fill="#D4AF7C" />
-            <rect x="60" y="54" width="28" height="16" fill="url(#pvnSandstone)" />
-            <rect x="52" y="70" width="44" height="20" fill="#D6BE98" />
-            <rect x="44" y="90" width="60" height="24" fill="url(#pvnSandstone)" />
-            <rect x="34" y="114" width="80" height="81" fill="#C9B28C" />
-            <path d="M62,195 L62,154 Q74,142 86,154 L86,195 Z" fill="#0B4D3B" />
+          {/* 5. THANJAVUR BRIHADEESWARAR VIMANA (Center-Right Tallest Spire) */}
+          <g stroke="#2C241B" strokeWidth="1.4" strokeLinejoin="round">
+            {/* Golden Sikhara & Kalasam */}
+            <polygon points="975,16 980,28 970,28" fill="#F3C463" />
+            <circle cx="975" cy="34" r="9" fill="#D4AF7C" />
+            {/* 6 Stepped Pyramid Tiers */}
+            <rect x="955" y="44" width="40" height="18" fill="#F2D49B" />
+            <rect x="945" y="62" width="60" height="22" fill="#E8C284" />
+            <rect x="935" y="84" width="80" height="24" fill="#F2D49B" />
+            <rect x="925" y="108" width="100" height="26" fill="#E8C284" />
+            <rect x="912" y="134" width="126" height="28" fill="#D9B476" />
+            <rect x="898" y="162" width="154" height="50" fill="#C9A263" />
+            <path d="M956,212 L956,174 Q975,160 994,174 L994,212 Z" fill="#0B4D3B" />
+          </g>
 
-            {/* Smaller Companion Vimana */}
-            <polygon points="154,76 158,84 150,84" fill="#D4AF7C" />
-            <rect x="138" y="86" width="32" height="18" fill="url(#pvnSandstone)" />
-            <rect x="128" y="104" width="52" height="22" fill="#D6BE98" />
-            <rect x="118" y="126" width="72" height="69" fill="#C9B28C" />
-            <path d="M144,195 L144,162 Q154,152 164,162 L164,195 Z" fill="#1A6A53" />
+          {/* 6. HAMPI STONE CHARIOT & MAHABALIPURAM SHORE TEMPLE (Right Wing) */}
+          <g stroke="#2C241B" strokeWidth="1.3" strokeLinejoin="round">
+            {/* Hampi Stone Chariot */}
+            <rect x="1082" y="134" width="88" height="62" fill="#E6DCC8" />
+            <path d="M1094,134 L1126,104 L1158,134 Z" fill="#D4AF7C" />
+            <rect x="1114" y="148" width="24" height="34" fill="#5D4B3B" />
+            {/* Chariot Stone Wheels */}
+            <circle cx="1102" cy="198" r="14" fill="#B88E56" />
+            <circle cx="1102" cy="198" r="5" fill="#F8F7F0" />
+            <circle cx="1150" cy="198" r="14" fill="#B88E56" />
+            <circle cx="1150" cy="198" r="5" fill="#F8F7F0" />
 
-            {/* Coastal Palm Tree */}
-            <path d="M245,195 Q236,138 248,86" stroke="#8C6D46" strokeWidth="5" fill="none" />
-            <path d="M248,86 Q224,72 214,88 Q232,84 248,86 Z" fill="#1A6A53" />
-            <path d="M248,86 Q236,56 254,50 Q250,70 248,86 Z" fill="#0B4D3B" />
-            <path d="M248,86 Q272,68 282,86 Q264,82 248,86 Z" fill="#1A6A53" />
-            <path d="M248,86 Q270,96 272,114 Q258,98 248,86 Z" fill="#0B4D3B" />
+            {/* Mahabalipuram Shore Temple Twin Towers */}
+            <polygon points="1272,56 1276,66 1268,66" fill="#F3C463" />
+            <rect x="1256" y="68" width="32" height="18" fill="#E6DCC8" />
+            <rect x="1246" y="86" width="52" height="22" fill="#D6C6AA" />
+            <rect x="1234" y="108" width="76" height="26" fill="#E6DCC8" />
+            <rect x="1220" y="134" width="104" height="78" fill="#C9B799" />
+            <path d="M1258,212 L1258,166 Q1272,152 1286,166 L1286,212 Z" fill="#0B4D3B" />
+
+            {/* Companion Shore Tower */}
+            <polygon points="1366,94 1370,102 1362,102" fill="#F3C463" />
+            <rect x="1350" y="104" width="32" height="18" fill="#E6DCC8" />
+            <rect x="1340" y="122" width="52" height="24" fill="#D6C6AA" />
+            <rect x="1328" y="146" width="76" height="66" fill="#C9B799" />
+            <path d="M1354,212 L1354,174 Q1366,162 1378,174 L1378,212 Z" fill="#1A6A53" />
           </g>
         </svg>
       </div>
