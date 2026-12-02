@@ -59,46 +59,30 @@
 .pvn-sidebar__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.pvn-sidebar__official-logo {
+  height: 46px;
+  width: auto;
+  max-width: 172px;
+  object-fit: contain;
+  display: block;
+}
+
+.pvn-topbar__mobile-brand {
+  display: none;
+  align-items: center;
   cursor: pointer;
 }
 
-.pvn-sidebar__logo-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #0b4d3b 0%, #1a6a53 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  box-shadow: 0 4px 12px rgba(11, 77, 59, 0.2);
-}
-
-.pvn-sidebar__logo-mark img {
-  width: 100%;
-  height: 100%;
+.pvn-topbar__mobile-logo {
+  height: 28px;
+  width: auto;
+  max-width: 112px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-
-.pvn-sidebar__brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.pvn-sidebar__brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #0b4d3b;
-  line-height: 1.1;
-}
-
-.pvn-sidebar__brand-sub {
-  font-size: 10.5px;
-  color: #707c76;
-  font-weight: 500;
+  display: block;
 }
 
 .pvn-sidebar__close-mobile {
@@ -1636,6 +1620,10 @@
     display: flex;
   }
 
+  .pvn-topbar__mobile-brand {
+    display: flex;
+  }
+
   .pvn-analytics-detail-grid,
   .pvn-coupons-grid {
     grid-template-columns: 1fr;
@@ -1649,6 +1637,16 @@
 
   .pvn-topbar {
     padding: 10px 12px;
+  }
+
+  .pvn-topbar__mobile-logo {
+    height: 24px;
+    max-width: 92px;
+  }
+
+  .pvn-search-pill {
+    max-width: 160px;
+    padding: 6px 10px;
   }
 
   .pvn-profile-pill__info {

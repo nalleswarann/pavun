@@ -34,7 +34,7 @@ import {
   Truck,
   ShieldCheck,
 } from 'lucide-react';
-import pavunEmblem from '../assets/pavun_emblem.png';
+import pavunOfficialLogo from '../assets/pavun_official_logo.png';
 import sareeBanarasiKatan from '../assets/products/saree_banarasi_katan.jpg';
 import type { OrderStatus, SareeCategory } from '../types/ecommerce';
 import './AdminDashboardPage.css';
@@ -370,13 +370,11 @@ export function AdminDashboardPage({
       <aside className={`pvn-sidebar ${isMobileSidebarOpen ? 'pvn-sidebar--open' : ''}`}>
         <div className="pvn-sidebar__top">
           <div className="pvn-sidebar__brand" onClick={() => handleTabSwitch('dashboard')}>
-            <div className="pvn-sidebar__logo-mark">
-              <img src={pavunEmblem} alt="Pavun Emblem" />
-            </div>
-            <div className="pvn-sidebar__brand-text">
-              <span className="pvn-sidebar__brand-name">PAVUN</span>
-              <span className="pvn-sidebar__brand-sub">Atelier Suite</span>
-            </div>
+            <img
+              src={pavunOfficialLogo}
+              alt="Pavun - un style'ku no rules"
+              className="pvn-sidebar__official-logo"
+            />
           </div>
 
           <button
@@ -530,6 +528,17 @@ export function AdminDashboardPage({
             >
               <Menu size={20} />
             </button>
+
+            <div
+              className="pvn-topbar__mobile-brand"
+              onClick={() => handleTabSwitch('dashboard')}
+            >
+              <img
+                src={pavunOfficialLogo}
+                alt="Pavun Official Logo"
+                className="pvn-topbar__mobile-logo"
+              />
+            </div>
 
             <div className="pvn-search-pill">
               <Search size={16} className="pvn-search-pill__icon" />
