@@ -7,13 +7,15 @@ export type PageId =
   | 'organza'
   | 'collections'
   | 'stores'
-  | 'contact'
+  | 'about'
   | 'product'
   | 'cart'
   | 'checkout'
   | 'order-success'
   | 'account'
-  | 'admin';
+  | 'admin'
+  | 'login'
+  | 'signup';
 
 export type Currency = 'INR' | 'USD' | 'EUR' | 'GBP' | 'AED';
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { StorePinIcon } from './Icons';
+import './AtelierBookingBanner.css';
 
 interface AtelierBookingBannerProps {
   onOpenCustomerCare?: () => void;
@@ -45,7 +46,7 @@ export const AtelierBookingBanner: React.FC<AtelierBookingBannerProps> = ({
             EXPERIENCE PAVUN IN OUR PRIVATE ATELIERS
           </h3>
           <p className="pavun-atelier-banner__desc pavun-reveal-text">
-            Visit our private bridal salons in Mumbai (Kala Ghoda), New Delhi (Mehrauli), and Hyderabad (Jubilee Hills) for personalized one-on-one couture fittings with master draper artisans.
+            Visit our private bridal salons in Chennai — Poes Garden, Boat Club Road, and Nungambakkam (KNK Road) — for personalized one-on-one couture fittings with master draper artisans.
           </p>
           <div className="pavun-atelier-banner__actions pavun-reveal-text">
             <button

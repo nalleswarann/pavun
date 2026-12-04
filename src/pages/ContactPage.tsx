@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { WhatsAppIcon, PhoneIcon, ChevronDownIcon, CheckIcon } from '../components/Icons';
+import sareeFestiveDesktop from '../assets/new_banner_sarees/saree_festive_red_desktop.jpg';
+import sareeFestiveMobile from '../assets/new_banner_sarees/saree_festive_red_mobile.jpg';
 import './ContactPage.css';
 
 interface ContactPageProps {
@@ -34,7 +36,7 @@ const FAQS: FAQItem[] = [
       'Absolutely. Every PAVUN couture piece can be personalized. You can specify neckline cuts (sweetheart, jewel, plunge, or modest square), sleeve lengths, back ties, dupatta borders, and add embroidered couple monograms or wedding dates into the lehenga waistband.',
   },
   {
-    question: 'What is the private atelier fitting process in Mumbai, Delhi, or Hyderabad?',
+    question: 'What is the private atelier fitting process in Chennai (Poes Garden, Boat Club Road, or Nungambakkam)?',
     answer:
       'Our flagship salons operate on private reservation to ensure complete exclusivity. During your 90-minute private suite appointment, you will have exclusive access to our current couture collections, a dedicated master draper, and champagne refreshments.',
   },
@@ -73,6 +75,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     <div className="pavun-contact-page">
       {/* Hero Header */}
       <section className="pavun-contact-hero">
+        <picture className="pavun-contact-hero__media" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet={sareeFestiveMobile} />
+          <img
+            src={sareeFestiveDesktop}
+            alt="Client Services and Inquiries"
+            className="pavun-contact-hero__bg-img"
+            loading="eager"
+          />
+        </picture>
+        <div className="pavun-contact-hero__scrim" aria-hidden="true" />
         <div className="pavun-contact-hero__container">
           <nav className="pavun-contact-breadcrumb">
             <button type="button" onClick={onNavigateHome}>

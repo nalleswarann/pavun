@@ -1,6 +1,7 @@
 import React from 'react';
 import pavunLogoBrand from '../assets/pavun_logo_cropped.png';
 import pavunLogoWhite from '../assets/pavun_logo_white.png';
+import pavunLogoGold from '../assets/pavun_logo_gold.png';
 import './Logo.css';
 
 interface LogoProps {
@@ -21,8 +22,12 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   onClick,
 }) => {
-  // Use forest green brand logo as primary; white/luminous logo available for dark contrast modes like footer
-  const logoSrc = color === 'white' || variant === 'footer' ? pavunLogoWhite : pavunLogoBrand;
+  const logoSrc =
+    color === 'white' || variant === 'footer'
+      ? pavunLogoWhite
+      : color === 'gold'
+        ? pavunLogoGold
+        : pavunLogoBrand;
 
   return (
     <a

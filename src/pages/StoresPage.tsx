@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { STORE_LOCATIONS } from '../data/products';
 import { StorePinIcon, PhoneIcon, WhatsAppIcon, CheckIcon } from '../components/Icons';
+import bannerBanarasiCourt from '../assets/new_images/banner_banarasi_court.jpg';
+import bannerBanarasiMobile from '../assets/new_images/banner_banarasi_mobile.jpg';
 import './StoresPage.css';
 
 interface StoresPageProps {
@@ -16,7 +18,7 @@ export const StoresPage: React.FC<StoresPageProps> = ({
     name: '',
     phone: '',
     email: '',
-    store: 'store-mumbai',
+    store: 'store-poes-garden',
     date: '',
     time: '12:00 PM',
     interest: 'Bridal Lehengas',
@@ -41,6 +43,16 @@ export const StoresPage: React.FC<StoresPageProps> = ({
     <div className="pavun-stores-page">
       {/* Hero Header */}
       <section className="pavun-stores-hero">
+        <picture className="pavun-stores-hero__media" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet={bannerBanarasiMobile} />
+          <img
+            src={bannerBanarasiCourt}
+            alt="Our Private Chennai Ateliers"
+            className="pavun-stores-hero__bg-img"
+            loading="eager"
+          />
+        </picture>
+        <div className="pavun-stores-hero__scrim" aria-hidden="true" />
         <div className="pavun-stores-hero__container">
           <nav className="pavun-stores-breadcrumb">
             <button type="button" onClick={onNavigateHome}>
@@ -54,7 +66,7 @@ export const StoresPage: React.FC<StoresPageProps> = ({
           <h1 className="pavun-stores-hero__title pavun-reveal-title">OUR PRIVATE ATELIERS</h1>
           <div className="pavun-stores-hero__divider pavun-reveal-divider" />
           <p className="pavun-stores-hero__desc pavun-reveal-text">
-            Step into the sanctuary of PAVUN. Experience one-on-one couture draping, bespoke embroidery consultations, and champagne fittings with our master artisans in Mumbai, New Delhi, and Hyderabad.
+            Step into the sanctuary of PAVUN in Chennai. Experience one-on-one couture draping, bespoke embroidery consultations, and private fittings with our master artisans in Poes Garden, Boat Club Road, and Nungambakkam.
           </p>
         </div>
       </section>
@@ -62,35 +74,35 @@ export const StoresPage: React.FC<StoresPageProps> = ({
       {/* Filter Cities Bar */}
       <div className="pavun-stores-filter-bar pavun-reveal-text">
         <div className="pavun-stores-filter-container">
-          <span className="pavun-stores-filter-label">Locations:</span>
+          <span className="pavun-stores-filter-label">Chennai Locations:</span>
           <div className="pavun-stores-pills">
             <button
               type="button"
               className={`pavun-stores-pill ${selectedCity === 'all' ? 'pavun-stores-pill--active' : ''}`}
               onClick={() => setSelectedCity('all')}
             >
-              All Ateliers
+              All Chennai Ateliers
             </button>
             <button
               type="button"
-              className={`pavun-stores-pill ${selectedCity === 'mumbai' ? 'pavun-stores-pill--active' : ''}`}
-              onClick={() => setSelectedCity('mumbai')}
+              className={`pavun-stores-pill ${selectedCity === 'poes garden' ? 'pavun-stores-pill--active' : ''}`}
+              onClick={() => setSelectedCity('poes garden')}
             >
-              Mumbai (Kala Ghoda)
+              Poes Garden
             </button>
             <button
               type="button"
-              className={`pavun-stores-pill ${selectedCity === 'new delhi' ? 'pavun-stores-pill--active' : ''}`}
-              onClick={() => setSelectedCity('new delhi')}
+              className={`pavun-stores-pill ${selectedCity === 'boat club road' ? 'pavun-stores-pill--active' : ''}`}
+              onClick={() => setSelectedCity('boat club road')}
             >
-              New Delhi (Mehrauli)
+              Boat Club Road
             </button>
             <button
               type="button"
-              className={`pavun-stores-pill ${selectedCity === 'hyderabad' ? 'pavun-stores-pill--active' : ''}`}
-              onClick={() => setSelectedCity('hyderabad')}
+              className={`pavun-stores-pill ${selectedCity === 'nungambakkam' ? 'pavun-stores-pill--active' : ''}`}
+              onClick={() => setSelectedCity('nungambakkam')}
             >
-              Hyderabad (Jubilee Hills)
+              Nungambakkam (KNK Road)
             </button>
           </div>
         </div>
@@ -243,9 +255,9 @@ export const StoresPage: React.FC<StoresPageProps> = ({
                       value={formData.store}
                       onChange={(e) => setFormData({ ...formData, store: e.target.value })}
                     >
-                      <option value="store-mumbai">Mumbai — Kala Ghoda Flagship</option>
-                      <option value="store-delhi">New Delhi — The Haveli Atelier, Mehrauli</option>
-                      <option value="store-hyderabad">Hyderabad — Jubilee Hills Boutique</option>
+                      <option value="store-poes-garden">Chennai — Poes Garden Flagship</option>
+                      <option value="store-boat-club">Chennai — Boat Club Road Mansion</option>
+                      <option value="store-knk">Chennai — KNK Road, Nungambakkam</option>
                       <option value="virtual">Virtual Live Video Consultation (NRI / Global)</option>
                     </select>
                   </div>

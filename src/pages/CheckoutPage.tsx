@@ -293,32 +293,51 @@ export function CheckoutPage({
               </button>
             </div>
 
-            <div className="pvn-chk-item-preview">
-              <img
-                src={previewImage}
-                alt={items[0]?.product.title || 'Pavun Couture Saree'}
-                className="pvn-chk-item-thumb"
-              />
-              <div className="pvn-chk-item-meta">
+            <div className="pvn-chk-items-list">
+              {items.length === 0 ? (
+                <div className="pvn-chk-empty-msg">Your shopping bag is currently empty.</div>
+              ) : (
+                items.map((item) => (
+                  <div key={item.id} className="pvn-chk-item-row">
+                    <div className="pvn-chk-item-thumb-wrap">
+                      <img
+                        src={item.product.image || sareeBanarasiKatan}
+                        alt={item.product.title}
+                        className="pvn-chk-item-thumb"
+                      />
+                      <span className="pvn-chk-qty-badge">{item.quantity}</span>
+                    </div>
+                    <div className="pvn-chk-item-info">
+                      <strong>{item.product.title}</strong>
+                      <span>{item.selectedSize}</span>
+                    </div>
+                    <div className="pvn-chk-item-price">
+                      {formatPrice(item.product.price * item.quantity)}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="pvn-chk-delivery-meta">
+              <span>
+                {totalItemCount} {totalItemCount === 1 ? 'couture piece' : 'couture pieces'} · Deliver to{' '}
                 <strong>
-                  {totalItemCount} {totalItemCount === 1 ? 'couture piece' : 'couture pieces'}
+                  {city}, {pincode}
                 </strong>
-                <span>
-                  Deliver to {city}, {pincode}
-                </span>
-                <span className="pvn-chk-eta">
-                  {deliveryMethod === 'EXPRESS'
-                    ? 'Express Air Dispatch · 2–3 days'
-                    : 'White-Glove Insured · 4–6 days'}
-                </span>
-                <button
-                  type="button"
-                  className="pvn-chk-edit-addr-link"
-                  onClick={() => setStep(1)}
-                >
-                  Change delivery address
-                </button>
-              </div>
+              </span>
+              <span className="pvn-chk-eta">
+                {deliveryMethod === 'EXPRESS'
+                  ? 'Express Air Dispatch · 2–3 days'
+                  : 'White-Glove Insured · 4–6 days'}
+              </span>
+              <button
+                type="button"
+                className="pvn-chk-edit-addr-link"
+                onClick={() => setStep(1)}
+              >
+                Change delivery address
+              </button>
             </div>
 
             <div className="pvn-chk-totals">

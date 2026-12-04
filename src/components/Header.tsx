@@ -74,14 +74,16 @@ export const Header: React.FC<HeaderProps> = ({
   const activeMegaItem = NAV_ITEMS.find((item) => item.id === hoveredNav && item.subcategories);
 
   return (
-    <header className={`pavun-header ${isScrolled ? 'pavun-header--scrolled' : ''}`}>
-      {/* Main Single-Row Luxury Masthead */}
+    <header
+      className={`pavun-header ${isScrolled ? 'pavun-header--scrolled' : ''} ${activeNav !== 'home' ? 'pavun-header--solid' : ''}`}
+      onMouseLeave={() => setHoveredNav(null)}
+    >
+      {/* Single-Row Luxury Masthead: Logo First + Navigation + Actions */}
       <div className="pavun-header__main-row">
         <div className="pavun-header__container">
           
-          {/* Left Side: Hamburger (Mobile/Tablet) + Search with Text */}
+          {/* Left Side: Hamburger (Mobile/Tablet) + Brand Logo */}
           <div className="pavun-header__left">
-            {/* Mobile Hamburger Button */}
             <button
               type="button"
               className="pavun-header__menu-btn"
@@ -91,7 +93,45 @@ export const Header: React.FC<HeaderProps> = ({
               <MenuIcon size={20} />
             </button>
 
-            {/* Minimalist Search Trigger ("🔍 Search") */}
+            <Logo
+              variant="header"
+              color={activeNav === 'home' ? 'gold' : 'brand'}
+              onClick={() => {
+                if (onSelectNav) onSelectNav('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </div>
+
+          {/* Center: Single-Line Navigation */}
+          <nav className="pavun-header__nav" aria-label="Main Navigation">
+            <ul className="pavun-header__nav-list">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.id;
+                const hasSub = Boolean(item.subcategories && item.subcategories.length > 0);
+
+                return (
+                  <li
+                    key={item.id}
+                    className={`pavun-header__nav-item ${isActive ? 'pavun-header__nav-item--active' : ''} ${hasSub ? 'pavun-header__nav-item--has-sub' : ''}`}
+                    onMouseEnter={() => setHoveredNav(item.id)}
+                  >
+                    <a
+                      href={item.href}
+                      className="pavun-header__nav-link"
+                      onClick={(e) => handleNavClick(e, item)}
+                    >
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Right Side: Search + Wishlist Heart + Account + Cart */}
+          <div className="pavun-header__right">
+            {/* Minimalist Search Trigger */}
             <button
               type="button"
               className="pavun-header__search-trigger"
@@ -101,21 +141,6 @@ export const Header: React.FC<HeaderProps> = ({
               <SearchIcon size={18} className="pavun-header__search-icon" />
               <span className="pavun-header__search-text">Search</span>
             </button>
-          </div>
-
-          {/* Center: Horizontally Centered Brand Logo */}
-          <div className="pavun-header__center">
-            <Logo
-              variant="header"
-              onClick={() => {
-                if (onSelectNav) onSelectNav('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-          </div>
-
-          {/* Right Side: Wishlist Heart + Account + Cart with Bag Icon */}
-          <div className="pavun-header__right">
             
             {/* Wishlist Heart Icon */}
             <button
@@ -165,38 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Second Row: Centered Haute Couture Saree Navigation */}
-      <nav
-        className="pavun-header__nav"
-        aria-label="Main Navigation"
-        onMouseLeave={() => setHoveredNav(null)}
-      >
-        <div className="pavun-header__container">
-          <ul className="pavun-header__nav-list">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item.id;
-              const hasSub = Boolean(item.subcategories && item.subcategories.length > 0);
-
-              return (
-                <li
-                  key={item.id}
-                  className={`pavun-header__nav-item ${isActive ? 'pavun-header__nav-item--active' : ''} ${hasSub ? 'pavun-header__nav-item--has-sub' : ''}`}
-                  onMouseEnter={() => setHoveredNav(item.id)}
-                >
-                  <a
-                    href={item.href}
-                    className="pavun-header__nav-link"
-                    onClick={(e) => handleNavClick(e, item)}
-                  >
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* Mega Menu Dropdown */}
+      {/* Mega Menu Dropdown */}
         {activeMegaItem && (
           <div
             className="pavun-header__mega-dropdown"
@@ -231,37 +225,40 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 ))}
 
-                {/* Featured Saree Highlight in Mega Menu */}
-                {activeMegaItem.featuredBanner && (
-                  <div
-                    className="pavun-header__mega-featured"
-                    style={{ cursor: 'pointer' }}
-                    onClick={() => {
-                      if (onSelectNav) onSelectNav(activeMegaItem.id);
-                      setHoveredNav(null);
-                    }}
-                  >
-                    {activeMegaItem.featuredBanner.imageSrc && (
-                      <div className="pavun-header__featured-img-wrap">
+                {/* Featured Saree Promo Cards in Mega Menu (2 editorial cards on the right) */}
+                {activeMegaItem.featuredCards && activeMegaItem.featuredCards.length > 0 && (
+                  <div className="pavun-header__mega-promos">
+                    {activeMegaItem.featuredCards.map((card, cIdx) => (
+                      <a
+                        key={cIdx}
+                        href={card.href}
+                        className="pavun-header__mega-promo-card"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          if (onSelectNav) {
+                            onSelectNav(card.href.replace('#', ''));
+                          }
+                          setHoveredNav(null);
+                        }}
+                      >
                         <img
-                          src={activeMegaItem.featuredBanner.imageSrc}
-                          alt={activeMegaItem.featuredBanner.title}
-                          className="pavun-header__featured-img"
+                          src={card.imageSrc}
+                          alt={card.title}
+                          className="pavun-header__mega-promo-img"
                           loading="lazy"
                         />
-                      </div>
-                    )}
-                    <span className="pavun-header__featured-tag">HEIRLOOM CURATION</span>
-                    <h5 className="pavun-header__featured-title">{activeMegaItem.featuredBanner.title}</h5>
-                    <p className="pavun-header__featured-desc">{activeMegaItem.featuredBanner.subtitle}</p>
-                    <span className="pavun-header__featured-cta">{activeMegaItem.featuredBanner.cta} →</span>
+                        <div className="pavun-header__mega-promo-overlay">
+                          <h4 className="pavun-header__mega-promo-title">{card.title}</h4>
+                          <span className="pavun-header__mega-promo-cta">{card.cta}</span>
+                        </div>
+                      </a>
+                    ))}
                   </div>
                 )}
               </div>
             </div>
           </div>
         )}
-      </nav>
     </header>
   );
 };

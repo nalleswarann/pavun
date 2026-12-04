@@ -5,7 +5,7 @@
 .pavun-order-success-page {
   width: 100%;
   min-height: 85vh;
-  background-color: var(--color-bg, #F8F7F0);
+  background-color: #ffffff;
   color: #111111;
   padding: 48px 0 100px;
 }
@@ -26,7 +26,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background-color: var(--color-emerald-green, #0B4D3B);
+  background: var(--gradient-brand);
   color: var(--color-antique-gold, #D4AF7C);
   display: flex;
   align-items: center;

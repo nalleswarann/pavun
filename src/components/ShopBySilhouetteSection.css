@@ -77,14 +77,14 @@
   transform: translateY(-8px);
 }
 
-/* Architectural Arched Frame */
+/* Modern Editorial Card Frame */
 .pavun-silhouettes__frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 13;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 140px 140px 12px 12px;
-  background-color: var(--color-ivory, #F8F7F0);
+  border-radius: 14px;
+  background-color: #ffffff;
   border: 1px solid var(--color-sand-beige, #E6DCC8);
   box-shadow: 0 8px 24px rgba(11, 77, 59, 0.06);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -274,8 +274,8 @@
   }
 
   .pavun-silhouettes__frame {
-    aspect-ratio: 9 / 13;
-    border-radius: 120px 120px 10px 10px;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
   }
 
   .pavun-silhouettes__hover-cta {

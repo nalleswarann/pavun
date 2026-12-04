@@ -1,0 +1,493 @@
+/* ==========================================================================
+   PAVUN Login & Signup Page — Split-Screen Luxury Editorial Layout
+   Responsive across Mobile, Tablet, Laptop, and Desktop
+   ========================================================================== */
+
+.pavun-auth-page {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) 1.05fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--color-bg, #ffffff);
+  color: var(--color-primary, #111111);
+  overflow-x: hidden;
+}
+
+/* Left Column: Form */
+.pavun-auth-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 36px) clamp(20px, 4vw, 56px);
+  background-color: #ffffff;
+  min-width: 0;
+}
+
+.pavun-auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.pavun-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pavun-auth-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pavun-auth-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-muted, #6e6b65);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-light, #f0ebe0);
+  background-color: #ffffff;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.pavun-auth-back-btn:hover {
+  color: var(--color-emerald-green, #0B4D3B);
+  border-color: var(--color-antique-gold, #D4AF7C);
+  background-color: var(--color-ivory, #F8F7F0);
+}
+
+.pavun-auth-form-wrap {
+  width: 100%;
+  max-width: 410px;
+  margin: auto;
+  padding: 28px 0;
+}
+
+.pavun-auth-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.pavun-auth-title {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.pavun-auth-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted, #6e6b65);
+}
+
+.pavun-auth-google-btn {
+  width: 100%;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--color-border, #E6DCC8);
+  border-radius: 9999px;
+  background-color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary, #111111);
+  transition: var(--transition-smooth);
+}
+
+.pavun-auth-google-btn:hover {
+  background-color: var(--color-ivory, #F8F7F0);
+  border-color: var(--color-antique-gold, #D4AF7C);
+}
+
+.pavun-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  color: var(--color-muted, #6e6b65);
+  font-size: 13px;
+}
+
+.pavun-auth-divider::before,
+.pavun-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border-light, #f0ebe0);
+}
+
+.pavun-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pavun-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pavun-auth-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary, #111111);
+}
+
+.pavun-auth-label span {
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-left: 2px;
+}
+
+.pavun-auth-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border, #E6DCC8);
+  border-radius: 9999px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-primary, #111111);
+  background-color: #ffffff;
+  transition: var(--transition-smooth);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.pavun-auth-input::placeholder {
+  color: #a39e93;
+}
+
+.pavun-auth-input:focus {
+  border-color: var(--color-emerald-green, #0B4D3B);
+  box-shadow: 0 0 0 3px rgba(11, 77, 59, 0.1);
+}
+
+.pavun-auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pavun-auth-input--password {
+  padding-right: 48px;
+}
+
+.pavun-auth-eye-btn {
+  position: absolute;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted, #6e6b65);
+  padding: 6px;
+  border-radius: 9999px;
+}
+
+.pavun-auth-eye-btn:hover {
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-auth-checkbox-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-secondary, #4a4a4a);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pavun-auth-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: var(--color-emerald-green, #0B4D3B);
+  cursor: pointer;
+}
+
+.pavun-auth-login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pavun-auth-forgot-btn {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-emerald-green, #0B4D3B);
+}
+
+.pavun-auth-forgot-btn:hover {
+  text-decoration: underline;
+}
+
+.pavun-auth-error {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.pavun-auth-submit-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  border-radius: 9999px;
+  background: var(--gradient-brand);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: var(--transition-smooth);
+}
+
+.pavun-auth-submit-btn:hover {
+  background: var(--gradient-brand-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-green);
+}
+
+.pavun-auth-submit-btn:active {
+  transform: translateY(0);
+}
+
+.pavun-auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted, #6e6b65);
+}
+
+.pavun-auth-switch-btn {
+  font-weight: 600;
+  color: var(--color-emerald-green, #0B4D3B);
+  margin-left: 4px;
+}
+
+.pavun-auth-switch-btn:hover {
+  text-decoration: underline;
+}
+
+.pavun-auth-footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted, #6e6b65);
+  padding-top: 12px;
+}
+
+/* Right Column: Editorial Showcase */
+.pavun-auth-right {
+  padding: 16px 16px 16px 0;
+  display: flex;
+  min-width: 0;
+}
+
+.pavun-auth-showcase {
+  position: sticky;
+  top: 16px;
+  width: 100%;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  min-height: 540px;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: var(--color-brand-green-dark, #07261D);
+}
+
+.pavun-auth-showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.pavun-auth-showcase-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(7, 38, 29, 0.94) 0%,
+    rgba(7, 38, 29, 0.45) 45%,
+    rgba(7, 38, 29, 0.08) 100%
+  );
+}
+
+.pavun-auth-showcase-content {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pavun-auth-showcase-title {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 460px;
+}
+
+.pavun-auth-showcase-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(248, 247, 240, 0.88);
+  max-width: 430px;
+}
+
+.pavun-auth-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.pavun-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 124, 0.55);
+  background-color: rgba(7, 38, 29, 0.45);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ivory, #F8F7F0);
+}
+
+.pavun-auth-badge svg {
+  color: var(--color-antique-gold, #D4AF7C);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pavun-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .pavun-auth-right {
+    order: -1;
+    padding: 12px 16px 0;
+  }
+
+  .pavun-auth-showcase {
+    position: relative;
+    top: 0;
+    height: 220px;
+    min-height: 220px;
+    border-radius: 20px;
+  }
+
+  .pavun-auth-showcase-content {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    gap: 6px;
+  }
+
+  .pavun-auth-showcase-title {
+    font-size: 20px;
+  }
+
+  .pavun-auth-showcase-desc {
+    display: none;
+  }
+
+  .pavun-auth-badges {
+    margin-top: 4px;
+  }
+
+  .pavun-auth-badge {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .pavun-auth-left {
+    padding: 20px 24px 32px;
+  }
+
+  .pavun-auth-form-wrap {
+    padding: 20px 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pavun-auth-right {
+    padding: 10px 12px 0;
+  }
+
+  .pavun-auth-showcase {
+    height: 170px;
+    min-height: 170px;
+    border-radius: 16px;
+  }
+
+  .pavun-auth-showcase-title {
+    font-size: 17px;
+  }
+
+  .pavun-auth-badges {
+    display: none;
+  }
+
+  .pavun-auth-left {
+    padding: 16px 16px 28px;
+  }
+
+  .pavun-auth-logo {
+    height: 30px;
+  }
+
+  .pavun-auth-back-btn {
+    padding: 8px 10px;
+  }
+
+  .pavun-auth-back-btn span {
+    display: none;
+  }
+
+  .pavun-auth-title {
+    font-size: 23px;
+  }
+
+  .pavun-auth-input,
+  .pavun-auth-google-btn,
+  .pavun-auth-submit-btn {
+    height: 46px;
+    font-size: 14px;
+  }
+}

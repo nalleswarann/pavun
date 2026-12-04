@@ -19,13 +19,15 @@ import CustomerCareModal from './components/CustomerCareModal';
 import CollectionPage from './pages/CollectionPage';
 import LookbookPage from './pages/LookbookPage';
 import StoresPage from './pages/StoresPage';
-import ContactPage from './pages/ContactPage';
+import { AboutPage } from './pages/AboutPage';
 import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderSuccessPage from './pages/OrderSuccessPage';
 import AccountPage from './pages/AccountPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import { AuthPage } from './pages/AuthPage';
+import { useAuthStore } from './store/useAuthStore';
 
 import ScrollytellingTracker from './components/ScrollytellingTracker';
 import useScrollReveal from './hooks/useScrollReveal';
@@ -51,7 +53,7 @@ export function App() {
       'organza',
       'collections',
       'stores',
-      'contact',
+      'about',
       'product',
       'cart',
       'checkout',
@@ -66,6 +68,8 @@ export function App() {
 
   // Global Store Bindings
   const { items: cartStoreItems, addItem: addToCartStore, removeItem: removeCartStoreItem, updateQuantity: updateCartStoreQty, clearCart: clearCartStore, getItemCount } = useCartStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const isStandaloneAuth = activeNav === 'login' || activeNav === 'signup' || (activeNav === 'account' && !isAuthenticated);
   const { wishlistIds, toggleWishlist } = useWishlistStore();
   const { currentOrder } = useOrderStore();
 
@@ -91,7 +95,7 @@ export function App() {
         'organza',
         'collections',
         'stores',
-        'contact',
+        'about',
         'product',
         'cart',
         'checkout',
@@ -155,7 +159,7 @@ export function App() {
       'organza',
       'collections',
       'stores',
-      'contact',
+      'about',
       'product',
       'cart',
       'checkout',
@@ -204,8 +208,8 @@ export function App() {
       {/* Main Fluid Site Container */}
       <div className="pavun-main-wrapper">
         
-        {/* Navigation & Header (hidden on standalone Admin Dashboard) */}
-        {activeNav !== 'admin' && (
+        {/* Navigation & Header (hidden on standalone Admin Dashboard & Auth) */}
+        {activeNav !== 'admin' && !isStandaloneAuth && (
           <Header
             cartCount={cartCount}
             wishlistCount={wishlistIds.length}
@@ -318,14 +322,29 @@ export function App() {
             />
           )}
 
-          {activeNav === 'account' && (
-            <AccountPage
+          {activeNav === 'account' &&
+            (isAuthenticated ? (
+              <AccountPage
+                onNavigateHome={() => handleNavigate('home')}
+                onNavigateProduct={(productId) => {
+                  const p = PRODUCTS.find((prod) => prod.id === productId);
+                  handleOpenProduct(p);
+                }}
+                onNavigateAdmin={() => handleNavigate('admin')}
+              />
+            ) : (
+              <AuthPage
+                initialMode="login"
+                onSuccess={() => handleNavigate('account')}
+                onNavigateHome={() => handleNavigate('home')}
+              />
+            ))}
+
+          {(activeNav === 'login' || activeNav === 'signup') && (
+            <AuthPage
+              initialMode={activeNav}
+              onSuccess={() => handleNavigate('account')}
               onNavigateHome={() => handleNavigate('home')}
-              onNavigateProduct={(productId) => {
-                const p = PRODUCTS.find((prod) => prod.id === productId);
-                handleOpenProduct(p);
-              }}
-              onNavigateAdmin={() => handleNavigate('admin')}
             />
           )}
 
@@ -346,16 +365,16 @@ export function App() {
             />
           )}
 
-          {activeNav === 'contact' && (
-            <ContactPage
-              onNavigateHome={() => handleNavigate('home')}
-              onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
+          {activeNav === 'about' && (
+            <AboutPage
+              onNavigateCollections={() => handleNavigate('collections')}
+              onNavigateStores={() => handleNavigate('stores')}
             />
           )}
         </main>
 
         {/* Haute Couture Footer */}
-        {activeNav !== 'admin' && (
+        {activeNav !== 'admin' && !isStandaloneAuth && (
           <Footer
             onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
             onNavigatePage={handleNavigate}

@@ -2,6 +2,7 @@ import React from 'react';
 import type { Product, SareeCategory } from '../types/ecommerce';
 import { PRODUCTS } from '../data/products';
 import bannerRoyalHeritage from '../assets/new_images/banner_royal_heritage.jpg';
+import bannerWeddingMobile from '../assets/new_images/banner_wedding_mobile.jpg';
 import bannerBanarasiCourt from '../assets/new_images/banner_banarasi_court.jpg';
 import bannerSareeSlide3Desktop from '../assets/new_images/banner_saree_slide3_desktop.jpg';
 import sareeCrimsonBridal from '../assets/products/saree_crimson_bridal.jpg';
@@ -31,6 +32,16 @@ export const LookbookPage: React.FC<LookbookPageProps> = ({
     <div className="pavun-lookbook-page">
       {/* Editorial Header */}
       <section className="pavun-lookbook-hero">
+        <picture className="pavun-lookbook-hero__media" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet={bannerWeddingMobile} />
+          <img
+            src={bannerRoyalHeritage}
+            alt="The Editorial Campaign"
+            className="pavun-lookbook-hero__bg-img"
+            loading="eager"
+          />
+        </picture>
+        <div className="pavun-lookbook-hero__scrim" aria-hidden="true" />
         <div className="pavun-lookbook-hero__container">
           <nav className="pavun-lookbook-breadcrumb">
             <button type="button" onClick={onNavigateHome}>

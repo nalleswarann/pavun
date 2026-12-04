@@ -1,3 +1,8 @@
+import kanjivaramImg from '../assets/products/saree_kanjivaram_temple.jpg';
+import banarasiImg from '../assets/products/saree_banarasi_katan.jpg';
+import tissueImg from '../assets/products/saree_tissue_gold.jpg';
+import organzaImg from '../assets/products/saree_organza_pastel.jpg';
+
 export interface NavSubItem {
   label: string;
   href: string;
@@ -9,11 +14,11 @@ export interface NavCategoryGroup {
   items: NavSubItem[];
 }
 
-export interface NavFeaturedBanner {
+export interface NavFeaturedCard {
   title: string;
-  subtitle: string;
-  imageSrc?: string;
   cta: string;
+  href: string;
+  imageSrc: string;
 }
 
 export interface NavItem {
@@ -21,136 +26,116 @@ export interface NavItem {
   label: string;
   href: string;
   subcategories?: NavCategoryGroup[];
-  featuredBanner?: NavFeaturedBanner;
+  featuredCards?: NavFeaturedCard[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
   {
     id: 'home',
-    label: 'HOME',
+    label: 'Home',
     href: '#home',
   },
   {
-    id: 'banarasi',
-    label: 'BANARASI SAREES',
-    href: '#banarasi',
+    id: 'shop',
+    label: 'Shop',
+    href: '#shop',
     subcategories: [
       {
-        title: 'WEAVES & MOTIFS',
+        title: 'Weaves & Silks',
         items: [
-          { label: 'Pure Banarasi Katan Silk', href: '#banarasi', badge: 'Artisanal' },
-          { label: 'Shikargah Royal Hunt Jaal', href: '#banarasi' },
-          { label: 'Kadwa Meenakari Boota', href: '#banarasi' },
-          { label: 'Mughal Jangla All-Over', href: '#banarasi', badge: 'Bestseller' },
-          { label: 'Tanchoi Fine Silk Weaves', href: '#banarasi' },
+          { label: 'Pure Banarasi Katan', href: '#banarasi' },
+          { label: 'Kanjivaram Temple Silk', href: '#kanjivaram' },
+          { label: 'Tissue & Zari Drapes', href: '#tissue' },
+          { label: 'Organza & Floral Silks', href: '#organza' },
+          { label: 'Patan Patola Double Ikat', href: '#kanjivaram' },
         ],
       },
       {
-        title: 'OCCASIONS & PALETTES',
+        title: 'Occasions',
         items: [
-          { label: 'Bridal Sindoori Crimson', href: '#banarasi' },
-          { label: 'Imperial Emerald Royale', href: '#banarasi' },
-          { label: 'Royal Aubergine & Gold', href: '#banarasi' },
-          { label: 'Sunset Haldi & Marigold', href: '#banarasi' },
+          { label: 'Bridal Muhurtham', href: '#bridal' },
+          { label: 'Reception & Sangeet', href: '#tissue' },
+          { label: 'Haldi & Mehendi', href: '#organza' },
+          { label: 'Festive Pujas', href: '#kanjivaram' },
+        ],
+      },
+      {
+        title: 'Featured Edits',
+        items: [
+          { label: 'New Arrivals', href: '#shop' },
+          { label: 'Bestselling Heirlooms', href: '#banarasi' },
+          { label: '24K Gold Zari Edit', href: '#tissue' },
+          { label: 'Pastel Organza Capsule', href: '#organza' },
+          { label: 'Bridal Trousseau', href: '#bridal' },
         ],
       },
     ],
-    featuredBanner: {
-      title: 'SACRED PIT-LOOM WEAVES',
-      subtitle: 'Woven with tested gold zari on centuries-old Varanasi pit looms by generational master weavers.',
-      cta: 'EXPLORE BANARASI SAREES',
-    },
-  },
-  {
-    id: 'kanjivaram',
-    label: 'KANJIVARAM SAREES',
-    href: '#kanjivaram',
-    subcategories: [
+    featuredCards: [
       {
-        title: 'HERITAGE EDITS',
-        items: [
-          { label: 'Korvai Temple Borders', href: '#kanjivaram', badge: 'Authentic' },
-          { label: 'Pure 3-Ply Mulberry Silk', href: '#kanjivaram' },
-          { label: 'Contrast Zari Pallu Drapes', href: '#kanjivaram' },
-          { label: 'Patan Patola Double Ikat', href: '#kanjivaram', badge: 'Collector' },
-        ],
+        title: 'KANJIVARAM SILKS',
+        cta: 'SHOP NOW',
+        href: '#kanjivaram',
+        imageSrc: kanjivaramImg,
       },
       {
-        title: 'WEDDING TRADITIONS',
-        items: [
-          { label: 'Muhurtham Sacred Silks', href: '#kanjivaram' },
-          { label: 'Reception Contrast Borders', href: '#kanjivaram' },
-          { label: 'Temple Gopuram Motifs', href: '#kanjivaram' },
-        ],
+        title: 'BANARASI KATAN',
+        cta: 'SHOP NOW',
+        href: '#banarasi',
+        imageSrc: banarasiImg,
       },
     ],
-    featuredBanner: {
-      title: 'TEMPLE GOPURAM SILKS',
-      subtitle: 'Heavy interlocking Korvai border drapes woven with 24-karat gold dipped zari.',
-      cta: 'DISCOVER KANJIVARAM',
-    },
-  },
-  {
-    id: 'tissue',
-    label: 'TISSUE & ZARI',
-    href: '#tissue',
-    subcategories: [
-      {
-        title: 'METALLIC DRAPES',
-        items: [
-          { label: 'Aariyana Couture Pre-Draped Corset', href: '#product', badge: 'Celebrity' },
-          { label: 'Imperial Gold Tissue Zari', href: '#tissue', badge: 'Trending' },
-          { label: 'Liquid Starlight Champagne', href: '#tissue' },
-          { label: 'Turquoise & Gold Concept Saree', href: '#tissue' },
-          { label: 'Pre-Draped Pleated Silk', href: '#tissue', badge: 'Runway' },
-        ],
-      },
-    ],
-    featuredBanner: {
-      title: 'LIQUID GOLD DRAPES',
-      subtitle: 'Ethereal metallic weaves offering a fluid red-carpet drape that catches every ray of starlight.',
-      cta: 'VIEW TISSUE WEAVES',
-    },
-  },
-  {
-    id: 'product',
-    label: 'PRE-DRAPED CORSET SAREE',
-    href: '#product',
-  },
-  {
-    id: 'organza',
-    label: 'ORGANZA & CHANDERI',
-    href: '#organza',
-    subcategories: [
-      {
-        title: 'GOSSAMER WEAVES',
-        items: [
-          { label: 'Powder Blush Hand-Painted', href: '#organza' },
-          { label: 'Gulmohar Flora Silk Organza', href: '#organza', badge: 'Artisanal' },
-          { label: 'Chanderi Gold Bootee Heritage', href: '#organza' },
-          { label: 'Scalloped Zardozi Borders', href: '#organza' },
-        ],
-      },
-    ],
-    featuredBanner: {
-      title: 'TRANSLUCENT SILK FLORALS',
-      subtitle: 'Featherlight sheer silks hand-painted with pastel botanical blooms and scalloped edges.',
-      cta: 'EXPLORE ORGANZA',
-    },
   },
   {
     id: 'collections',
-    label: 'COLLECTIONS',
+    label: 'Collections',
     href: '#collections',
+    subcategories: [
+      {
+        title: 'Heritage Silks',
+        items: [
+          { label: 'Sacred Kanjivaram', href: '#kanjivaram' },
+          { label: 'Varanasi Pit-Loom', href: '#banarasi' },
+          { label: 'Korvai Temple Borders', href: '#kanjivaram' },
+          { label: 'Shikargah Royal Jaal', href: '#banarasi' },
+        ],
+      },
+      {
+        title: 'Bridal & Festive',
+        items: [
+          { label: 'Bridal Trousseau', href: '#bridal' },
+          { label: 'Sindoori Crimson', href: '#banarasi' },
+          { label: 'Liquid Gold Tissue', href: '#tissue' },
+          { label: 'Handpainted Organza', href: '#organza' },
+        ],
+      },
+      {
+        title: 'Curated Capsules',
+        items: [
+          { label: 'Emerald Royale', href: '#kanjivaram' },
+          { label: 'Antique Zari', href: '#tissue' },
+          { label: 'Summer Organza', href: '#organza' },
+          { label: 'Collector Editions', href: '#bridal' },
+        ],
+      },
+    ],
+    featuredCards: [
+      {
+        title: 'TISSUE & ZARI',
+        cta: 'SHOP NOW',
+        href: '#tissue',
+        imageSrc: tissueImg,
+      },
+      {
+        title: 'PASTEL ORGANZA',
+        cta: 'SHOP NOW',
+        href: '#organza',
+        imageSrc: organzaImg,
+      },
+    ],
   },
   {
-    id: 'stores',
-    label: 'STORES',
-    href: '#stores',
-  },
-  {
-    id: 'contact',
-    label: 'CONTACT',
-    href: '#contact',
+    id: 'about',
+    label: 'About',
+    href: '#about',
   },
 ];

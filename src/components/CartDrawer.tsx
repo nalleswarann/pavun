@@ -245,7 +245,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Mumbai"
+                      placeholder="e.g. Chennai"
                       value={checkoutForm.city}
                       onChange={(e) => setCheckoutForm({ ...checkoutForm, city: e.target.value })}
                     />

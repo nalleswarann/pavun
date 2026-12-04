@@ -20,7 +20,7 @@
   --color-muted: #6e6b65;
   --color-border: #E6DCC8;
   --color-border-light: #f0ebe0;
-  --color-bg: #F8F7F0;
+  --color-bg: #ffffff;
   --color-bg-subtle: #ffffff;
   --color-surface-ivory: #F8F7F0;
   --color-surface-sand: #E6DCC8;
@@ -50,6 +50,10 @@
   --header-height-mobile: 68px;
   --container-max: 1440px;
   --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --gradient-brand: linear-gradient(135deg, #0B4D3B 0%, #1A6A53 55%, #07261D 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #1A6A53 0%, #0B4D3B 60%, #07261D 100%);
+  --gradient-gold: linear-gradient(135deg, #e4c498 0%, #D4AF7C 50%, #b8935c 100%);
+  --shadow-glow-green: 0 10px 24px rgba(11, 77, 59, 0.26);
 }
 
 *, *::before, *::after {
@@ -71,8 +75,8 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: #f7f6f4;
-  overflow-x: hidden;
+  background-color: #ffffff;
+  overflow-x: clip;
 }
 
 #root {
@@ -198,3 +202,661 @@ h1, h2, h3, h4, .pavun-reveal-title, .pavun-brand-masthead {
   }
 }
 
+
+/* ==========================================================================
+   Global Primary Button Style (Matching Checkout Page Button)
+   ========================================================================== */
+.pavun-btn-primary,
+.pavun-add-btn,
+.pavun-checkout-btn,
+.pavun-hero__cta,
+.pavun-concierge-btn,
+.pavun-collection-reset-btn,
+.pavun-product-add-btn,
+.pavun-cart-checkout-btn,
+.pavun-contact-submit-btn,
+.pavun-account-save-btn,
+.pavun-order-success-btn {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 20px rgba(11, 77, 59, 0.22);
+}
+
+.pavun-btn-primary:hover:not(:disabled),
+.pavun-add-btn:hover:not(:disabled),
+.pavun-checkout-btn:hover:not(:disabled),
+.pavun-hero__cta:hover:not(:disabled),
+.pavun-concierge-btn:hover:not(:disabled),
+.pavun-collection-reset-btn:hover:not(:disabled),
+.pavun-product-add-btn:hover:not(:disabled),
+.pavun-cart-checkout-btn:hover:not(:disabled),
+.pavun-contact-submit-btn:hover:not(:disabled),
+.pavun-account-save-btn:hover:not(:disabled),
+.pavun-order-success-btn:hover:not(:disabled) {
+  background-color: var(--color-royal-green, #1A6A53);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .pavun-btn-primary,
+  .pavun-add-btn,
+  .pavun-checkout-btn,
+  .pavun-hero__cta,
+  .pavun-concierge-btn,
+  .pavun-collection-reset-btn,
+  .pavun-product-add-btn,
+  .pavun-cart-checkout-btn,
+  .pavun-contact-submit-btn,
+  .pavun-account-save-btn,
+  .pavun-order-success-btn {
+    padding: 12px 16px;
+    font-size: 13.5px;
+  }
+}
+
+/* ==========================================================================
+   Modern Page-Entry & Micro-Interaction Animations
+   ========================================================================== */
+@keyframes pavunFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: pavunFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Cross-Page Luxury E-Commerce Polish (Selection, Cards, Buttons)
+   ========================================================================== */
+::selection {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-ivory, #F8F7F0);
+}
+
+.pavun-btn-primary,
+.pavun-checkout-btn,
+.pavun-cart-checkout-btn,
+.pavun-account-open-admin-btn,
+.pavun-add-to-cart-btn {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+.pavun-btn-primary:hover:not(:disabled),
+.pavun-checkout-btn:hover:not(:disabled),
+.pavun-cart-checkout-btn:hover:not(:disabled),
+.pavun-account-open-admin-btn:hover:not(:disabled),
+.pavun-add-to-cart-btn:hover:not(:disabled) {
+  background: var(--gradient-brand-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-green) !important;
+}
+
+.pavun-product-card,
+.pavun-collection-card,
+.pavun-store-card,
+.pavun-lookbook-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pavun-product-card:hover,
+.pavun-collection-card:hover,
+.pavun-store-card:hover,
+.pavun-lookbook-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 77, 59, 0.08);
+}
+
+/* Smooth image zoom micro-interaction */
+.pavun-product-card img,
+.pavun-collection-card img,
+.pavun-lookbook-card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-product-card:hover img,
+.pavun-collection-card:hover img,
+.pavun-lookbook-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Scroll-triggered reveal animations (GPU-accelerated) */
+.pavun-reveal,
+.pavun-reveal-title,
+.pavun-reveal-text,
+.pavun-reveal-card,
+.pavun-reveal-banner {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pavun-reveal-img {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pavun-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Smooth scrolling & luxury focus rings */
+html {
+  scroll-behavior: smooth;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-emerald-green, #0B4D3B);
+  outline-offset: 2px;
+}
+
+/* Staggered grid reveal delays */
+.pavun-reveal-stagger:nth-child(1) { transition-delay: 0.05s; }
+.pavun-reveal-stagger:nth-child(2) { transition-delay: 0.12s; }
+.pavun-reveal-stagger:nth-child(3) { transition-delay: 0.19s; }
+.pavun-reveal-stagger:nth-child(4) { transition-delay: 0.26s; }
+
+/* ==========================================================================
+   All-Page Luxury E-Commerce Polish (Cart, Checkout, Account, Stores, Admin)
+   ========================================================================== */
+.pavun-cart-page,
+.pavun-checkout-page,
+.pavun-account-page,
+.pavun-stores-page,
+.pavun-lookbook-page,
+.pavun-order-success-page {
+  background-color: var(--color-bg, #ffffff);
+  min-height: 75vh;
+}
+
+.pavun-cart-summary,
+.pavun-checkout-summary,
+.pavun-account-hero,
+.pavun-account-card,
+.pavun-order-card,
+.pavun-address-card,
+.pavun-store-card {
+  border-radius: 20px !important;
+  border-color: var(--color-border, #E6DCC8) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pavun-order-card:hover,
+.pavun-address-card:hover {
+  border-color: var(--color-antique-gold, #D4AF7C) !important;
+  box-shadow: 0 10px 24px rgba(11, 77, 59, 0.06);
+}
+
+.pavun-form-input,
+.pavun-checkout-input,
+.pavun-select {
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border, #E6DCC8) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pavun-form-input:focus,
+.pavun-checkout-input:focus,
+.pavun-select:focus {
+  border-color: var(--color-emerald-green, #0B4D3B) !important;
+  box-shadow: 0 0 0 3px rgba(11, 77, 59, 0.1) !important;
+}
+
+/* ==========================================================================
+   Global Alignment & Cross-Device Responsiveness Safeguards
+   ========================================================================== */
+main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+.pavun-cart-layout > *,
+.pavun-checkout-layout > *,
+.pavun-product-layout > *,
+.pavun-account-grid > *,
+.pavun-stores-grid > *,
+.pavun-lookbook-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .pavun-account-hero {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+
+  .pavun-account-hero__actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pavun-cart-container,
+  .pavun-checkout-container,
+  .pavun-account-container,
+  .pavun-stores-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ==========================================================================
+   Modern Scroll-Reveal Animations (Responsive & Accessible)
+   ========================================================================== */
+.pavun-scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pavun-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pavun-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Extended Checkout Button Style for All Remaining Site CTAs */
+.pavun-btn-secondary,
+.pavun-editorial-cta,
+.pavun-silhouette-cta,
+.pavun-hero__btn,
+.pavun-drawer-checkout-btn,
+.pavun-quickview-add,
+.pavun-atelier-btn,
+.pavun-lookbook-btn,
+.pavun-stores-btn {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: var(--gradient-brand);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 8px 20px rgba(11, 77, 59, 0.22);
+}
+
+.pavun-btn-secondary:hover:not(:disabled),
+.pavun-editorial-cta:hover:not(:disabled),
+.pavun-silhouette-cta:hover:not(:disabled),
+.pavun-hero__btn:hover:not(:disabled),
+.pavun-drawer-checkout-btn:hover:not(:disabled),
+.pavun-quickview-add:hover:not(:disabled),
+.pavun-atelier-btn:hover:not(:disabled),
+.pavun-lookbook-btn:hover:not(:disabled),
+.pavun-stores-btn:hover:not(:disabled) {
+  background: var(--gradient-brand-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-green);
+}
+
+@media (max-width: 640px) {
+  .pavun-btn-secondary,
+  .pavun-editorial-cta,
+  .pavun-silhouette-cta,
+  .pavun-hero__btn,
+  .pavun-drawer-checkout-btn,
+  .pavun-quickview-add,
+  .pavun-atelier-btn,
+  .pavun-lookbook-btn,
+  .pavun-stores-btn {
+    padding: 12px 16px;
+    font-size: 13.5px;
+  }
+}
+
+/* ==========================================================================
+   Modern Page-Entry & Micro-Interaction Animations
+   ========================================================================== */
+@keyframes pavunFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: pavunFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Cross-Page Luxury E-Commerce Polish (Selection, Cards, Buttons)
+   ========================================================================== */
+::selection {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: var(--color-ivory, #F8F7F0);
+}
+
+.pavun-btn-primary,
+.pavun-checkout-btn,
+.pavun-cart-checkout-btn,
+.pavun-account-open-admin-btn,
+.pavun-add-to-cart-btn {
+  background: var(--gradient-brand) !important;
+  color: #ffffff !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+.pavun-btn-primary:hover:not(:disabled),
+.pavun-checkout-btn:hover:not(:disabled),
+.pavun-cart-checkout-btn:hover:not(:disabled),
+.pavun-account-open-admin-btn:hover:not(:disabled),
+.pavun-add-to-cart-btn:hover:not(:disabled) {
+  background: var(--gradient-brand-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-green) !important;
+}
+
+.pavun-product-card,
+.pavun-collection-card,
+.pavun-store-card,
+.pavun-lookbook-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pavun-product-card:hover,
+.pavun-collection-card:hover,
+.pavun-store-card:hover,
+.pavun-lookbook-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 77, 59, 0.08);
+}
+
+/* Smooth image zoom micro-interaction */
+.pavun-product-card img,
+.pavun-collection-card img,
+.pavun-lookbook-card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-product-card:hover img,
+.pavun-collection-card:hover img,
+.pavun-lookbook-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Scroll-triggered reveal animations (GPU-accelerated) */
+.pavun-reveal,
+.pavun-reveal-title,
+.pavun-reveal-text,
+.pavun-reveal-card,
+.pavun-reveal-banner {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pavun-reveal-img {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pavun-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Smooth scrolling & luxury focus rings */
+html {
+  scroll-behavior: smooth;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-emerald-green, #0B4D3B);
+  outline-offset: 2px;
+}
+
+/* Staggered grid reveal delays */
+.pavun-reveal-stagger:nth-child(1) { transition-delay: 0.05s; }
+.pavun-reveal-stagger:nth-child(2) { transition-delay: 0.12s; }
+.pavun-reveal-stagger:nth-child(3) { transition-delay: 0.19s; }
+.pavun-reveal-stagger:nth-child(4) { transition-delay: 0.26s; }
+
+/* ==========================================================================
+   All-Page Luxury E-Commerce Polish (Cart, Checkout, Account, Stores, Admin)
+   ========================================================================== */
+.pavun-cart-page,
+.pavun-checkout-page,
+.pavun-account-page,
+.pavun-stores-page,
+.pavun-lookbook-page,
+.pavun-order-success-page {
+  background-color: var(--color-bg, #ffffff);
+  min-height: 75vh;
+}
+
+.pavun-cart-summary,
+.pavun-checkout-summary,
+.pavun-account-hero,
+.pavun-account-card,
+.pavun-order-card,
+.pavun-address-card,
+.pavun-store-card {
+  border-radius: 20px !important;
+  border-color: var(--color-border, #E6DCC8) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pavun-order-card:hover,
+.pavun-address-card:hover {
+  border-color: var(--color-antique-gold, #D4AF7C) !important;
+  box-shadow: 0 10px 24px rgba(11, 77, 59, 0.06);
+}
+
+.pavun-form-input,
+.pavun-checkout-input,
+.pavun-select {
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border, #E6DCC8) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pavun-form-input:focus,
+.pavun-checkout-input:focus,
+.pavun-select:focus {
+  border-color: var(--color-emerald-green, #0B4D3B) !important;
+  box-shadow: 0 0 0 3px rgba(11, 77, 59, 0.1) !important;
+}
+
+/* ==========================================================================
+   Global Alignment & Cross-Device Responsiveness Safeguards
+   ========================================================================== */
+main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+.pavun-cart-layout > *,
+.pavun-checkout-layout > *,
+.pavun-product-layout > *,
+.pavun-account-grid > *,
+.pavun-stores-grid > *,
+.pavun-lookbook-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .pavun-account-hero {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+
+  .pavun-account-hero__actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pavun-cart-container,
+  .pavun-checkout-container,
+  .pavun-account-container,
+  .pavun-stores-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ==========================================================================
+   Premium Gradient Buttons, Staggered Reveals & Page Transitions
+   ========================================================================== */
+.pavun-btn-primary,
+.pavun-add-btn,
+.pavun-checkout-btn,
+.pavun-hero__btn,
+.pavun-hero__cta,
+.pavun-concierge-btn,
+.pavun-collection-reset-btn,
+.pavun-product-add-btn,
+.pavun-cart-checkout-btn,
+.pavun-contact-submit-btn,
+.pavun-account-save-btn,
+.pavun-order-success-btn,
+.pavun-drawer-checkout-btn,
+.pavun-quickview-add,
+.pavun-atelier-banner__btn--primary,
+.pvn-chk-pay-btn {
+  background: linear-gradient(135deg, #0B4D3B 0%, #1A6A53 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 22px rgba(11, 77, 59, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.pavun-btn-primary:hover:not(:disabled),
+.pavun-add-btn:hover:not(:disabled),
+.pavun-checkout-btn:hover:not(:disabled),
+.pavun-hero__btn:hover:not(:disabled),
+.pavun-hero__cta:hover:not(:disabled),
+.pavun-concierge-btn:hover:not(:disabled),
+.pavun-collection-reset-btn:hover:not(:disabled),
+.pavun-product-add-btn:hover:not(:disabled),
+.pavun-cart-checkout-btn:hover:not(:disabled),
+.pavun-contact-submit-btn:hover:not(:disabled),
+.pavun-account-save-btn:hover:not(:disabled),
+.pavun-order-success-btn:hover:not(:disabled),
+.pavun-drawer-checkout-btn:hover:not(:disabled),
+.pavun-quickview-add:hover:not(:disabled),
+.pavun-atelier-banner__btn--primary:hover:not(:disabled),
+.pvn-chk-pay-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 77, 59, 0.3);
+}
+
+/* Smooth Page Transition */
+@keyframes pavunPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pavun-main > * {
+  animation: pavunPageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staggered Children Reveal */
+.pavun-reveal-stagger > * {
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-reveal-stagger > *:nth-child(1) { transition-delay: 0.04s; }
+.pavun-reveal-stagger > *:nth-child(2) { transition-delay: 0.1s; }
+.pavun-reveal-stagger > *:nth-child(3) { transition-delay: 0.16s; }
+.pavun-reveal-stagger > *:nth-child(4) { transition-delay: 0.22s; }
+.pavun-reveal-stagger > *:nth-child(5) { transition-delay: 0.28s; }
+.pavun-reveal-stagger > *:nth-child(6) { transition-delay: 0.34s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pavun-main > * {
+    animation: none;
+  }
+  .pavun-reveal-stagger > * {
+    transition: none;
+  }
+}
