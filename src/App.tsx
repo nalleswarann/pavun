@@ -230,8 +230,10 @@ export function App() {
             <>
               <HeroBanner
                 cartCount={cartCount}
+                wishlistCount={wishlistIds.length}
                 onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
                 onOpenCart={() => setIsCartOpen(true)}
+                onOpenWishlist={() => handleNavigate('account')}
                 onOpenAccount={() => handleNavigate('account')}
                 onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
                 onExploreCategory={(cat) => handleNavigate(cat)}

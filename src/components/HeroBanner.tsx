@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlignLeft, ShoppingBag, UserRound } from 'lucide-react';
+import { AlignLeft, ShoppingBag, Heart, UserRound } from 'lucide-react';
 import Logo from './Logo';
 import leftBannerImg from '../assets/new_banner_sarees/hero_left_saree.jpg';
 import rightBannerImg from '../assets/new_banner_sarees/hero_right_saree.jpg';
@@ -7,8 +7,10 @@ import './HeroBanner.css';
 
 interface HeroBannerProps {
   cartCount?: number;
+  wishlistCount?: number;
   onOpenMobileMenu?: () => void;
   onOpenCart?: () => void;
+  onOpenWishlist?: () => void;
   onOpenAccount?: () => void;
   onOpenCustomerCare?: () => void;
   onExploreCategory?: (category: string) => void;
@@ -16,8 +18,10 @@ interface HeroBannerProps {
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({
   cartCount = 0,
+  wishlistCount = 0,
   onOpenMobileMenu,
   onOpenCart,
+  onOpenWishlist,
   onOpenAccount,
   onExploreCategory,
 }) => {
@@ -72,6 +76,22 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <ShoppingBag size={22} strokeWidth={1.6} />
           {cartCount > 0 && (
             <span className="pavun-split-hero__badge">{cartCount}</span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          className="pavun-split-hero__action-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenWishlist?.();
+          }}
+          aria-label={`Wishlist, ${wishlistCount} items`}
+          title="Wishlist"
+        >
+          <Heart size={22} strokeWidth={1.6} />
+          {wishlistCount > 0 && (
+            <span className="pavun-split-hero__badge">{wishlistCount}</span>
           )}
         </button>
 
