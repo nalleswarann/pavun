@@ -15,6 +15,7 @@ export interface HeaderProps {
   onOpenCustomerCare?: () => void;
   activeNav?: string;
   onSelectNav?: (navId: string) => void;
+  forceSolid?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -28,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCustomerCare,
   activeNav = 'home',
   onSelectNav,
+  forceSolid = false,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const isScrolledRef = useRef(false);
@@ -75,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className={`pavun-header ${isScrolled ? 'pavun-header--scrolled' : ''} ${activeNav !== 'home' ? 'pavun-header--solid' : ''}`}
+      className={`pavun-header ${isScrolled ? 'pavun-header--scrolled' : ''} ${activeNav !== 'home' || forceSolid ? 'pavun-header--solid' : ''}`}
       onMouseLeave={() => setHoveredNav(null)}
     >
       {/* Single-Row Luxury Masthead: Logo First + Navigation + Actions */}
@@ -95,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <Logo
               variant="header"
-              color={activeNav === 'home' ? 'gold' : 'brand'}
+              color={activeNav === 'home' && !forceSolid ? 'gold' : 'brand'}
               onClick={() => {
                 if (onSelectNav) onSelectNav('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });

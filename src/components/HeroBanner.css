@@ -1,170 +1,139 @@
 /* ==========================================================================
-   PAVUN Full-Screen Video Banner Slider - Responsive Across All Devices
+   PAVUN 3-Panel Split Hero Banner (Image | Video | Image)
+   Center-Fitted, Enhanced Visuals, Responsive Across All Devices
    ========================================================================== */
 
-.pavun-hero {
+.pavun-split-hero {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   width: 100%;
   height: 100vh;
   height: 100svh;
-  min-height: 540px;
+  min-height: 580px;
   overflow: hidden;
   background-color: #0b1a14;
 }
 
-.pavun-hero__slider {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.pavun-hero__slide {
+.pavun-split-hero__logo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.85s ease;
-  pointer-events: none;
-}
-
-.pavun-hero__slide--active {
-  opacity: 1;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
   pointer-events: auto;
 }
 
-.pavun-hero__video {
+.pavun-split-hero__logo .pavun-logo__img {
+  height: 64px;
+  width: auto;
+}
+
+.pavun-split-hero__panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pavun-split-hero__media {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transform: scale(1.03);
-  transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  object-position: center center;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.pavun-hero__slide--active .pavun-hero__video {
-  transform: scale(1);
+.pavun-split-hero__media--enhanced {
+  filter: contrast(1.04) saturate(1.06) brightness(0.98);
 }
 
-.pavun-hero__scrim {
+.pavun-split-hero__panel:hover .pavun-split-hero__media {
+  transform: scale(1.035);
+}
+
+.pavun-split-hero__scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.18) 45%,
-    rgba(0, 0, 0, 0.25) 100%
+    rgba(0, 0, 0, 0.48) 0%,
+    rgba(0, 0, 0, 0.14) 50%,
+    rgba(0, 0, 0, 0.24) 100%
   );
+  pointer-events: none;
 }
 
-.pavun-hero__content {
+.pavun-split-hero__overlay {
   position: absolute;
-  left: 50%;
-  bottom: clamp(56px, 9vh, 96px);
-  transform: translateX(-50%);
-  z-index: 3;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   text-align: center;
-  width: min(90%, 760px);
-  padding: 0 16px;
+  padding: 40vh 24px 52px;
 }
 
-.pavun-hero__title {
+.pavun-split-hero__title {
   font-family: var(--font-heading);
-  font-size: clamp(26px, 4vw, 48px);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.18;
   color: #ffffff;
-  margin: 0 0 12px 0;
-  text-transform: uppercase;
+  margin: 0 0 28px 0;
+  max-width: 340px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
 }
 
-.pavun-hero__subtitle {
-  font-family: var(--font-body);
-  font-size: clamp(13.5px, 1.4vw, 16px);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 auto 24px;
-  max-width: 560px;
-}
-
-.pavun-hero__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.25);
-  color: #ffffff;
-  font-size: 24px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.pavun-hero__arrow:hover {
-  background-color: var(--color-emerald-green, #0B4D3B);
-  border-color: var(--color-emerald-green, #0B4D3B);
-}
-
-.pavun-hero__arrow--prev {
-  left: 24px;
-}
-
-.pavun-hero__arrow--next {
-  right: 24px;
-}
-
-.pavun-hero__dots {
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pavun-hero__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background-color: rgba(255, 255, 255, 0.45);
-  cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.pavun-hero__dot--active {
+.pavun-split-hero__btn {
+  padding: 13px 26px;
   background-color: #ffffff;
-  transform: scale(1.25);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
-@media (max-width: 767px) {
-  .pavun-hero {
+.pavun-split-hero__btn:hover {
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .pavun-split-hero {
     height: 82svh;
-    min-height: 460px;
+  }
+}
+
+/* Mobile: Stacked 1-Column */
+@media (max-width: 767px) {
+  .pavun-split-hero {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
   }
 
-  .pavun-hero__arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 20px;
+  .pavun-split-hero__panel {
+    height: 60svh;
+    min-height: 360px;
   }
 
-  .pavun-hero__arrow--prev {
-    left: 12px;
+  .pavun-split-hero__overlay {
+    padding: 26vh 20px 32px;
   }
 
-  .pavun-hero__arrow--next {
-    right: 12px;
+  .pavun-split-hero__title {
+    margin-bottom: 20px;
   }
 }
