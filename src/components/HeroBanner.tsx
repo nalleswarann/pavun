@@ -1,20 +1,92 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { AlignLeft, ShoppingBag, UserRound } from 'lucide-react';
 import Logo from './Logo';
 import leftBannerImg from '../assets/new_banner_sarees/hero_left_saree.jpg';
 import rightBannerImg from '../assets/new_banner_sarees/hero_right_saree.jpg';
 import './HeroBanner.css';
 
 interface HeroBannerProps {
+  cartCount?: number;
+  onOpenMobileMenu?: () => void;
+  onOpenCart?: () => void;
+  onOpenAccount?: () => void;
   onOpenCustomerCare?: () => void;
   onExploreCategory?: (category: string) => void;
 }
 
-export const HeroBanner: React.FC<HeroBannerProps> = ({ onExploreCategory }) => {
+export const HeroBanner: React.FC<HeroBannerProps> = ({
+  cartCount = 0,
+  onOpenMobileMenu,
+  onOpenCart,
+  onOpenAccount,
+  onExploreCategory,
+}) => {
+  const [fadeOpacity, setFadeOpacity] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55)));
+      setFadeOpacity(progress);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <section className="pavun-split-hero" aria-label="Featured Saree Three-Panel Banner">
-      {/* Centered Gold Logo Over Hero Banner */}
-      <div className="pavun-split-hero__logo">
+    <section
+      className="pavun-split-hero"
+      aria-label="Featured Saree Three-Panel Banner"
+      style={{ '--hero-fade-opacity': fadeOpacity } as React.CSSProperties}
+    >
+      {/* Centered Gold Logo in the Middle of the Banner */}
+      <div className="pavun-split-hero__center-logo">
         <Logo variant="header" color="gold" />
+      </div>
+
+      {/* Top-Left Hamburger Menu Trigger */}
+      <button
+        type="button"
+        className="pavun-split-hero__menu-btn"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenMobileMenu?.();
+        }}
+        aria-label="Open Navigation Menu"
+      >
+        <AlignLeft size={24} strokeWidth={1.6} />
+      </button>
+
+      {/* Top-Right Vertical Icons: Cart first, then Profile */}
+      <div className="pavun-split-hero__right-actions">
+        <button
+          type="button"
+          className="pavun-split-hero__action-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenCart?.();
+          }}
+          aria-label={`Shopping Cart, ${cartCount} items`}
+          title="Cart"
+        >
+          <ShoppingBag size={22} strokeWidth={1.6} />
+          {cartCount > 0 && (
+            <span className="pavun-split-hero__badge">{cartCount}</span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          className="pavun-split-hero__action-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenAccount?.();
+          }}
+          aria-label="Account Profile"
+          title="Profile"
+        >
+          <UserRound size={22} strokeWidth={1.6} />
+        </button>
       </div>
 
       {/* First Panel (Left): Editorial Saree Image */}

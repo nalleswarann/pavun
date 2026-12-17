@@ -41,7 +41,8 @@ export const Header: React.FC<HeaderProps> = ({
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const shouldBeScrolled = window.scrollY > 20;
+          const threshold = activeNav === 'home' ? window.innerHeight * 0.85 : 20;
+          const shouldBeScrolled = window.scrollY > threshold;
           if (shouldBeScrolled !== isScrolledRef.current) {
             isScrolledRef.current = shouldBeScrolled;
             setIsScrolled(shouldBeScrolled);
@@ -54,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [activeNav]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, navItem: NavItem) => {
     e.preventDefault();
@@ -84,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="pavun-header__main-row">
         <div className="pavun-header__container">
           
-          {/* Left Side: Hamburger (Mobile/Tablet) + Brand Logo */}
+          {/* Left Side: Hamburger (Mobile/Tablet) + Navigation Menu */}
           <div className="pavun-header__left">
             <button
               type="button"
@@ -95,41 +96,43 @@ export const Header: React.FC<HeaderProps> = ({
               <MenuIcon size={20} />
             </button>
 
+            <nav className="pavun-header__nav" aria-label="Main Navigation">
+              <ul className="pavun-header__nav-list">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeNav === item.id;
+                  const hasSub = Boolean(item.subcategories && item.subcategories.length > 0);
+
+                  return (
+                    <li
+                      key={item.id}
+                      className={`pavun-header__nav-item ${isActive ? 'pavun-header__nav-item--active' : ''} ${hasSub ? 'pavun-header__nav-item--has-sub' : ''}`}
+                      onMouseEnter={() => setHoveredNav(item.id)}
+                    >
+                      <a
+                        href={item.href}
+                        className="pavun-header__nav-link"
+                        onClick={(e) => handleNavClick(e, item)}
+                      >
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+
+          {/* Center: Gold Brand Logo */}
+          <div className="pavun-header__center">
             <Logo
               variant="header"
-              color={activeNav === 'home' && !forceSolid ? 'gold' : 'brand'}
+              color="gold"
               onClick={() => {
                 if (onSelectNav) onSelectNav('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
           </div>
-
-          {/* Center: Single-Line Navigation */}
-          <nav className="pavun-header__nav" aria-label="Main Navigation">
-            <ul className="pavun-header__nav-list">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeNav === item.id;
-                const hasSub = Boolean(item.subcategories && item.subcategories.length > 0);
-
-                return (
-                  <li
-                    key={item.id}
-                    className={`pavun-header__nav-item ${isActive ? 'pavun-header__nav-item--active' : ''} ${hasSub ? 'pavun-header__nav-item--has-sub' : ''}`}
-                    onMouseEnter={() => setHoveredNav(item.id)}
-                  >
-                    <a
-                      href={item.href}
-                      className="pavun-header__nav-link"
-                      onClick={(e) => handleNavClick(e, item)}
-                    >
-                      <span>{item.label}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
 
           {/* Right Side: Search + Wishlist Heart + Account + Cart */}
           <div className="pavun-header__right">

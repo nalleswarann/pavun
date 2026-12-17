@@ -12,21 +12,41 @@
   height: 100svh;
   min-height: 580px;
   overflow: hidden;
-  background-color: #0b1a14;
+  background-color: #000000;
 }
 
-.pavun-split-hero__logo {
+.pavun-split-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    #000000 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--hero-fade-opacity, 0);
+  transition: opacity 0.15s ease-out;
+}
+
+.pavun-split-hero__center-logo {
   position: absolute;
   top: 22px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 6;
   pointer-events: auto;
 }
 
-.pavun-split-hero__logo .pavun-logo__img {
-  height: 64px;
+.pavun-split-hero__center-logo .pavun-logo__img {
+  height: clamp(64px, 7vw, 108px);
   width: auto;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
 }
 
 .pavun-split-hero__panel {
@@ -135,5 +155,95 @@
 
   .pavun-split-hero__title {
     margin-bottom: 20px;
+  }
+}
+
+/* Top-Left Hamburger & Top-Right Vertical Cart + Profile (No Background, Creative Icon Animations) */
+.pavun-split-hero__menu-btn {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 6;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-split-hero__menu-btn:hover {
+  color: var(--color-antique-gold, #D4AF7C);
+  transform: scale(1.12) translateX(2px);
+}
+
+.pavun-split-hero__right-actions {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pavun-split-hero__action-btn {
+  position: relative;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pavun-split-hero__action-btn:hover {
+  color: var(--color-antique-gold, #D4AF7C);
+  transform: scale(1.14) translateY(-2px);
+}
+
+.pavun-split-hero__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--color-emerald-green, #0B4D3B);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .pavun-split-hero__menu-btn {
+    top: 16px;
+    left: 16px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .pavun-split-hero__right-actions {
+    top: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+
+  .pavun-split-hero__action-btn {
+    width: 38px;
+    height: 38px;
   }
 }

@@ -208,7 +208,7 @@ export function App() {
       {/* Main Fluid Site Container */}
       <div className="pavun-main-wrapper">
         
-        {/* Navigation & Header (hidden on Home top, Admin Dashboard & Auth) */}
+        {/* Navigation & Header (placed below HeroBanner on Home; hidden on Admin & Auth) */}
         {activeNav !== 'home' && activeNav !== 'admin' && !isStandaloneAuth && (
           <Header
             cartCount={cartCount}
@@ -229,21 +229,12 @@ export function App() {
           {activeNav === 'home' && (
             <>
               <HeroBanner
-                onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
-                onExploreCategory={(cat) => handleNavigate(cat)}
-              />
-              <Header
                 cartCount={cartCount}
-                wishlistCount={wishlistIds.length}
-                activeNav={activeNav}
-                forceSolid
-                onSelectNav={handleNavigate}
                 onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-                onOpenSearch={() => setIsSearchOpen(true)}
                 onOpenCart={() => setIsCartOpen(true)}
-                onOpenWishlist={() => handleNavigate('account')}
                 onOpenAccount={() => handleNavigate('account')}
                 onOpenCustomerCare={() => setIsCustomerCareOpen(true)}
+                onExploreCategory={(cat) => handleNavigate(cat)}
               />
               <NewArrivalsSection
                 onQuickView={(p) => handleOpenProduct(p)}
